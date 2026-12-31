@@ -5,6 +5,10 @@
 import 'package:flutter/material.dart';
 import 'package:chess/chess.dart' as ch;
 
+/// Schriftfamilie der Figuren-Glyphen: mitgeliefert (assets/fonts, OFL),
+/// damit der Web-Build keine Schrift von fonts.gstatic.com nachlaedt.
+const String pieceFontFamily = 'HbcSchach';
+
 /// Unicode-Glyphe fuer eine Schachfigur (fuer alle Brett-Darstellungen der
 /// App gleich).
 String pieceGlyph(ch.PieceType t) {
@@ -182,6 +186,7 @@ class _ChessSquare extends StatelessWidget {
                     child: Text(
                       pieceGlyph(piece!.type),
                       style: TextStyle(
+                        fontFamily: pieceFontFamily,
                         fontSize: 100,
                         height: 1,
                         color: piece!.color == ch.Chess.WHITE

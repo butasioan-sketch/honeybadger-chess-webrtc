@@ -3,6 +3,8 @@
 // qr_flutter) noch flutter/material nutzen.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'
+    show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 import 'game_screen.dart';
 import 'connection_screen.dart';
@@ -14,7 +16,17 @@ import 'support_url.dart';
 import 'teilen_sheet.dart';
 import 'ui/hbc_theme.dart';
 
-void main() => runApp(const HoneyBadgerChessApp());
+void main() {
+  LicenseRegistry.addLicense(_schriftLizenzen);
+  runApp(const HoneyBadgerChessApp());
+}
+
+/// Lizenz der mitgelieferten Figuren-Schrift (Noto Sans Symbols 2, OFL) fuer
+/// "Rechtliches > Open-Source-Lizenzen".
+Stream<LicenseEntry> _schriftLizenzen() async* {
+  final text = await rootBundle.loadString('assets/fonts/OFL.txt');
+  yield LicenseEntryWithLineBreaks(const ['Noto Sans Symbols 2'], text);
+}
 
 class HoneyBadgerChessApp extends StatelessWidget {
   const HoneyBadgerChessApp({super.key});

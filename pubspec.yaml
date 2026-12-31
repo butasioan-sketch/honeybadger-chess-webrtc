@@ -101,6 +101,15 @@ flutter:
     - assets/brand/icon_foreground.png
     - docs/legal/PRIVACY.de.md
     - docs/legal/IMPRESSUM.md
+    - assets/fonts/OFL.txt
+
+  # Schachfiguren aus einer mitgelieferten Schrift (Teilmenge von Noto Sans
+  # Symbols 2, OFL) - sonst laedt der Web-Build die Glyphen von
+  # fonts.gstatic.com nach (Paket 2 / HB-03).
+  fonts:
+    - family: HbcSchach
+      fonts:
+        - asset: assets/fonts/NotoSansSymbols2-Schach.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:
