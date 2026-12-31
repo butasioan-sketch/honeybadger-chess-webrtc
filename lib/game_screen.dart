@@ -1,6 +1,17 @@
+// Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
+// material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
+// qr_flutter) noch flutter/material nutzen.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:chess/chess.dart' as ch;
+import 'package:shared_preferences/shared_preferences.dart';
+import 'board_mode_prefs.dart';
 import 'chess_ai.dart';
+import 'hbc_feedback.dart';
+import 'ui/hbc_theme.dart';
+import 'widgets/board_surface.dart';
+
+const _aiDepthPrefsKey = 'ai_depth';
 
 class GameScreen extends StatefulWidget {
   final bool vsComputer;
@@ -12,15 +23,44 @@ class GameScreen extends StatefulWidget {
 
 class _GameScreenState extends State<GameScreen> {
   late ch.Chess _game;
-  final ChessAI _ai = const ChessAI(depth: 2);
+  int _aiDepth = 2; // 1 = leicht, 2 = mittel, 3 = schwer
   String? _selected;
   Set<String> _targets = {};
   bool _aiThinking = false;
+  String? _lastFrom;
+  String? _lastTo;
+  bool _use3D = false;
 
   @override
   void initState() {
     super.initState();
     _game = ch.Chess();
+    _loadDifficulty();
+    _loadBoardMode();
+  }
+
+  Future<void> _loadDifficulty() async {
+    final prefs = await SharedPreferences.getInstance();
+    final saved = prefs.getInt(_aiDepthPrefsKey);
+    if (saved == null || !mounted) return;
+    setState(() => _aiDepth = saved);
+  }
+
+  Future<void> _loadBoardMode() async {
+    final use3D = await loadUse3DBoard();
+    if (!mounted) return;
+    setState(() => _use3D = use3D);
+  }
+
+  void _toggleBoardMode() {
+    setState(() => _use3D = !_use3D);
+    saveUse3DBoard(_use3D);
+  }
+
+  Future<void> _setDifficulty(int depth) async {
+    setState(() => _aiDepth = depth);
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt(_aiDepthPrefsKey, depth);
   }
 
   bool get _isHumanTurn {
@@ -64,8 +104,13 @@ class _GameScreenState extends State<GameScreen> {
       }
     }
     if (chosen == null) return;
+    final captured = chosen.captured != null;
     _game.move(chosen);
+    captured ? HbcFeedback.capture() : HbcFeedback.move();
+    if (_game.in_check) HbcFeedback.check();
     setState(() {
+      _lastFrom = from;
+      _lastTo = to;
       _selected = null;
       _targets = {};
     });
@@ -85,13 +130,18 @@ class _GameScreenState extends State<GameScreen> {
   Future<void> _makeAiMove() async {
     setState(() => _aiThinking = true);
     await Future.delayed(const Duration(milliseconds: 50));
-    final move = _ai.findBestMove(_game);
+    final move = ChessAI(depth: _aiDepth).findBestMove(_game);
     if (move != null) {
+      final captured = move.captured != null;
       _game.move({
         'from': move.fromAlgebraic,
         'to': move.toAlgebraic,
         if (move.promotion != null) 'promotion': 'q',
       });
+      captured ? HbcFeedback.capture() : HbcFeedback.move();
+      if (_game.in_check) HbcFeedback.check();
+      _lastFrom = move.fromAlgebraic;
+      _lastTo = move.toAlgebraic;
     }
     if (!mounted) return;
     setState(() => _aiThinking = false);
@@ -104,10 +154,28 @@ class _GameScreenState extends State<GameScreen> {
       _selected = null;
       _targets = {};
       _aiThinking = false;
+      _lastFrom = null;
+      _lastTo = null;
+    });
+  }
+
+  void _undo() {
+    if (_aiThinking) return;
+    final undone = _game.undo();
+    if (undone == null) return;
+    if (widget.vsComputer && _game.turn == ch.Chess.BLACK) {
+      _game.undo();
+    }
+    setState(() {
+      _selected = null;
+      _targets = {};
+      _lastFrom = null;
+      _lastTo = null;
     });
   }
 
   void _showResult() {
+    HbcFeedback.gameEnd();
     String msg;
     if (_game.in_checkmate) {
       final winner = _game.turn == ch.Chess.WHITE ? 'Schwarz' : 'Weiss';
@@ -158,13 +226,10 @@ class _GameScreenState extends State<GameScreen> {
     return '$side am Zug$check';
   }
 
-  String _glyph(ch.PieceType t) {
-    if (t == ch.Chess.KING) return '\u265A';
-    if (t == ch.Chess.QUEEN) return '\u265B';
-    if (t == ch.Chess.ROOK) return '\u265C';
-    if (t == ch.Chess.BISHOP) return '\u265D';
-    if (t == ch.Chess.KNIGHT) return '\u265E';
-    return '\u265F';
+  String _difficultyLabel() {
+    if (_aiDepth == 1) return 'Leicht';
+    if (_aiDepth == 3) return 'Schwer';
+    return 'Mittel';
   }
 
   @override
@@ -173,6 +238,28 @@ class _GameScreenState extends State<GameScreen> {
       appBar: AppBar(
         title: const Text('Honey Badger Chess'),
         actions: [
+          IconButton(
+            tooltip: _use3D ? 'Zu 2D wechseln' : 'Zu 3D wechseln',
+            icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
+            onPressed: _toggleBoardMode,
+          ),
+          if (widget.vsComputer)
+            PopupMenuButton<int>(
+              tooltip: 'Schwierigkeit',
+              initialValue: _aiDepth,
+              icon: const Icon(Icons.tune),
+              onSelected: _setDifficulty,
+              itemBuilder: (_) => const [
+                PopupMenuItem(value: 1, child: Text('Leicht')),
+                PopupMenuItem(value: 2, child: Text('Mittel')),
+                PopupMenuItem(value: 3, child: Text('Schwer')),
+              ],
+            ),
+          IconButton(
+            tooltip: 'Zug zurueck',
+            icon: const Icon(Icons.undo),
+            onPressed: _undo,
+          ),
           IconButton(
             tooltip: 'Neues Spiel',
             icon: const Icon(Icons.refresh),
@@ -184,7 +271,7 @@ class _GameScreenState extends State<GameScreen> {
         children: [
           Container(
             width: double.infinity,
-            color: Colors.black,
+            color: HbcColors.surface,
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Text(
               _status(),
@@ -193,8 +280,8 @@ class _GameScreenState extends State<GameScreen> {
                 fontSize: 18,
                 fontWeight: FontWeight.w600,
                 color: (_game.in_check && !_game.game_over)
-                    ? Colors.redAccent
-                    : Colors.white,
+                    ? HbcColors.danger
+                    : HbcColors.ink,
               ),
             ),
           ),
@@ -204,7 +291,15 @@ class _GameScreenState extends State<GameScreen> {
                 aspectRatio: 1,
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: _buildBoard(),
+                  child: BoardSurface(
+                    game: _game,
+                    use3D: _use3D,
+                    selected: _selected,
+                    targets: _targets,
+                    lastFrom: _lastFrom,
+                    lastTo: _lastTo,
+                    onSquareTap: _onSquareTap,
+                  ),
                 ),
               ),
             ),
@@ -213,93 +308,12 @@ class _GameScreenState extends State<GameScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(
               widget.vsComputer
-                  ? 'Du spielst Weiss (unten)'
+                  ? 'Du spielst Weiss (unten)  -  Stufe: ${_difficultyLabel()}'
                   : 'Lokales 2-Spieler-Spiel',
-              style: const TextStyle(color: Colors.white38),
+              style: const TextStyle(color: HbcColors.inkMuted),
             ),
           ),
         ],
-      ),
-    );
-  }
-
-  Widget _buildBoard() {
-    return Column(
-      children: List.generate(8, (row) {
-        return Expanded(
-          child: Row(
-            children: List.generate(8, (col) {
-              final rank = 8 - row;
-              final file = String.fromCharCode('a'.codeUnitAt(0) + col);
-              final square = '$file$rank';
-              return Expanded(child: _buildSquare(square, row, col));
-            }),
-          ),
-        );
-      }),
-    );
-  }
-
-  Widget _buildSquare(String square, int row, int col) {
-    final isLight = (row + col) % 2 == 0;
-    final base = isLight ? const Color(0xFFEEEED2) : const Color(0xFF769656);
-    final piece = _game.get(square);
-    final isSelected = square == _selected;
-    final isTarget = _targets.contains(square);
-
-    return GestureDetector(
-      onTap: () => _onSquareTap(square),
-      child: Container(
-        color: isSelected ? const Color(0xFFBBCB2B) : base,
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            if (isTarget && piece == null)
-              Container(
-                width: 16,
-                height: 16,
-                decoration: const BoxDecoration(
-                  color: Color(0x55000000),
-                  shape: BoxShape.circle,
-                ),
-              ),
-            if (isTarget && piece != null)
-              Positioned.fill(
-                child: Container(
-                  decoration: BoxDecoration(
-                    border: Border.all(
-                      color: const Color(0xCCD32F2F),
-                      width: 3,
-                    ),
-                  ),
-                ),
-              ),
-            if (piece != null)
-              FittedBox(
-                fit: BoxFit.scaleDown,
-                child: Padding(
-                  padding: const EdgeInsets.all(2),
-                  child: Text(
-                    _glyph(piece.type),
-                    style: TextStyle(
-                      fontSize: 100,
-                      height: 1,
-                      color: piece.color == ch.Chess.WHITE
-                          ? const Color(0xFFFAFAFA)
-                          : const Color(0xFF1A1A1A),
-                      shadows: const [
-                        Shadow(
-                          blurRadius: 1.5,
-                          color: Color(0x99000000),
-                          offset: Offset(0, 1),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              ),
-          ],
-        ),
       ),
     );
   }

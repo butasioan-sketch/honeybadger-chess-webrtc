@@ -1,0 +1,102 @@
+# Datenschutzerklärung
+
+Stand: 31.12.2026
+
+## Verantwortlicher
+
+Ioan Butas
+Kaiserstraße 143
+45699 Herten
+Deutschland
+E-Mail: butasioan@googlemail.com
+Telefon: +49 157 77283535
+
+## Kurz gesagt
+
+Honey Badger Chess braucht kein Konto, hat keinen eigenen Server, zeigt
+keine Werbung und enthält kein Tracking, keine Analyse-Werkzeuge und kein
+Crash-Reporting an Dritte.
+
+## Was auf deinem Gerät gespeichert wird
+
+Die App speichert nur drei Einstellungen lokal auf deinem Gerät
+(`shared_preferences`):
+
+- die gewählte Stärke des Computergegners,
+- ob das Brett in 2D oder 3D angezeigt wird,
+- ob die Einführung beim ersten Start schon gezeigt wurde.
+
+Diese Einstellungen werden nicht übertragen. Du löschst sie, indem du die
+App-Daten löschst oder die App deinstallierst (in der Web-Version: die
+Website-Daten im Browser löschen).
+
+Passwörter für den „Visuellen Cipher" werden weder gespeichert noch
+übertragen. Sie werden nur kurz im Arbeitsspeicher zum Ver- und
+Entschlüsseln verwendet. Chat-Nachrichten im Online-Modus stehen nur im
+Arbeitsspeicher und sind nach dem Schließen des Bildschirms weg.
+
+## Spiel gegen den Computer und zu zweit an einem Gerät
+
+Diese Modi laufen vollständig auf deinem Gerät. Dabei werden keine Daten
+gesendet.
+
+## Online-Partie direkt von Gerät zu Gerät
+
+Im Online-Modus verbinden sich zwei Geräte direkt miteinander (WebRTC).
+Züge und Nachrichten sind Ende-zu-Ende verschlüsselt (X25519-Schlüsseltausch,
+ChaCha20-Poly1305). Es gibt keinen Server von uns, über den die Partie läuft.
+
+- **STUN-Server von Google:** Für den Verbindungsaufbau fragt die App den
+  öffentlichen STUN-Server `stun.l.google.com:19302` (Google) nach der
+  öffentlichen Adresse deines Geräts. Dabei sieht Google die öffentliche
+  IP-Adresse deines Geräts und den Zeitpunkt der Anfrage. Züge und
+  Nachrichten sieht Google nicht; sie laufen verschlüsselt direkt zwischen
+  den Geräten. Rechtsgrundlage ist die Durchführung des von dir
+  gewünschten Online-Modus (Art. 6 Abs. 1 lit. b DSGVO) [prüfen lassen].
+  Google kann diese Daten auch in den USA verarbeiten [prüfen lassen:
+  Angaben zur Übermittlung in Drittländer].
+- **Einladungs- und Antwort-Code:** Den Code tauschst du selbst aus,
+  z. B. über einen Messenger deiner Wahl. Er enthält Netzwerk-Informationen
+  deines Geräts (u. a. lokale und öffentliche IP-Adressen). Darauf weist die
+  App direkt beim Code hin. Für die Übertragung gilt der Datenschutz des
+  Dienstes, den du dafür nutzt.
+- **Sicherheitscode:** Beide Seiten vergleichen einen sechsstelligen Code,
+  bevor die Partie beginnt. Das schützt vor einem Mitleser in der Mitte und
+  wird nirgends gespeichert.
+
+Die App nutzt keinen TURN-Server (Weiterleitungs-Server).
+
+## Teilen und QR-Code
+
+Der QR-Code wird auf deinem Gerät berechnet, ohne fremden QR-Dienst.
+Erst wenn du auf „WhatsApp", „Facebook" oder das Teilen-Menü tippst, wird
+die jeweilige App oder Website geöffnet. Dann gilt der Datenschutz dieses
+Anbieters. Vorher wird nichts gesendet.
+
+## Web-Version (honey-badger-chess.vercel.app)
+
+Die Web-Version wird bei Vercel Inc. gehostet, das als Auftragsverarbeiter
+im Sinne von Art. 28 DSGVO für uns tätig wird. Beim Aufruf verarbeitet Vercel technisch
+notwendige Zugriffsdaten (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite)
+für einen kurzen Zeitraum, um den Betrieb sicherzustellen (Art. 6 Abs. 1
+lit. f DSGVO). Vercel kann diese Daten auch in den USA verarbeiten.
+
+Die Web-Version lädt alle Schrift- und Programmdateien von der eigenen
+Adresse. Es werden keine Dateien von fremden Servern nachgeladen.
+
+## Deine Rechte
+
+Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der
+Verarbeitung deiner personenbezogenen Daten, auf Datenübertragbarkeit und
+auf Widerspruch gegen die Verarbeitung, sowie ein Beschwerderecht bei einer
+Datenschutz-Aufsichtsbehörde. Da die App keine Daten an einen Server von
+uns sendet, liegen bei uns in der Regel keine personenbezogenen Daten von
+dir vor.
+
+Zuständige Aufsichtsbehörde: Landesbeauftragte für Datenschutz und
+Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4,
+40213 Düsseldorf.
+
+## Kontakt für Datenschutzanfragen
+
+E-Mail: butasioan@googlemail.com

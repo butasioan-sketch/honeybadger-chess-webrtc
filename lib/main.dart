@@ -1,7 +1,32 @@
+// Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
+// material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
+// qr_flutter) noch flutter/material nutzen.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart'
+    show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry;
+import 'package:flutter/services.dart';
 import 'game_screen.dart';
+import 'connection_screen.dart';
+import 'cipher_screen.dart';
+import 'legal_screen.dart';
+import 'onboarding_prefs.dart';
+import 'onboarding_screen.dart';
+import 'support_url.dart';
+import 'teilen_sheet.dart';
+import 'ui/hbc_theme.dart';
 
-void main() => runApp(const HoneyBadgerChessApp());
+void main() {
+  LicenseRegistry.addLicense(_schriftLizenzen);
+  runApp(const HoneyBadgerChessApp());
+}
+
+/// Lizenz der mitgelieferten Figuren-Schrift (Noto Sans Symbols 2, OFL) fuer
+/// "Rechtliches > Open-Source-Lizenzen".
+Stream<LicenseEntry> _schriftLizenzen() async* {
+  final text = await rootBundle.loadString('assets/fonts/OFL.txt');
+  yield LicenseEntryWithLineBreaks(const ['Noto Sans Symbols 2'], text);
+}
 
 class HoneyBadgerChessApp extends StatelessWidget {
   const HoneyBadgerChessApp({super.key});
@@ -11,21 +36,131 @@ class HoneyBadgerChessApp extends StatelessWidget {
     return MaterialApp(
       title: 'Honey Badger Chess',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData.dark().copyWith(
-        scaffoldBackgroundColor: const Color(0xFF0A0A0A),
-        appBarTheme: const AppBarTheme(backgroundColor: Colors.black),
-      ),
-      home: const MainMenu(),
+      theme: buildHbcTheme(),
+      home: const _StartupGate(),
     );
   }
 }
 
-class MainMenu extends StatelessWidget {
-  const MainMenu({super.key});
+/// Entscheidet beim Start, ob das Onboarding (nur beim allerersten Start)
+/// oder direkt das Hauptmenue gezeigt wird - kurzer leerer Frame statt
+/// Spinner, da shared_preferences praktisch sofort antwortet.
+class _StartupGate extends StatefulWidget {
+  const _StartupGate();
 
-  void _open(BuildContext context, bool vsComputer) {
+  @override
+  State<_StartupGate> createState() => _StartupGateState();
+}
+
+class _StartupGateState extends State<_StartupGate> {
+  bool? _seen;
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    final seen = await hasSeenOnboarding();
+    if (!mounted) return;
+    setState(() => _seen = seen);
+  }
+
+  void _onOnboardingDone() {
+    if (!mounted) return;
+    Navigator.of(
+      context,
+    ).pushReplacement(MaterialPageRoute(builder: (_) => const MainMenu()));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (_seen == null) {
+      return const Scaffold(backgroundColor: HbcColors.obsidian);
+    }
+    return _seen!
+        ? const MainMenu()
+        : OnboardingScreen(onDone: _onOnboardingDone);
+  }
+}
+
+class MainMenu extends StatelessWidget {
+  /// Adresse fuer "Unterstuetzen". Standard ist die Konstante aus
+  /// support_url.dart; Tests koennen eine andere einsetzen.
+  final String supportLink;
+
+  const MainMenu({super.key, this.supportLink = supportUrl});
+
+  void _openGame(BuildContext context, bool vsComputer) {
     Navigator.of(context).push(
       MaterialPageRoute(builder: (_) => GameScreen(vsComputer: vsComputer)),
+    );
+  }
+
+  void _openConnection(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const ConnectionScreen()));
+  }
+
+  void _openCipher(BuildContext context) {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => const CipherScreen()));
+  }
+
+  void _showSupportSheet(BuildContext context) {
+    showModalBottomSheet<void>(
+      context: context,
+      backgroundColor: HbcColors.surface,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
+      ),
+      builder: (ctx) => Padding(
+        padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Honey Badger Chess unterstützen',
+              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            const Text(
+              'Die App hat keine Serverkosten (alles laeuft direkt '
+              'zwischen den Geraeten) und ist kostenlos. Wer trotzdem '
+              'etwas dalassen will:',
+              style: TextStyle(color: HbcColors.inkMuted),
+            ),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(10),
+              decoration: BoxDecoration(
+                color: HbcColors.obsidian,
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: HbcColors.hairline),
+              ),
+              child: SelectableText(supportLink, style: hbcMono),
+            ),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              onPressed: () {
+                Clipboard.setData(ClipboardData(text: supportLink));
+                ScaffoldMessenger.of(ctx).showSnackBar(
+                  const SnackBar(
+                    content: Text('Link kopiert'),
+                    duration: Duration(seconds: 1),
+                  ),
+                );
+              },
+              icon: const Icon(Icons.copy, size: 18),
+              label: const Text('Link kopieren'),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -36,40 +171,131 @@ class MainMenu extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const Icon(Icons.flag, size: 80, color: Colors.amber),
+            const Icon(Icons.flag, size: 72, color: HbcColors.gold),
             const SizedBox(height: 20),
             const Text(
               'Honey Badger Chess',
-              style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             const Text(
               'Schach - schnell & gnadenlos',
-              style: TextStyle(fontSize: 14, color: Colors.white54),
+              style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
             ),
-            const SizedBox(height: 48),
-            _menuButton('Gegen Computer spielen', Colors.green,
-                () => _open(context, true)),
-            const SizedBox(height: 16),
-            _menuButton('Gegen Freund spielen', Colors.blue,
-                () => _open(context, false)),
+            const SizedBox(height: 40),
+            SizedBox(
+              width: 300,
+              child: Column(
+                children: [
+                  _MenuRow(
+                    label: 'Gegen Computer spielen',
+                    onTap: () => _openGame(context, true),
+                  ),
+                  const SizedBox(height: 10),
+                  _MenuRow(
+                    label: 'Gegen Freund spielen',
+                    onTap: () => _openGame(context, false),
+                  ),
+                  const SizedBox(height: 10),
+                  _MenuRow(
+                    label: 'Online verbinden',
+                    onTap: () => _openConnection(context),
+                  ),
+                  const SizedBox(height: 10),
+                  _MenuRow(
+                    label: 'Visueller Cipher',
+                    onTap: () => _openCipher(context),
+                  ),
+                ],
+              ),
+            ),
+            const SizedBox(height: 24),
+            Wrap(
+              alignment: WrapAlignment.center,
+              spacing: 4,
+              children: [
+                TextButton.icon(
+                  onPressed: () => showTeilenSheet(context),
+                  icon: const Icon(Icons.share_outlined, size: 16),
+                  label: const Text('Teilen'),
+                  style: TextButton.styleFrom(foregroundColor: HbcColors.gold),
+                ),
+                // Ausgeblendet, solange support_url.dart den Platzhalter
+                // enthaelt - kein Fantasie-Link im Build (HB-15).
+                if (istSupportUrlGesetzt(supportLink))
+                  TextButton.icon(
+                    onPressed: () => _showSupportSheet(context),
+                    icon: const Icon(Icons.favorite_border, size: 16),
+                    label: const Text('Unterstützen'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: HbcColors.gold,
+                    ),
+                  ),
+                TextButton.icon(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute(builder: (_) => const LegalScreen()),
+                  ),
+                  icon: const Icon(Icons.gavel_outlined, size: 16),
+                  label: const Text('Rechtliches'),
+                  style: TextButton.styleFrom(
+                    foregroundColor: HbcColors.inkMuted,
+                  ),
+                ),
+              ],
+            ),
           ],
         ),
       ),
     );
   }
+}
 
-  Widget _menuButton(String label, Color color, VoidCallback onTap) {
-    return SizedBox(
-      width: 260,
-      child: ElevatedButton(
-        onPressed: onTap,
-        style: ElevatedButton.styleFrom(
-          backgroundColor: color,
-          foregroundColor: Colors.white,
-          padding: const EdgeInsets.symmetric(vertical: 16),
+/// Eine "Terminal-Zeile" im Hauptmenue statt eines eigenfarbigen
+/// Material-Buttons pro Modus - eine einzige Optik fuer alle vier
+/// Eintraege, Gold als einzige Akzentfarbe statt gruen/blau/orange/lila.
+class _MenuRow extends StatelessWidget {
+  final String label;
+  final VoidCallback onTap;
+
+  const _MenuRow({required this.label, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    return Material(
+      color: HbcColors.surface,
+      borderRadius: BorderRadius.circular(4),
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(4),
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+          decoration: BoxDecoration(
+            border: Border.all(color: HbcColors.hairline),
+            borderRadius: BorderRadius.circular(4),
+          ),
+          child: Row(
+            children: [
+              const Text(
+                '>',
+                style: TextStyle(
+                  fontFamily: 'monospace',
+                  color: HbcColors.gold,
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Text(label, style: const TextStyle(fontSize: 16)),
+              ),
+              const Icon(
+                Icons.chevron_right,
+                color: HbcColors.inkMuted,
+                size: 20,
+              ),
+            ],
+          ),
         ),
-        child: Text(label, style: const TextStyle(fontSize: 17)),
       ),
     );
   }

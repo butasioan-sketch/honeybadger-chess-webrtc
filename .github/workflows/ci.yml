@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  analyze-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        # Gleiche Version wie lokal geprueft (~/development/flutter: 3.50.0).
+        # Vorher 3.41.9: reicht nicht mehr, weil pubspec.lock seit
+        # share_plus 13 / url_launcher (Teilen-Knoepfe) "flutter: >=3.44.0"
+        # verlangt - "flutter pub get" wuerde mit 3.41.9 scheitern.
+        with:
+          flutter-version: "3.50.0"
+          channel: stable
+
+      - run: flutter pub get
+
+      - name: Formatierung pruefen
+        run: dart format --output=none --set-exit-if-changed .
+
+      - name: Analyzer
+        run: flutter analyze
+
+      - name: Tests
+        run: flutter test
