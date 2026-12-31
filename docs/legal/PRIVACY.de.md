@@ -83,8 +83,8 @@ für einen kurzen Zeitraum, um den Betrieb sicherzustellen (Art. 6 Abs. 1
 lit. f DSGVO). Vercel kann diese Daten auch in den USA verarbeiten
 [prüfen lassen: Angaben zur Übermittlung in Drittländer].
 
-Die Web-Version kann beim Laden Schrift- oder Programmdateien von Servern
-von Google (gstatic.com) nachladen [prüfen lassen: hängt vom Web-Build ab].
+Die Web-Version lädt alle Schrift- und Programmdateien von der eigenen
+Adresse. Es werden keine Dateien von fremden Servern nachgeladen.
 
 ## Deine Rechte
 
