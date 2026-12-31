@@ -76,12 +76,10 @@ Anbieters. Vorher wird nichts gesendet.
 ## Web-Version (honey-badger-chess.vercel.app)
 
 Die Web-Version wird bei Vercel Inc. gehostet, das als Auftragsverarbeiter
-im Sinne von Art. 28 DSGVO für uns tätig wird [prüfen lassen: Vertrag zur
-Auftragsverarbeitung mit Vercel]. Beim Aufruf verarbeitet Vercel technisch
+im Sinne von Art. 28 DSGVO für uns tätig wird. Beim Aufruf verarbeitet Vercel technisch
 notwendige Zugriffsdaten (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite)
 für einen kurzen Zeitraum, um den Betrieb sicherzustellen (Art. 6 Abs. 1
-lit. f DSGVO). Vercel kann diese Daten auch in den USA verarbeiten
-[prüfen lassen: Angaben zur Übermittlung in Drittländer].
+lit. f DSGVO). Vercel kann diese Daten auch in den USA verarbeiten.
 
 Die Web-Version lädt alle Schrift- und Programmdateien von der eigenen
 Adresse. Es werden keine Dateien von fremden Servern nachgeladen.
