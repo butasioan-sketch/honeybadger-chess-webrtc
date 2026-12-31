@@ -1,11 +1,11 @@
 {
-    "name": "honey_badger_chess",
-    "short_name": "honey_badger_chess",
+    "name": "HoneyBadger Chess",
+    "short_name": "HB Chess",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0A0A0A",
     "theme_color": "#C9A227",
-    "description": "A new Flutter project.",
+    "description": "Original-Schachspiel: gegen den Computer, zu zweit am Gerät oder online direkt von Gerät zu Gerät (verschlüsselt, ohne Konto). Mit 2D/3D-Brett und optionalem Zug-Rätsel „Visueller Cipher“.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
@@ -31,5 +31,10 @@
             "type": "image/png",
             "purpose": "maskable"
         }
+    ],
+    "lang": "de",
+    "dir": "ltr",
+    "categories": [
+        "games"
     ]
 }

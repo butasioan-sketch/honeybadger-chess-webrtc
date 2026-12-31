@@ -11,8 +11,12 @@ jobs:
       - uses: actions/checkout@v4
 
       - uses: subosito/flutter-action@v2
+        # Gleiche Version wie lokal geprueft (~/development/flutter: 3.50.0).
+        # Vorher 3.41.9: reicht nicht mehr, weil pubspec.lock seit
+        # share_plus 13 / url_launcher (Teilen-Knoepfe) "flutter: >=3.44.0"
+        # verlangt - "flutter pub get" wuerde mit 3.41.9 scheitern.
         with:
-          flutter-version: "3.41.9"
+          flutter-version: "3.50.0"
           channel: stable
 
       - run: flutter pub get

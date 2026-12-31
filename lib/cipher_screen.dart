@@ -1,6 +1,10 @@
 import 'dart:async';
 
 import 'package:chess/chess.dart' as ch;
+// Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
+// material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
+// qr_flutter) noch flutter/material nutzen.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 

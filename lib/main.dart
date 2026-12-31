@@ -1,3 +1,7 @@
+// Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
+// material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
+// qr_flutter) noch flutter/material nutzen.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'game_screen.dart';
@@ -7,6 +11,7 @@ import 'legal_screen.dart';
 import 'onboarding_prefs.dart';
 import 'onboarding_screen.dart';
 import 'support_url.dart';
+import 'teilen_sheet.dart';
 import 'ui/hbc_theme.dart';
 
 void main() => runApp(const HoneyBadgerChessApp());
@@ -193,6 +198,12 @@ class MainMenu extends StatelessWidget {
               alignment: WrapAlignment.center,
               spacing: 4,
               children: [
+                TextButton.icon(
+                  onPressed: () => showTeilenSheet(context),
+                  icon: const Icon(Icons.share_outlined, size: 16),
+                  label: const Text('Teilen'),
+                  style: TextButton.styleFrom(foregroundColor: HbcColors.gold),
+                ),
                 TextButton.icon(
                   onPressed: () => _showSupportSheet(context),
                   icon: const Icon(Icons.favorite_border, size: 16),
