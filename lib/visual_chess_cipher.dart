@@ -70,8 +70,24 @@ Future<List<int>> _deriveKeyBytesInIsolate(KdfRequest req) async {
 /// kein Fehler in dieser Datei); Widget-Tests koennen diese Funktion daher
 /// durch eine Variante ohne echtes Isolate ersetzen.
 @visibleForTesting
-Future<List<int>> Function(KdfRequest request) deriveKeyBytesRunner = (req) =>
-    Isolate.run(() => _deriveKeyBytesInIsolate(req));
+Future<List<int>> Function(KdfRequest request) deriveKeyBytesRunner =
+    kdfRunnerFuer(web: _laeuftImBrowser);
+
+/// `true` im Web-Build (dart2js/wasm) - ohne Flutter-Import ermittelt, damit
+/// der Cipher-Core eine reine Dart-Bibliothek bleibt (gleiche Abfrage wie
+/// Flutters `kIsWeb`).
+const bool _laeuftImBrowser = bool.fromEnvironment('dart.library.js_interop');
+
+/// Waehlt die PBKDF2-Ausfuehrung: im Browser gibt es kein [Isolate.run]
+/// (wirft `UnsupportedError`, der Cipher-Knopf tat dann nichts) - dort
+/// rechnet `package:cryptography` ohnehin asynchron ueber WebCrypto, also
+/// direkt aufrufen. Auf Android/Desktop weiter im eigenen Isolate.
+@visibleForTesting
+Future<List<int>> Function(KdfRequest request) kdfRunnerFuer({
+  required bool web,
+}) => web
+    ? deriveKeyBytesInline
+    : (req) => Isolate.run(() => _deriveKeyBytesInIsolate(req));
 
 /// Direkter Aufruf ohne Isolate - fuer Tests, die [deriveKeyBytesRunner]
 /// ueberschreiben wollen.
