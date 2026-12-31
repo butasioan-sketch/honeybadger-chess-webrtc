@@ -7,7 +7,8 @@
 /// fremden QR-Dienst.
 library;
 
-import 'package:qr_flutter/qr_flutter.dart' show QrCode, QrErrorCorrectLevel;
+import 'package:qr_flutter/qr_flutter.dart'
+    show QrCode, QrErrorCorrectLevel, QrImage;
 
 /// Oeffentliche Adresse der Web-App/PWA.
 const String appUrl = 'https://honey-badger-chess.vercel.app';
@@ -50,3 +51,27 @@ TeilenLinks teilenLinks(String url, {String text = teilenNachricht}) {
 /// QR-Code fuer [url], lokal berechnet.
 QrCode teilenQrCode(String url) =>
     QrCode.fromData(data: url, errorCorrectLevel: qrFehlerkorrektur);
+
+/// Adresse, die der QR-Code auf der Web-Startseite (web/index.html) zeigt.
+const String webQrUrl = '$appUrl/';
+
+/// QR-Code als eigenstaendiges SVG (schwarz auf weiss, [rand] Module
+/// Ruhezone). Fuer web/qr-app.svg - erzeugt lokal, kein fremder QR-Dienst.
+/// Neu schreiben: `tool/web_qr_erzeugen.sh`.
+String teilenQrSvg(QrCode qr, {int rand = 4}) {
+  final img = QrImage(qr);
+  final n = img.moduleCount;
+  final groesse = n + 2 * rand;
+  final pfad = StringBuffer();
+  for (var r = 0; r < n; r++) {
+    for (var c = 0; c < n; c++) {
+      if (img.isDark(r, c)) pfad.write('M${c + rand} ${r + rand}h1v1h-1z');
+    }
+  }
+  return '<svg xmlns="http://www.w3.org/2000/svg" '
+      'viewBox="0 0 $groesse $groesse" shape-rendering="crispEdges" '
+      'role="img" aria-label="QR-Code: $webQrUrl">'
+      '<rect width="$groesse" height="$groesse" fill="#fff"/>'
+      '<path fill="#000" d="$pfad"/>'
+      '</svg>\n';
+}
