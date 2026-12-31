@@ -74,7 +74,11 @@ class _StartupGateState extends State<_StartupGate> {
 }
 
 class MainMenu extends StatelessWidget {
-  const MainMenu({super.key});
+  /// Adresse fuer "Unterstuetzen". Standard ist die Konstante aus
+  /// support_url.dart; Tests koennen eine andere einsetzen.
+  final String supportLink;
+
+  const MainMenu({super.key, this.supportLink = supportUrl});
 
   void _openGame(BuildContext context, bool vsComputer) {
     Navigator.of(context).push(
@@ -126,12 +130,12 @@ class MainMenu extends StatelessWidget {
                 borderRadius: BorderRadius.circular(6),
                 border: Border.all(color: HbcColors.hairline),
               ),
-              child: SelectableText(supportUrl, style: hbcMono),
+              child: SelectableText(supportLink, style: hbcMono),
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
               onPressed: () {
-                Clipboard.setData(const ClipboardData(text: supportUrl));
+                Clipboard.setData(ClipboardData(text: supportLink));
                 ScaffoldMessenger.of(ctx).showSnackBar(
                   const SnackBar(
                     content: Text('Link kopiert'),
@@ -204,12 +208,17 @@ class MainMenu extends StatelessWidget {
                   label: const Text('Teilen'),
                   style: TextButton.styleFrom(foregroundColor: HbcColors.gold),
                 ),
-                TextButton.icon(
-                  onPressed: () => _showSupportSheet(context),
-                  icon: const Icon(Icons.favorite_border, size: 16),
-                  label: const Text('Unterstützen'),
-                  style: TextButton.styleFrom(foregroundColor: HbcColors.gold),
-                ),
+                // Ausgeblendet, solange support_url.dart den Platzhalter
+                // enthaelt - kein Fantasie-Link im Build (HB-15).
+                if (istSupportUrlGesetzt(supportLink))
+                  TextButton.icon(
+                    onPressed: () => _showSupportSheet(context),
+                    icon: const Icon(Icons.favorite_border, size: 16),
+                    label: const Text('Unterstützen'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: HbcColors.gold,
+                    ),
+                  ),
                 TextButton.icon(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const LegalScreen()),
