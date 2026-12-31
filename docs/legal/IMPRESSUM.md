@@ -1,27 +1,18 @@
-# Impressum (Gerüst — noch keine finale Fassung)
+# Impressum
 
-**Platzhalter-Gerüst, kein rechtsgültiges Impressum.** Echte Angaben
-kommen von Jonny. Die App zeigt diese Datei unverändert im Menüpunkt
-„Rechtliches" an, bis Jonny sie ersetzt.
+## Angaben gemäß § 5 DDG
 
-## Angaben gemäß § 5 TMG (bzw. Nachfolgeregelung)
-
-[ANBIETER]
-[ADRESSE]
+Ioan Butas
+Kaiserstraße 143
+45699 Herten
+Deutschland
 
 ## Kontakt
 
-[EMAIL]
-[Optional: Telefon]
+E-Mail: butasioan@googlemail.com
+Telefon: +49 157 77283535
 
-## Vertretungsberechtigt
+## Verantwortlich für den Inhalt nach § 18 Abs. 2 MStV
 
-[Falls juristische Person: Name der vertretungsberechtigten Person -
-bei einer Einzelperson entfällt dieser Abschnitt]
+Ioan Butas, Anschrift wie oben
 
-## Hinweis für Jonny
-
-Ob die Adresse öffentlich erscheinen muss oder ob z.B. ein
-c/o-Dienstleister oder ein Postfach genutzt werden kann, hängt von
-Rechtsform und Wohnsitzland ab. Das ist deine Entscheidung, bevor diese
-Datei ausgefüllt wird - nicht Teil dieses Gerüsts.

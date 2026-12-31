@@ -1,56 +1,104 @@
-# Datenschutzerklärung (Gerüst — noch keine finale Fassung)
+# Datenschutzerklärung
 
-**Dieses Dokument ist ein Platzhalter-Gerüst, keine rechtsgültige
-Datenschutzerklärung.** Der Architekt (Claude) erfindet laut Auftrag
-keine Datenschutz-Fließtexte - die echten Formulierungen liefert Jonny.
-Diese Datei zeigt nur die Struktur und listet die Fakten auf, die der
-spätere Text abdecken muss. Die App zeigt diese Datei unverändert im
-Menüpunkt „Rechtliches" an, bis Jonny sie ersetzt.
+Stand: 31.12.2026
 
 ## Verantwortlicher
 
-[ANBIETER]
-[ADRESSE]
-[EMAIL]
+Ioan Butas
+Kaiserstraße 143
+45699 Herten
+Deutschland
+E-Mail: butasioan@googlemail.com
+Telefon: +49 157 77283535
 
-## Fakten, die der Text abdecken muss
+## Kurz gesagt
 
-Diese Liste ist technisch geprüft (aus dem Code, Stand HEAD `e2d575f`),
-aber selbst noch kein Fließtext - Jonny formuliert daraus die eigentliche
-Erklärung:
+Honey Badger Chess braucht kein Konto, hat keinen eigenen Server, zeigt
+keine Werbung und enthält kein Tracking, keine Analyse-Werkzeuge und kein
+Crash-Reporting an Dritte.
 
-- Keine Registrierung, keine Accounts, keine Nutzerkonten.
-- Kein Backend/Server: Schachpartien laufen direkt Peer-to-Peer über
-  WebRTC (verschlüsselter DataChannel, X25519-Schlüsseltausch +
-  ChaCha20-Poly1305, Sitzungsschlüssel per HKDF an den Handschlag
-  gebunden).
-- Der Verbindungsaufbau nutzt einen öffentlichen STUN-Server von
-  Google (`stun.l.google.com:19302`) - das ist der einzige externe
-  Dienst, den die App kontaktiert. [STUN-HINWEIS: hier erklären, dass
-  STUN beim Verbindungsaufbau die öffentliche IP-Adresse beider
-  Geräte sieht, aber keine Gesprächsinhalte/Zugdaten - die sind
-  Ende-zu-Ende verschlüsselt]
-- Der Einladungs-/Antwort-Code, den Nutzer manuell kopieren und
-  teilen (z.B. per Messenger), enthält Netzwerk-Informationen (u.a.
-  lokale IP-Adressen des Geräts als ICE-Kandidaten) - darauf weist
-  die App direkt beim Code selbst schon hin.
-- Ein sechsstelliger Sicherheitscode (Fingerprint) muss von beiden
-  Seiten außerhalb der App bestätigt werden, bevor Chat/Partie
-  beginnt - das ist ein Schutzmechanismus, keine Datenerhebung.
-- Keine Analytics, kein Tracking, keine Werbung, kein Crash-Reporting
-  an Dritte.
-- Einstellungen (KI-Schwierigkeit, 2D/3D-Anzeigepräferenz) werden nur
-  lokal auf dem Gerät gespeichert (`shared_preferences`), nie
-  übertragen.
-- Cipher-Passwörter werden nirgends gespeichert oder übertragen - nur
-  lokal und temporär im Arbeitsspeicher zur Ver-/Entschlüsselung
-  verwendet.
+## Was auf deinem Gerät gespeichert wird
 
-## Rechte der Nutzer
+Die App speichert nur drei Einstellungen lokal auf deinem Gerät
+(`shared_preferences`):
 
-[Platzhalter - hängt von Anbieter/Zuständigkeit/Rechtsform ab, liefert
-Jonny]
+- die gewählte Stärke des Computergegners,
+- ob das Brett in 2D oder 3D angezeigt wird,
+- ob die Einführung beim ersten Start schon gezeigt wurde.
+
+Diese Einstellungen werden nicht übertragen. Du löschst sie, indem du die
+App-Daten löschst oder die App deinstallierst (in der Web-Version: die
+Website-Daten im Browser löschen).
+
+Passwörter für den „Visuellen Cipher" werden weder gespeichert noch
+übertragen. Sie werden nur kurz im Arbeitsspeicher zum Ver- und
+Entschlüsseln verwendet. Chat-Nachrichten im Online-Modus stehen nur im
+Arbeitsspeicher und sind nach dem Schließen des Bildschirms weg.
+
+## Spiel gegen den Computer und zu zweit an einem Gerät
+
+Diese Modi laufen vollständig auf deinem Gerät. Dabei werden keine Daten
+gesendet.
+
+## Online-Partie direkt von Gerät zu Gerät
+
+Im Online-Modus verbinden sich zwei Geräte direkt miteinander (WebRTC).
+Züge und Nachrichten sind Ende-zu-Ende verschlüsselt (X25519-Schlüsseltausch,
+ChaCha20-Poly1305). Es gibt keinen Server von uns, über den die Partie läuft.
+
+- **STUN-Server von Google:** Für den Verbindungsaufbau fragt die App den
+  öffentlichen STUN-Server `stun.l.google.com:19302` (Google) nach der
+  öffentlichen Adresse deines Geräts. Dabei sieht Google die öffentliche
+  IP-Adresse deines Geräts und den Zeitpunkt der Anfrage. Züge und
+  Nachrichten sieht Google nicht; sie laufen verschlüsselt direkt zwischen
+  den Geräten. Rechtsgrundlage ist die Durchführung des von dir
+  gewünschten Online-Modus (Art. 6 Abs. 1 lit. b DSGVO) [prüfen lassen].
+  Google kann diese Daten auch in den USA verarbeiten [prüfen lassen:
+  Angaben zur Übermittlung in Drittländer].
+- **Einladungs- und Antwort-Code:** Den Code tauschst du selbst aus,
+  z. B. über einen Messenger deiner Wahl. Er enthält Netzwerk-Informationen
+  deines Geräts (u. a. lokale und öffentliche IP-Adressen). Darauf weist die
+  App direkt beim Code hin. Für die Übertragung gilt der Datenschutz des
+  Dienstes, den du dafür nutzt.
+- **Sicherheitscode:** Beide Seiten vergleichen einen sechsstelligen Code,
+  bevor die Partie beginnt. Das schützt vor einem Mitleser in der Mitte und
+  wird nirgends gespeichert.
+
+Die App nutzt keinen TURN-Server (Weiterleitungs-Server).
+
+## Teilen und QR-Code
+
+Der QR-Code wird auf deinem Gerät berechnet, ohne fremden QR-Dienst.
+Erst wenn du auf „WhatsApp", „Facebook" oder das Teilen-Menü tippst, wird
+die jeweilige App oder Website geöffnet. Dann gilt der Datenschutz dieses
+Anbieters. Vorher wird nichts gesendet.
+
+## Web-Version (honey-badger-chess.vercel.app)
+
+Die Web-Version wird bei Vercel Inc. gehostet, das als Auftragsverarbeiter
+im Sinne von Art. 28 DSGVO für uns tätig wird [prüfen lassen: Vertrag zur
+Auftragsverarbeitung mit Vercel]. Beim Aufruf verarbeitet Vercel technisch
+notwendige Zugriffsdaten (u. a. IP-Adresse, Zeitpunkt, aufgerufene Seite)
+für einen kurzen Zeitraum, um den Betrieb sicherzustellen (Art. 6 Abs. 1
+lit. f DSGVO). Vercel kann diese Daten auch in den USA verarbeiten
+[prüfen lassen: Angaben zur Übermittlung in Drittländer].
+
+Die Web-Version kann beim Laden Schrift- oder Programmdateien von Servern
+von Google (gstatic.com) nachladen [prüfen lassen: hängt vom Web-Build ab].
+
+## Deine Rechte
+
+Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der
+Verarbeitung deiner personenbezogenen Daten, auf Datenübertragbarkeit und
+auf Widerspruch gegen die Verarbeitung, sowie ein Beschwerderecht bei einer
+Datenschutz-Aufsichtsbehörde. Da die App keine Daten an einen Server von
+uns sendet, liegen bei uns in der Regel keine personenbezogenen Daten von
+dir vor.
+
+Zuständige Aufsichtsbehörde: Landesbeauftragte für Datenschutz und
+Informationsfreiheit Nordrhein-Westfalen (LDI NRW), Kavalleriestraße 2–4,
+40213 Düsseldorf.
 
 ## Kontakt für Datenschutzanfragen
 
-[EMAIL]
+E-Mail: butasioan@googlemail.com

@@ -8,10 +8,10 @@ import 'ui/hbc_theme.dart';
 
 /// Rechtliches-Hub: Datenschutz, Impressum, Open-Source-Lizenzen.
 ///
-/// Datenschutz/Impressum sind noch Platzhalter-Gerüst (siehe
-/// docs/legal/PRIVACY.de.md, docs/legal/IMPRESSUM.md) - echte Texte
-/// liefert Jonny. Dieser Screen zeigt genau die Dateien an, die im Repo
-/// liegen, nichts wird hier zusätzlich erfunden.
+/// Zeigt docs/legal/PRIVACY.de.md und docs/legal/IMPRESSUM.md genau so an,
+/// wie sie im Repo liegen - nichts wird hier zusaetzlich erfunden.
+/// test/legal_texts_test.dart prueft, dass kein Geruest-Platzhalter mehr
+/// darin steht.
 class LegalScreen extends StatelessWidget {
   const LegalScreen({super.key});
 
@@ -81,9 +81,8 @@ class _LegalTile extends StatelessWidget {
   }
 }
 
-/// Zeigt eine der Platzhalter-Dateien aus docs/legal/ als reinen Text an -
-/// bewusst kein Markdown-Rendering (keine neue Abhaengigkeit fuer ein
-/// Geruest, das ohnehin noch von Jonny ersetzt wird).
+/// Zeigt eine der Dateien aus docs/legal/ als reinen Text an - bewusst
+/// kein Markdown-Rendering (keine neue Abhaengigkeit).
 class _LegalDocScreen extends StatelessWidget {
   final String title;
   final String assetPath;
