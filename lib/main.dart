@@ -4,8 +4,9 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter/foundation.dart'
-    show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry;
+    show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry, kIsWeb;
 import 'package:flutter/services.dart';
+import 'aufs_handy_screen.dart';
 import 'game_screen.dart';
 import 'hbc_feedback.dart';
 import 'connection_screen.dart';
@@ -249,6 +250,19 @@ class MainMenu extends StatelessWidget {
                         hinweis: 'Text als Schachpartie verstecken',
                         onTap: () => _openCipher(context),
                       ),
+                      if (kIsWeb) ...[
+                        const SizedBox(height: 12),
+                        _MenuRow(
+                          icon: Icons.install_mobile,
+                          label: 'Aufs Handy holen',
+                          hinweis: 'Android-App oder als App auf dem iPhone',
+                          onTap: () => Navigator.of(context).push(
+                            MaterialPageRoute(
+                              builder: (_) => const AufsHandyScreen(),
+                            ),
+                          ),
+                        ),
+                      ],
                     ],
                   ),
                 ),
