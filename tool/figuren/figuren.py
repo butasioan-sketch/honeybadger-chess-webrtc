@@ -48,8 +48,8 @@ def szene():
         s.cycles.denoiser = "OPENIMAGEDENOISE"
     except Exception:
         s.cycles.use_denoising = False
-    s.render.resolution_x = 512
-    s.render.resolution_y = 512
+    s.render.resolution_x = 384
+    s.render.resolution_y = 384
     s.render.film_transparent = True
     s.render.image_settings.file_format = "PNG"
     s.render.image_settings.color_mode = "RGBA"
@@ -64,7 +64,7 @@ def szene():
     welt.use_nodes = True
     bg = welt.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (0.42, 0.40, 0.38, 1)
-    bg.inputs["Strength"].default_value = 0.55
+    bg.inputs["Strength"].default_value = 0.28
 
     # Kamera: orthografisch, leicht von oben (wie am Tisch sitzend).
     cam_d = bpy.data.cameras.new("Kamera")
@@ -91,9 +91,9 @@ def szene():
         r = Vector((0, 0, 0.8)) - Vector(ort)
         o.rotation_euler = r.to_track_quat("-Z", "Y").to_euler()
 
-    flaeche("Haupt", (-3.2, -3.6, 4.6), 900, 3.2, (1.0, 0.96, 0.90))
-    flaeche("Kante", (3.0, 2.8, 3.2), 520, 2.0, (0.92, 0.95, 1.0))
-    flaeche("Fuell", (3.6, -3.0, 1.2), 160, 3.0)
+    flaeche("Haupt", (-3.4, -3.2, 4.2), 1050, 2.6, (1.0, 0.95, 0.88))
+    flaeche("Kante", (3.2, 3.0, 2.6), 700, 1.6, (0.90, 0.94, 1.0))
+    flaeche("Fuell", (3.6, -3.0, 1.2), 55, 3.0)
 
     # Schattenfänger: nur der weiche Schatten landet im Bild.
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0))
@@ -103,7 +103,7 @@ def szene():
 
 
 # ------------------------------------------------------------------ Material
-def holz(name, farbe, dunkler, rau, lack):
+def holz(name, farbe, dunkler, rau, lack, kante=(0.35, 0.30, 0.26)):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -129,7 +129,22 @@ def holz(name, farbe, dunkler, rau, lack):
     nt.links.new(tk.outputs["Object"], mp.inputs["Vector"])
     nt.links.new(mp.outputs["Vector"], rs.inputs["Vector"])
     nt.links.new(rs.outputs["Fac"], rp.inputs["Fac"])
-    nt.links.new(rp.outputs["Color"], p.inputs["Base Color"])
+    # Kanten dunkler (wie echtes Holz im Seitenlicht): klare Silhouette,
+    # auch Elfenbein auf hellem Feld bleibt gut abgegrenzt.
+    lw = nt.nodes.new("ShaderNodeLayerWeight")
+    lw.inputs["Blend"].default_value = 0.42
+    kr = nt.nodes.new("ShaderNodeValToRGB")
+    kr.color_ramp.elements[0].position = 0.12
+    kr.color_ramp.elements[0].color = (1, 1, 1, 1)
+    kr.color_ramp.elements[1].position = 0.80
+    kr.color_ramp.elements[1].color = (*kante, 1)
+    mix = nt.nodes.new("ShaderNodeMixRGB")
+    mix.blend_type = "MULTIPLY"
+    mix.inputs["Fac"].default_value = 1.0
+    nt.links.new(lw.outputs["Facing"], kr.inputs["Fac"])
+    nt.links.new(rp.outputs["Color"], mix.inputs["Color1"])
+    nt.links.new(kr.outputs["Color"], mix.inputs["Color2"])
+    nt.links.new(mix.outputs["Color"], p.inputs["Base Color"])
     return m
 
 
@@ -343,21 +358,45 @@ def springer(m, g):
 FIGUREN = {"K": koenig, "Q": dame, "R": turm, "B": laeufer, "N": springer, "P": bauer}
 
 
+# Wie viele Blickwinkel (je 22,5°) eine Figur braucht: drehsymmetrische
+# Figuren sehen von überall gleich aus (Licht bleibt an der Kamera).
+WINKEL = {"K": 8, "Q": 1, "R": 2, "B": 8, "N": 16, "P": 1}
+# Drehschritt je Rahmen in Grad (muss zu lib/widgets/chess_board_view.dart
+# figurSchritt passen).
+SCHRITT = {"K": 45.0, "Q": 0.0, "R": 22.5, "B": 45.0, "N": 22.5, "P": 0.0}
+
+
 def main():
     liste = [f + t for f in "wb" for t in "KQRBNP"]
+    nur_winkel = os.environ.get("HBC_WINKEL")
     for code in liste:
         if WAHL and code not in WAHL:
             continue
-        leeren()
-        s = szene()
-        if code[0] == "w":
-            m = holz("Elfenbein", (0.74, 0.55, 0.32), (0.62, 0.42, 0.22), 0.36, 0.35)
-        else:
-            m = holz("Ebenholz", (0.018, 0.010, 0.007), (0.055, 0.028, 0.016), 0.30, 0.55)
-        FIGUREN[code[1]](m, gold())
-        s.render.filepath = os.path.join(AUSGABE, code + ".png")
-        bpy.ops.render.render(write_still=True)
-        print("FIGUR FERTIG", code, flush=True)
+        for i in range(WINKEL[code[1]]):
+            if nur_winkel is not None and str(i) not in nur_winkel.split(","):
+                continue
+            leeren()
+            s = szene()
+            if code[0] == "w":
+                m = holz("Elfenbein", (0.58, 0.40, 0.20), (0.44, 0.28, 0.12),
+                         0.40, 0.25, kante=(0.16, 0.11, 0.07))
+                s.view_settings.exposure = -0.75
+            else:
+                m = holz("Ebenholz", (0.018, 0.010, 0.007), (0.06, 0.03, 0.017),
+                         0.30, 0.55, kante=(0.9, 0.9, 0.9))
+            FIGUREN[code[1]](m, gold())
+            # Alles an einen Dreh-Anker hängen: Rahmen i = Brett um i·Schritt
+            # gedreht. Schwarz schaut zur anderen Seite (Springer sehen sich an).
+            anker = bpy.data.objects.new("Anker", None)
+            s.collection.objects.link(anker)
+            for ob in list(s.objects):
+                if ob.type == "MESH" and not ob.is_shadow_catcher and ob.parent is None:
+                    ob.parent = anker
+            basis = 0 if code[0] == "w" else 180
+            anker.rotation_euler = (0, 0, math.radians(basis - SCHRITT[code[1]] * i))
+            s.render.filepath = os.path.join(AUSGABE, "%s_%02d.png" % (code, i))
+            bpy.ops.render.render(write_still=True)
+            print("FIGUR FERTIG", code, i, flush=True)
 
 
 main()

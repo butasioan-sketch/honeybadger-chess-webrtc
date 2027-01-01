@@ -1,6 +1,8 @@
 // Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
 // material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
 // qr_flutter) noch flutter/material nutzen.
+import 'dart:math' as math;
+
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import '../ui/hbc_theme.dart';
@@ -23,7 +25,35 @@ String pieceGlyph(ch.PieceType t) {
 
 /// Bilddatei der gerenderten 3D-Figur (eigene Blender-Modelle,
 /// tool/figuren/figuren.py), z. B. assets/figuren/wN.webp.
-String figurBild(ch.Piece p) {
+/// Wie viele Blickwinkel je Figur gerendert sind (siehe figuren.py).
+const Map<String, int> figurWinkel = {
+  'K': 8,
+  'Q': 1,
+  'R': 2,
+  'B': 8,
+  'N': 16,
+  'P': 1,
+};
+
+/// Drehschritt eines Rahmens in Grad (0 = drehsymmetrisch).
+const Map<String, double> figurSchritt = {
+  'K': 45,
+  'Q': 0,
+  'R': 22.5,
+  'B': 45,
+  'N': 22.5,
+  'P': 0,
+};
+
+/// Rahmen-Nummer für eine Brettdrehung (Radiant) und Seite.
+int figurRahmen(String art, double drehung, {bool flipped = false}) {
+  final schritt = figurSchritt[art]!;
+  if (schritt == 0) return 0;
+  final grad = drehung * 180 / math.pi + (flipped ? 180 : 0);
+  return (grad / schritt).round() % (360 ~/ schritt) % figurWinkel[art]!;
+}
+
+String figurBild(ch.Piece p, {double drehung = 0, bool flipped = false}) {
   final t = p.type;
   final k = t == ch.Chess.KING
       ? 'K'
@@ -36,13 +66,17 @@ String figurBild(ch.Piece p) {
       : t == ch.Chess.KNIGHT
       ? 'N'
       : 'P';
-  return 'assets/figuren/${p.color == ch.Chess.WHITE ? 'w' : 'b'}$k.webp';
+  final i = figurRahmen(k, drehung, flipped: flipped);
+  final nr = i.toString().padLeft(2, '0');
+  return 'assets/figuren/${p.color == ch.Chess.WHITE ? 'w' : 'b'}${k}_$nr.webp';
 }
 
 /// Alle zwölf Figurenbilder – zum Vorladen beim Start (kein Flackern).
+/// Nur die Grundansicht (Rahmen 0) – weitere Winkel laden bei Bedarf.
 final List<String> alleFigurBilder = [
   for (final f in ['w', 'b'])
-    for (final k in ['K', 'Q', 'R', 'B', 'N', 'P']) 'assets/figuren/$f$k.webp',
+    for (final k in ['K', 'Q', 'R', 'B', 'N', 'P'])
+      'assets/figuren/$f${k}_00.webp',
 ];
 
 const _figurName = {
@@ -116,6 +150,10 @@ class ChessBoardView extends StatelessWidget {
   final String? lastTo;
   final bool flipped;
   final bool tilted;
+
+  /// Drehung des Bretts um die Hochachse (Radiant, nur in der
+  /// Tischansicht): man „geht um den Tisch herum“.
+  final double drehung;
   final void Function(String square)? onSquareTap;
 
   const ChessBoardView({
@@ -127,6 +165,7 @@ class ChessBoardView extends StatelessWidget {
     this.lastTo,
     this.flipped = false,
     this.tilted = false,
+    this.drehung = 0,
     this.onSquareTap,
   });
 
@@ -197,8 +236,9 @@ class ChessBoardView extends StatelessWidget {
         // Nach Bildschirmzeile von hinten nach vorn zeichnen (in der
         // Tischansicht verdecken nahe Figuren die fernen), die gerade
         // ziehende Figur zuletzt, damit sie über allem gleitet.
-        final figuren = <Widget>[];
+        final figurenMitTiefe = <(double, Widget)>[];
         Widget? ziehend;
+        final sinD = math.sin(drehung), cosD = math.cos(drehung);
         for (var r = 0; r < 8; r++) {
           for (var c = 0; c < 8; c++) {
             final sq = _feld(flipped ? 7 - r : r, flipped ? 7 - c : c);
@@ -215,15 +255,26 @@ class ChessBoardView extends StatelessWidget {
               start: start,
               ziel: ziel,
               groesse: feld,
-              child: _Figur(piece: p, groesse: feld, aufrecht: tilted),
+              child: _Figur(
+                piece: p,
+                groesse: feld,
+                aufrecht: tilted,
+                drehung: drehung,
+                flipped: flipped,
+              ),
             );
+            // Tiefe = Bildschirm-Höhe der Feldmitte nach der Drehung.
+            final mx = c - 3.5, my = r - 3.5;
+            final tiefe = mx * sinD + my * cosD;
             if (sq == lastTo) {
               ziehend = w;
             } else {
-              figuren.add(w);
+              figurenMitTiefe.add((tiefe, w));
             }
           }
         }
+        figurenMitTiefe.sort((a, b) => a.$1.compareTo(b.$1));
+        final figuren = [for (final f in figurenMitTiefe) f.$2];
         if (ziehend != null) figuren.add(ziehend);
 
         Widget brett = Container(
@@ -275,9 +326,17 @@ class ChessBoardView extends StatelessWidget {
         if (tilted) {
           brett = Transform(
             alignment: Alignment.center,
+            // Gedreht passt das Quadrat nur verkleinert in den Rahmen.
             transform: Matrix4.identity()
               ..setEntry(3, 2, 0.0011)
-              ..rotateX(-tischNeigung),
+              ..rotateX(-tischNeigung)
+              ..rotateZ(drehung)
+              ..scaleByDouble(
+                1 / (cosD.abs() + sinD.abs()),
+                1 / (cosD.abs() + sinD.abs()),
+                1,
+                1,
+              ),
             child: brett,
           );
         }
@@ -340,10 +399,15 @@ class _Figur extends StatelessWidget {
   final double groesse;
   final bool aufrecht;
 
+  final double drehung;
+  final bool flipped;
+
   const _Figur({
     required this.piece,
     required this.groesse,
     required this.aufrecht,
+    this.drehung = 0,
+    this.flipped = false,
   });
 
   @override
@@ -352,7 +416,7 @@ class _Figur extends StatelessWidget {
     // der Feldhöhe – hohe Figuren ragen (wie echte) ins Feld dahinter.
     final kasten = groesse * 1.7;
     Widget bild = Image.asset(
-      figurBild(piece),
+      figurBild(piece, drehung: drehung, flipped: flipped),
       width: kasten,
       height: kasten,
       filterQuality: FilterQuality.medium,
@@ -362,7 +426,10 @@ class _Figur extends StatelessWidget {
     if (aufrecht) {
       bild = Transform(
         alignment: const Alignment(0, 0.78),
-        transform: Matrix4.rotationX(tischNeigung),
+        // Erst die Brettdrehung aufheben, dann aufstellen: die Figur
+        // steht immer dem Betrachter zugewandt, ihr Bild zeigt die
+        // passende Seite (Rahmen).
+        transform: Matrix4.rotationZ(-drehung)..rotateX(tischNeigung),
         child: bild,
       );
     }
