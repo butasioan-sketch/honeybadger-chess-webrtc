@@ -4,6 +4,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import 'legal_markdown.dart';
 import 'ui/hbc_theme.dart';
 
 /// Rechtliches-Hub: Datenschutz, Impressum, Open-Source-Lizenzen.
@@ -81,8 +82,8 @@ class _LegalTile extends StatelessWidget {
   }
 }
 
-/// Zeigt eine der Dateien aus docs/legal/ als reinen Text an - bewusst
-/// kein Markdown-Rendering (keine neue Abhaengigkeit).
+/// Zeigt eine der Dateien aus docs/legal/ formatiert an (Ueberschriften,
+/// Listen, fett) - mit eigenem kleinen Leser, ohne neue Abhaengigkeit.
 class _LegalDocScreen extends StatelessWidget {
   final String title;
   final String assetPath;
@@ -99,9 +100,11 @@ class _LegalDocScreen extends StatelessWidget {
           if (!snapshot.hasData) {
             return const Center(child: CircularProgressIndicator());
           }
-          return SingleChildScrollView(
-            padding: const EdgeInsets.all(16),
-            child: SelectableText(snapshot.data!, style: hbcMono),
+          return SelectionArea(
+            child: ListView(
+              padding: const EdgeInsets.all(16),
+              children: legalWidgets(context, snapshot.data!),
+            ),
           );
         },
       ),

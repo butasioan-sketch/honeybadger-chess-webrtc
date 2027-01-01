@@ -129,9 +129,9 @@ class MainMenu extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             const Text(
-              'Die App hat keine Serverkosten (alles laeuft direkt '
-              'zwischen den Geraeten) und ist kostenlos. Wer trotzdem '
-              'etwas dalassen will:',
+              'Die App ist kostenlos und ohne Werbung. Online-Partien '
+              'laufen direkt zwischen den Geräten. Wer trotzdem etwas '
+              'dalassen will, kann über PayPal freiwillig spenden:',
               style: TextStyle(color: HbcColors.inkMuted),
             ),
             const SizedBox(height: 12),

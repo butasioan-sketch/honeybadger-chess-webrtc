@@ -73,6 +73,12 @@ Erst wenn du auf „WhatsApp", „Facebook" oder das Teilen-Menü tippst, wird
 die jeweilige App oder Website geöffnet. Dann gilt der Datenschutz dieses
 Anbieters. Vorher wird nichts gesendet.
 
+## Freiwillige Spende (PayPal)
+
+Der Menüpunkt „Unterstützen" zeigt nur einen Link zu PayPal.Me und kann ihn
+kopieren. Die App öffnet PayPal nicht selbst und sendet keine Daten. Erst wenn
+du den Link selbst im Browser öffnest, gilt der Datenschutz von PayPal.
+
 ## Web-Version (honey-badger-chess.vercel.app)
 
 Die Web-Version wird bei Vercel Inc. gehostet, das als Auftragsverarbeiter
