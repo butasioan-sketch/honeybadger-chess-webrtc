@@ -256,7 +256,7 @@ class _GameScreenState extends State<GameScreen> {
               ],
             ),
           IconButton(
-            tooltip: 'Zug zurueck',
+            tooltip: 'Zug zurück',
             icon: const Icon(Icons.undo),
             onPressed: _undo,
           ),

@@ -147,7 +147,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
               Navigator.of(ctx).pop();
               Navigator.of(context).pop();
             },
-            child: const Text('Zurueck'),
+            child: const Text('Zurück'),
           ),
         ],
       ),
@@ -314,7 +314,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              'Verschluesselte Partie - jeder Zug geht E2E ueber die Leitung.',
+              'Verschlüsselte Partie - jeder Zug geht E2E über die Leitung.',
               style: const TextStyle(color: HbcColors.inkMuted, fontSize: 12),
             ),
           ),

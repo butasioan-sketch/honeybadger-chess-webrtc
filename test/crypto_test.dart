@@ -31,7 +31,7 @@ Future<(CryptoService, CryptoService)> _connectedPair({
 }
 
 void main() {
-  test('Alice und Bob koennen verschluesselt kommunizieren', () async {
+  test('Alice und Bob koennen verschlüsselt kommunizieren', () async {
     final (alice, bob) = await _connectedPair();
 
     expect(alice.isReady, true);
@@ -48,7 +48,7 @@ void main() {
     expect(encrypted.contains('Treffen'), false);
   });
 
-  test('Ein Lauscher mit falschem Schluessel kann NICHT mitlesen', () async {
+  test('Ein Lauscher mit falschem Schlüssel kann NICHT mitlesen', () async {
     final alice = CryptoService();
     final bob = CryptoService();
     final eve = CryptoService();
@@ -97,7 +97,7 @@ void main() {
     });
 
     test('ein veraendertes Transkript (manipulierte SDP) ergibt einen anderen '
-        'Fingerprint und einen anderen Schluessel', () async {
+        'Fingerprint und einen anderen Schlüssel', () async {
       final alice = CryptoService();
       final bob = CryptoService();
       await alice.generateKeyPair();

@@ -331,7 +331,7 @@ class _ResetCameraButton extends StatelessWidget {
       color: Colors.black54,
       shape: const CircleBorder(),
       child: IconButton(
-        tooltip: 'Kamera zuruecksetzen',
+        tooltip: 'Kamera zurücksetzen',
         icon: const Icon(Icons.center_focus_strong, color: Colors.white70),
         onPressed: onPressed,
       ),

@@ -1,0 +1,110 @@
+// Zwei Browserfenster spielen HoneyBadger Chess online gegeneinander (echtes
+// WebRTC, lokal): Einladung, Antwort, Sicherheitscode, 10 Züge inkl. Rochade.
+// Aufruf: flutter build web …; python3 -m http.server 18420 -d build/web &
+//   PLAYWRIGHT_PFAD=…/node_modules/playwright node tool/online_duell.cjs http://127.0.0.1:18420
+const { chromium } = require('process.env.PLAYWRIGHT_PFAD || "playwright"');
+const URL = process.argv[2];
+const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
+
+async function bereit(page, name) {
+  await page.goto(URL, { waitUntil: 'load' });
+  await page.waitForSelector('flt-semantics-placeholder', { state: 'attached', timeout: 90000 });
+  await page.evaluate(() => document.querySelector('flt-semantics-placeholder').click());
+  await page.waitForTimeout(1500);
+  await page.getByRole('button', { name: 'Überspringen' }).click({ timeout: 60000 }).catch(() => {});
+  await page.getByRole('button', { name: /Online verbinden/ }).click({ timeout: 30000 });
+  log(name, 'im Verbindungsbildschirm');
+}
+
+(async () => {
+  const browser = await chromium.launch({
+    args: ['--disable-features=WebRtcHideLocalIpsWithMdns', '--autoplay-policy=no-user-gesture-required'],
+  });
+  const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 420, height: 860 } });
+  const fehler = [];
+  const a = await ctx.newPage();
+  const b = await ctx.newPage();
+  for (const [p, n] of [[a, 'A'], [b, 'B']]) {
+    p.on('console', (m) => { if (m.type() === 'error') fehler.push(`${n}: ${m.text()}`); });
+    p.on('pageerror', (e) => fehler.push(`${n} pageerror: ${e.message}`));
+  }
+  await bereit(a, 'A');
+  await bereit(b, 'B');
+
+  // A lädt ein
+  await a.getByRole('button', { name: 'Einladen (Code erstellen)' }).click();
+  await a.getByRole('button', { name: 'Code kopieren' }).click({ timeout: 60000 });
+  const einladung = await a.evaluate(() => navigator.clipboard.readText());
+  log('Einladungs-Code Länge', einladung.length);
+
+  // B tritt bei
+  await b.getByRole('button', { name: 'Beitreten (Code eingeben)' }).click();
+  const feldB = b.getByRole('textbox').first();
+  await feldB.click();
+  await b.evaluate((t) => navigator.clipboard.writeText(t), einladung);
+  await b.keyboard.press('Control+V');
+  await b.waitForTimeout(500);
+  const knoepfeB = await b.getByRole('button').allInnerTexts();
+  log('B Knöpfe', JSON.stringify(knoepfeB));
+  await b.getByRole('button', { name: /Antwort|Beitreten|Verbinden|erstellen/ }).last().click();
+  await b.getByRole('button', { name: /kopieren/ }).click({ timeout: 60000 });
+  const antwort = await b.evaluate(() => navigator.clipboard.readText());
+  log('Antwort-Code Länge', antwort.length);
+
+  // A setzt die Antwort ein
+  const feldA = a.getByRole('textbox', { name: /Antwort-Code/ });
+  await feldA.click();
+  await a.evaluate((t) => navigator.clipboard.writeText(t), antwort);
+  await a.keyboard.press('Control+V');
+  await a.getByRole('button', { name: 'Verbinden' }).click();
+
+  await a.waitForTimeout(8000);
+  const textA = await a.locator('flt-semantics').allInnerTexts();
+  const textB = await b.locator('flt-semantics').allInnerTexts();
+  const codeA = (textA.join(' ').match(/\b\d{3}\s?\d{3}\b/) || [])[0];
+  const codeB = (textB.join(' ').match(/\b\d{3}\s?\d{3}\b/) || [])[0];
+  log('A sieht:', textA.join(' | ').slice(0, 400));
+  log('B sieht:', textB.join(' | ').slice(0, 400));
+  log('Sicherheitscode A/B:', codeA, codeB, codeA && codeA === codeB ? 'GLEICH' : 'UNGLEICH/FEHLT');
+  await a.getByRole('button', { name: /^Stimmt (ue|ü)berein$/ }).last().click();
+  await b.getByRole('button', { name: /^Stimmt (ue|ü)berein$/ }).last().click();
+  await a.waitForTimeout(3000);
+  log('A nach Bestätigung:', (await a.locator('flt-semantics').allInnerTexts()).join(' | ').slice(0, 500));
+  // Partie starten (beide Seiten, falls nötig)
+  for (const p of [a, b]) {
+    const k = p.getByRole('button', { name: /SCHACH STARTEN/i });
+    if (await k.count()) await k.first().click().catch(() => {});
+  }
+  await a.waitForTimeout(3000);
+  const feld = (p, sq) => p.getByRole('button', { name: new RegExp('^' + sq + ',') }).first();
+  const label = async (p, sq) => {
+    const f = feld(p, sq);
+    if (!(await f.count())) return null;
+    return (await f.getAttribute('aria-label')) || (await f.innerText());
+  };
+  log('A Knöpfe Spiel:', JSON.stringify((await a.getByRole('button').allInnerTexts()).slice(0, 12)));
+  log('A e2:', await label(a, 'e2'), '| B e7:', await label(b, 'e7'));
+  // Wer ist Weiß? Der mit dem aktiven Zug-Hinweis - wir probieren A zuerst.
+  let weiss = a, schwarz = b;
+  const zuege = [['e2','e4'],['e7','e5'],['g1','f3'],['b8','c6'],['f1','c4'],['g8','f6'],['d2','d3'],['f8','c5'],['e1','g1'],['d7','d6']];
+  let ok = 0;
+  for (let i = 0; i < zuege.length; i++) {
+    const [von, nach] = zuege[i];
+    const spieler = i % 2 === 0 ? weiss : schwarz;
+    const gegner = i % 2 === 0 ? schwarz : weiss;
+    await feld(spieler, von).click({ timeout: 10000 });
+    await spieler.waitForTimeout(300);
+    await feld(spieler, nach).click({ timeout: 10000 });
+    await gegner.waitForTimeout(1500);
+    const lSp = await label(spieler, nach), lGe = await label(gegner, nach);
+    const gut = lSp && lGe && !lSp.includes('leer') && lSp.split(',')[1] === lGe.split(',')[1];
+    log(`Zug ${i + 1} ${von}-${nach}:`, gut ? 'OK' : 'FEHLT', '|', lSp, '|', lGe);
+    if (!gut && i === 0) { [weiss, schwarz] = [b, a]; i = -1; log('tausche Farben'); continue; }
+    if (gut) ok++; else break;
+  }
+  log(`Züge über die Leitung angekommen: ${ok}/${zuege.length}`);
+  await a.screenshot({ path: require('os').tmpdir() + '/hbc-duell-a.png' });
+  await b.screenshot({ path: require('os').tmpdir() + '/hbc-duell-b.png' });
+  log('Konsolenfehler:', fehler.length ? fehler.slice(0, 10) : 'keine');
+  await browser.close();
+})().catch((e) => { console.error('ABBRUCH', e.message); process.exit(1); });

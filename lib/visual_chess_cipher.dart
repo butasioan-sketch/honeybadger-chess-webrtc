@@ -163,7 +163,7 @@ List<String> _bigIntToMoves(BigInt value) {
   while (remaining > BigInt.zero) {
     if (moves.length >= maxCipherPlies) {
       throw VisualChessCipherError(
-        'Nachricht zu lang fuer den visuellen Cipher (Limit: '
+        'Nachricht zu lang für den visuellen Cipher (Limit: '
         '$maxCipherPlies Halbzuege). Bitte kuerzere Nachricht oder '
         'kuerzeres Passwort verwenden.',
       );
@@ -194,7 +194,7 @@ BigInt _movesToBigInt(List<String> moves) {
     final idx = alphabet.indexWhere((m) => moveKey(m) == key);
     if (idx == -1) {
       throw VisualChessCipherError(
-        'Ungueltiger oder an dieser Stelle unmoeglicher Zug in der '
+        'Ungültiger oder an dieser Stelle unmöglicher Zug in der '
         'Zugfolge: "$key".',
       );
     }
@@ -271,7 +271,7 @@ Future<String> decodeMovesAsText(List<String> moves, String passphrase) async {
   // _movesToBigInt versuchen, sie komplett zu verarbeiten (DoS).
   if (moves.length > maxCipherPlies) {
     throw VisualChessCipherError(
-      'Zu viele Zuege fuer den visuellen Cipher (Limit: $maxCipherPlies '
+      'Zu viele Züge für den visuellen Cipher (Limit: $maxCipherPlies '
       'Halbzuege).',
     );
   }
@@ -285,7 +285,7 @@ Future<String> decodeMovesAsText(List<String> moves, String passphrase) async {
       (framed[1] << 24) | (framed[2] << 16) | (framed[3] << 8) | framed[4];
   if (framed.length != 5 + payloadLength || payloadLength < _saltLength) {
     throw VisualChessCipherError(
-      'Beschaedigte Cipher-Daten (Laenge passt nicht zur Kopfangabe).',
+      'Beschädigte Cipher-Daten (Länge passt nicht zur Kopfangabe).',
     );
   }
   final payload = framed.sublist(5);

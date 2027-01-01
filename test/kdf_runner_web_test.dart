@@ -13,7 +13,7 @@ void main() {
     expect(identical(kdfRunnerFuer(web: false), deriveKeyBytesInline), isFalse);
   });
 
-  test('beide Wege liefern denselben Schluessel', () async {
+  test('beide Wege liefern denselben Schlüssel', () async {
     final req = KdfRequest('geheim12345'.codeUnits, List<int>.filled(16, 7));
     final direkt = await kdfRunnerFuer(web: true)(req);
     final isolate = await kdfRunnerFuer(web: false)(req);
