@@ -237,7 +237,6 @@ class ChessBoardView extends StatelessWidget {
         // Tischansicht verdecken nahe Figuren die fernen), die gerade
         // ziehende Figur zuletzt, damit sie über allem gleitet.
         final figurenMitTiefe = <(double, Widget)>[];
-        Widget? ziehend;
         final sinD = math.sin(drehung), cosD = math.cos(drehung);
         for (var r = 0; r < 8; r++) {
           for (var c = 0; c < 8; c++) {
@@ -266,16 +265,13 @@ class ChessBoardView extends StatelessWidget {
             // Tiefe = Bildschirm-Höhe der Feldmitte nach der Drehung.
             final mx = c - 3.5, my = r - 3.5;
             final tiefe = mx * sinD + my * cosD;
-            if (sq == lastTo) {
-              ziehend = w;
-            } else {
-              figurenMitTiefe.add((tiefe, w));
-            }
+            // Auch die zuletzt gezogene Figur nach Tiefe: sonst stünde sie
+            // nach einer Drehung dauerhaft vor näheren Figuren.
+            figurenMitTiefe.add((tiefe, w));
           }
         }
         figurenMitTiefe.sort((a, b) => a.$1.compareTo(b.$1));
         final figuren = [for (final f in figurenMitTiefe) f.$2];
-        if (ziehend != null) figuren.add(ziehend);
 
         Widget brett = Container(
           width: seite,
@@ -331,9 +327,11 @@ class ChessBoardView extends StatelessWidget {
               ..setEntry(3, 2, 0.0011)
               ..rotateX(-tischNeigung)
               ..rotateZ(drehung)
+              // Perspektive vergrößert den nahen Rand: gedreht etwas Reserve,
+              // damit alle Felder in der Tippfläche bleiben.
               ..scaleByDouble(
-                1 / (cosD.abs() + sinD.abs()),
-                1 / (cosD.abs() + sinD.abs()),
+                (drehung == 0 ? 1.0 : 0.92) / (cosD.abs() + sinD.abs()),
+                (drehung == 0 ? 1.0 : 0.92) / (cosD.abs() + sinD.abs()),
                 1,
                 1,
               ),

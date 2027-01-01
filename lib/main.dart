@@ -321,11 +321,14 @@ class _Startseite extends StatelessWidget {
     const rand = 16.0, luecke = 12.0;
     final nutz = (breite - 2 * rand).clamp(0.0, 1100.0);
     final quer = breite > hoehe * 1.25; // Querformat / Desktop
-    final spalten = nutz >= 900
+    final schrift = MediaQuery.textScalerOf(context).scale(1);
+    var spalten = nutz >= 900
         ? haupt.length.clamp(1, 5)
         : nutz >= 560
         ? 3
         : 2;
+    // Große Systemschrift: größere, dafür weniger Waben je Reihe.
+    if (schrift > 1.3) spalten = (spalten - 1).clamp(1, 5);
 
     // Kopf: Münze + Titel, schrumpft mit der Höhe.
     final muenze = (hoehe * (quer ? 0.18 : 0.15)).clamp(52.0, 150.0);
@@ -460,6 +463,7 @@ class _KleineKachel extends StatelessWidget {
     return Semantics(
       button: true,
       label: k.label,
+      onTap: k.onTap,
       excludeSemantics: true,
       child: Material(
         color: Colors.transparent,
@@ -612,26 +616,40 @@ class _Waben extends StatelessWidget {
   static const double luecke = 8;
   static const double verhaeltnis = 1.1547; // Höhe/Breite, Spitze oben
 
-  /// Reihen: abwechselnd volle und um eins kürzere (versetzte) Reihen.
+  /// Reihen: abwechselnd volle und um eins kürzere Reihen (echte Wabe,
+  /// z. B. 2-1-2 oder 3-2). Geht das nicht auf (4 Kacheln → 2-1-1), gleich
+  /// lange Reihen, jede zweite um eine halbe Wabe versetzt.
   static List<int> reihen(int n, int spalten) {
     if (spalten >= n) return [n];
-    final r = <int>[];
-    var rest = n;
-    var voll = true;
-    while (rest > 0) {
-      final k = (voll ? spalten : spalten - 1).clamp(1, rest);
-      r.add(k);
-      rest -= k;
-      voll = !voll;
+    if (spalten > 1) {
+      final r = <int>[];
+      var rest = n;
+      var voll = true;
+      while (rest > 0) {
+        final soll = voll ? spalten : spalten - 1;
+        if (rest < soll) break;
+        r.add(soll);
+        rest -= soll;
+        voll = !voll;
+      }
+      if (rest == 0) return r;
     }
-    return r;
+    final pro = spalten > 1 ? (spalten - 1).clamp(1, spalten) : 1;
+    final breit = n <= spalten * 2 && spalten > 1 ? (n / 2).ceil() : pro;
+    return [for (var i = 0; i < n; i += breit) (n - i).clamp(0, breit)];
   }
+
+  /// Gleich lange Reihen brauchen einen Versatz (halbe Wabe).
+  static bool versetzt(List<int> r) =>
+      r.length > 1 && r.every((k) => k == r.first);
 
   /// Breite eines Sechsecks, das in Breite und Höhe passt.
   static double wabenBreite(int n, int spalten, double breite, double hoehe) {
     final r = reihen(n, spalten);
     final maxProReihe = r.reduce((a, b) => a > b ? a : b);
-    final nachBreite = (breite - (maxProReihe - 1) * luecke) / maxProReihe;
+    final extra = versetzt(r) ? 0.5 : 0.0;
+    final nachBreite =
+        (breite - (maxProReihe - 1) * luecke) / (maxProReihe + extra);
     // Einzelreihe (Desktop): Zickzack braucht eine halbe Wabe extra Höhe.
     final hFaktor = r.length == 1
         ? verhaeltnis * 1.5
@@ -675,9 +693,14 @@ class _Waben extends StatelessWidget {
       hoeheGesamt = h * 1.5;
     } else {
       var y = 0.0;
-      for (final anzahl in r) {
+      final mitVersatz = versetzt(r);
+      for (var z = 0; z < r.length; z++) {
+        final anzahl = r[z];
         final gesamt = anzahl * w + (anzahl - 1) * luecke;
-        final start = (breite - gesamt) / 2;
+        // Gleich lange Reihen: abwechselnd eine Viertelwabe links/rechts,
+        // zusammen der halbe Wabenversatz.
+        final versatz = mitVersatz ? (z.isEven ? -1 : 1) * (w + luecke) / 4 : 0;
+        final start = (breite - gesamt) / 2 + versatz;
         for (var k = 0; k < anzahl; k++) {
           kinder.add(
             Positioned(
@@ -754,6 +777,7 @@ class _Wabe extends StatelessWidget {
       button: true,
       label: k.label,
       hint: k.hinweis,
+      onTap: k.onTap,
       excludeSemantics: true,
       child: LayoutBuilder(
         builder: (context, c) {

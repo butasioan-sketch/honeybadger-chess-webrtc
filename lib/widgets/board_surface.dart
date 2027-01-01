@@ -62,30 +62,33 @@ class _BoardSurfaceState extends State<BoardSurface> {
       onSquareTap: widget.onSquareTap,
     );
     if (!widget.use3D) return brett;
-    return Stack(
+    // Knöpfe unter dem Brett, nie über spielbaren Feldern.
+    return Column(
       children: [
-        GestureDetector(
-          behavior: HitTestBehavior.deferToChild,
-          onHorizontalDragUpdate: (d) => _dreheUm(d.delta.dx * 0.012),
-          child: brett,
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.deferToChild,
+            onHorizontalDragUpdate: (d) => _dreheUm(d.delta.dx * 0.012),
+            child: Center(child: brett),
+          ),
         ),
-        Positioned(
-          right: 0,
-          bottom: 0,
+        SizedBox(
+          height: 44,
           child: Row(
-            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
                 tooltip: 'Brett nach links drehen',
                 onPressed: () => _dreheUm(-math.pi / 4),
                 icon: const Icon(Icons.rotate_left),
               ),
-              if (_drehung.abs() > 0.01)
-                IconButton(
-                  tooltip: 'Brett gerade stellen',
-                  onPressed: () => setState(() => _drehung = 0),
-                  icon: const Icon(Icons.center_focus_strong_outlined),
-                ),
+              IconButton(
+                tooltip: 'Brett gerade stellen',
+                onPressed: _drehung.abs() > 0.01
+                    ? () => setState(() => _drehung = 0)
+                    : null,
+                icon: const Icon(Icons.center_focus_strong_outlined),
+              ),
               IconButton(
                 tooltip: 'Brett nach rechts drehen',
                 onPressed: () => _dreheUm(math.pi / 4),
