@@ -174,7 +174,7 @@ class _RaumScreenState extends State<RaumScreen> {
     final liste = raum.nachrichten;
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Privater Raum'),
@@ -229,7 +229,7 @@ class _LeererRaum extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
         padding: EdgeInsets.all(32),
         child: Column(
@@ -419,10 +419,7 @@ class _Blase extends StatelessWidget {
                     ),
                   Text(
                     zeit,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: HbcColors.inkMuted,
-                    ),
+                    style: TextStyle(fontSize: 11, color: HbcColors.inkMuted),
                   ),
                   if (mir) ...[
                     const SizedBox(width: 4),
@@ -497,10 +494,7 @@ class _DateiInhalt extends StatelessWidget {
                     ),
                     Text(
                       groesseText(n.groesse),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: HbcColors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
                     ),
                   ],
                 ),
@@ -515,7 +509,7 @@ class _DateiInhalt extends StatelessWidget {
                 IconButton(
                   tooltip: 'Abbrechen',
                   onPressed: onAbbrechen,
-                  icon: const Icon(Icons.close, color: HbcColors.inkMuted),
+                  icon: Icon(Icons.close, color: HbcColors.inkMuted),
                 ),
             ],
           ),

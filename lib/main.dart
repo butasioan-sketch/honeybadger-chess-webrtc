@@ -8,6 +8,7 @@ import 'package:flutter/foundation.dart'
 import 'package:flutter/services.dart';
 import 'aufs_handy_screen.dart';
 import 'game_screen.dart';
+import 'widgets/chess_board_view.dart' show alleFigurBilder;
 import 'hbc_feedback.dart';
 import 'connection_screen.dart';
 import 'cipher_screen.dart';
@@ -23,6 +24,7 @@ Future<void> main() async {
   LicenseRegistry.addLicense(_schriftLizenzen);
   // Vor dem ersten Bild laden, damit der Schalter gleich richtig steht.
   await HbcFeedback.ladeEinstellung();
+  await ladeThema();
   runApp(const HoneyBadgerChessApp());
 }
 
@@ -38,11 +40,17 @@ class HoneyBadgerChessApp extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Honey Badger Chess',
-      debugShowCheckedModeBanner: false,
-      theme: buildHbcTheme(),
-      home: const _StartupGate(),
+    // Bei Themenwechsel wird die ganze App mit den neuen Farben neu
+    // aufgebaut (Schlüssel = Thema).
+    return ValueListenableBuilder<HbcThema>(
+      valueListenable: hbcThema,
+      builder: (context, thema, _) => MaterialApp(
+        key: ValueKey(thema),
+        title: 'Honey Badger Chess',
+        debugShowCheckedModeBanner: false,
+        theme: buildHbcTheme(),
+        home: const _StartupGate(),
+      ),
     );
   }
 }
@@ -66,6 +74,15 @@ class _StartupGateState extends State<_StartupGate> {
     _load();
   }
 
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Figurenbilder vorladen, damit das Brett sofort vollständig erscheint.
+    for (final b in alleFigurBilder) {
+      precacheImage(AssetImage(b), context).ignore();
+    }
+  }
+
   Future<void> _load() async {
     final seen = await hasSeenOnboarding();
     if (!mounted) return;
@@ -82,7 +99,7 @@ class _StartupGateState extends State<_StartupGate> {
   @override
   Widget build(BuildContext context) {
     if (_seen == null) {
-      return const Scaffold(backgroundColor: HbcColors.obsidian);
+      return Scaffold(backgroundColor: HbcColors.obsidian);
     }
     return _seen!
         ? const MainMenu()
@@ -133,7 +150,7 @@ class MainMenu extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               'Die App ist kostenlos und ohne Werbung. Online-Partien '
               'laufen direkt zwischen den Geräten. Wer trotzdem etwas '
               'dalassen will, kann über PayPal freiwillig spenden:',
@@ -191,12 +208,18 @@ class MainMenu extends StatelessWidget {
               const _Muenze(),
               const SizedBox(height: 22),
               ShaderMask(
-                shaderCallback: (r) => const LinearGradient(
-                  colors: [
-                    Color(0xFFF3D98B),
-                    Color(0xFFD4AF37),
-                    Color(0xFFF3D98B),
-                  ],
+                shaderCallback: (r) => LinearGradient(
+                  colors: hbcThema.value == HbcThema.hell
+                      ? const [
+                          Color(0xFF8A6A1F),
+                          Color(0xFFB8891E),
+                          Color(0xFF7A5A14),
+                        ]
+                      : const [
+                          Color(0xFFF3D98B),
+                          Color(0xFFD4AF37),
+                          Color(0xFFF3D98B),
+                        ],
                 ).createShader(r),
                 child: const Text(
                   'HONEY BADGER CHESS',
@@ -210,7 +233,7 @@ class MainMenu extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 8),
-              const Text(
+              Text(
                 'Schach mit Biss. Direkt von Gerät zu Gerät.',
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
@@ -291,6 +314,7 @@ class MainMenu extends StatelessWidget {
                         foregroundColor: HbcColors.gold,
                       ),
                     ),
+                  const ThemaSchalter(),
                   const KlangSchalter(),
                   TextButton.icon(
                     onPressed: () => Navigator.of(context).push(
@@ -410,12 +434,23 @@ class _MenuRow extends StatelessWidget {
         child: Ink(
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(14),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
-              colors: [Color(0xFF1E1A14), Color(0xFF12100C)],
+              colors: hbcThema.value == HbcThema.hell
+                  ? const [Color(0xFFFFFDF8), Color(0xFFF4EADA)]
+                  : const [Color(0xFF1E1A14), Color(0xFF12100C)],
             ),
             border: Border.all(color: const Color(0x66D4AF37)),
+            boxShadow: hbcThema.value == HbcThema.hell
+                ? const [
+                    BoxShadow(
+                      color: Color(0x1A5A3A10),
+                      blurRadius: 10,
+                      offset: Offset(0, 3),
+                    ),
+                  ]
+                : null,
           ),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
@@ -440,7 +475,7 @@ class _MenuRow extends StatelessWidget {
                   children: [
                     Text(
                       label,
-                      style: const TextStyle(
+                      style: TextStyle(
                         fontSize: 17,
                         fontWeight: FontWeight.w700,
                         color: HbcColors.ink,
@@ -449,10 +484,7 @@ class _MenuRow extends StatelessWidget {
                     const SizedBox(height: 2),
                     Text(
                       hinweis,
-                      style: const TextStyle(
-                        fontSize: 13,
-                        color: HbcColors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 13, color: HbcColors.inkMuted),
                     ),
                   ],
                 ),

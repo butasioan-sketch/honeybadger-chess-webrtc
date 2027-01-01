@@ -104,6 +104,7 @@ flutter:
     - docs/legal/IMPRESSUM.md
     - assets/fonts/OFL.txt
     - assets/sounds/
+    - assets/figuren/
 
   # Schachfiguren aus einer mitgelieferten Schrift (Teilmenge von Noto Sans
   # Symbols 2, OFL) - sonst laedt der Web-Build die Glyphen von

@@ -63,7 +63,7 @@ class CipherScreen extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               'Das ist kein Messenger. Es gibt keine Server, keine '
               'Zustellung, keine Kontakte - nur eine Zugfolge, die du '
               'selbst kopierst und irgendwie an die andere Person bringst '
@@ -73,7 +73,7 @@ class CipherScreen extends StatelessWidget {
               style: TextStyle(color: HbcColors.inkMuted),
             ),
             const SizedBox(height: 12),
-            const Text(
+            Text(
               'Kurze Nachrichten (grob bis ~200 Zeichen) sind am '
               'zuverlässigsten - der Zufallsweg durchs Schachbrett kann bei '
               'längeren Nachrichten vorzeitig in einem Matt/Patt enden und '
@@ -185,7 +185,7 @@ class _EncoderTabState extends State<_EncoderTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'Text mit Passwort verschlüsseln - das Ergebnis sieht wie eine '
             'ganz normale Schachpartie aus. Kurze Nachrichten (grob bis '
             '~200 Zeichen) funktionieren am zuverlässigsten: der Zufallsweg '
@@ -364,7 +364,7 @@ class _DecoderTabState extends State<_DecoderTab> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          const Text(
+          Text(
             'Zugfolge (aus dem Verschlüsseln-Tab) und Passwort einfügen, '
             'um die Nachricht zurückzubekommen.',
             style: TextStyle(color: HbcColors.inkMuted),
@@ -571,7 +571,7 @@ class _CipherPlaybackBoardState extends State<_CipherPlaybackBoard> {
         const SizedBox(height: 8),
         Text(
           'Zug $_ply / ${widget.moves.length}',
-          style: const TextStyle(color: HbcColors.inkMuted),
+          style: TextStyle(color: HbcColors.inkMuted),
         ),
         const SizedBox(height: 4),
         Row(

@@ -12,7 +12,7 @@ import 'package:honey_badger_chess/widgets/chess_board_view.dart';
 // Ohne mitgelieferte Schrift laedt der Web-Build die Figuren-Glyphen von
 // fonts.gstatic.com nach (Preview-Test 31.12.2026, Paket 2 / HB-03).
 void main() {
-  testWidgets('alle 32 Figuren nutzen die mitgelieferte Schrift', (
+  testWidgets('alle 32 Figuren erscheinen als gerenderte Figurenbilder', (
     tester,
   ) async {
     await tester.pumpWidget(
@@ -26,15 +26,20 @@ void main() {
         ),
       ),
     );
-    const glyphen = {'♚', '♛', '♜', '♝', '♞', '♟'};
-    final figuren = tester
-        .widgetList<Text>(find.byType(Text))
-        .where((t) => glyphen.contains(t.data))
+    final bilder = tester
+        .widgetList<Image>(find.byType(Image))
+        .map((i) => i.image)
+        .whereType<ResizeImage>()
+        .map((r) => (r.imageProvider as AssetImage).assetName)
         .toList();
-    // Drei Ebenen je Figur (Schatten, Kontur, Füllung) → 32 Figuren = 96 Texte.
-    expect(figuren, hasLength(96));
-    for (final t in figuren) {
-      expect(t.style?.fontFamily, pieceFontFamily);
+    expect(bilder, hasLength(32));
+    expect(bilder.where((b) => b == 'assets/figuren/wK.webp'), hasLength(1));
+    expect(bilder.where((b) => b == 'assets/figuren/bP.webp'), hasLength(8));
+  });
+
+  test('alle 12 Figurenbilder liegen im Repo', () {
+    for (final b in alleFigurBilder) {
+      expect(File(b).existsSync(), isTrue, reason: b);
     }
   });
 

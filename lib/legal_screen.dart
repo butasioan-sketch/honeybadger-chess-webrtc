@@ -76,7 +76,7 @@ class _LegalTile extends StatelessWidget {
     return ListTile(
       leading: Icon(icon, color: HbcColors.gold),
       title: Text(label),
-      trailing: const Icon(Icons.chevron_right, color: HbcColors.inkMuted),
+      trailing: Icon(Icons.chevron_right, color: HbcColors.inkMuted),
       onTap: onTap,
     );
   }

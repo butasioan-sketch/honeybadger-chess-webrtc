@@ -99,7 +99,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: _finish,
-                child: const Text(
+                child: Text(
                   'Überspringen',
                   style: TextStyle(color: HbcColors.inkMuted),
                 ),
@@ -134,7 +134,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           step.body,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             color: HbcColors.inkMuted,
                             height: 1.4,
