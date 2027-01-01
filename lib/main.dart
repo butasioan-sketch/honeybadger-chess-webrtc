@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart'
     show LicenseEntry, LicenseEntryWithLineBreaks, LicenseRegistry;
 import 'package:flutter/services.dart';
 import 'game_screen.dart';
+import 'hbc_feedback.dart';
 import 'connection_screen.dart';
 import 'cipher_screen.dart';
 import 'legal_screen.dart';
@@ -17,7 +18,10 @@ import 'teilen_sheet.dart';
 import 'ui/hbc_theme.dart';
 
 void main() {
+  WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(_schriftLizenzen);
+  // Klang-Einstellung laden, ohne den Start aufzuhalten.
+  HbcFeedback.ladeEinstellung();
   runApp(const HoneyBadgerChessApp());
 }
 
@@ -231,6 +235,7 @@ class MainMenu extends StatelessWidget {
                       foregroundColor: HbcColors.gold,
                     ),
                   ),
+                const KlangSchalter(),
                 TextButton.icon(
                   onPressed: () => Navigator.of(context).push(
                     MaterialPageRoute(builder: (_) => const LegalScreen()),
@@ -297,6 +302,34 @@ class _MenuRow extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Menü-Knopf „Klang an/aus“ (gespeichert, Haptik bleibt).
+class KlangSchalter extends StatefulWidget {
+  const KlangSchalter({super.key});
+
+  @override
+  State<KlangSchalter> createState() => _KlangSchalterState();
+}
+
+class _KlangSchalterState extends State<KlangSchalter> {
+  @override
+  Widget build(BuildContext context) {
+    final an = HbcFeedback.klangAn;
+    return TextButton.icon(
+      onPressed: () async {
+        await HbcFeedback.setzeKlang(!an);
+        if (!an) HbcFeedback.move();
+        if (mounted) setState(() {});
+      },
+      icon: Icon(
+        an ? Icons.volume_up_outlined : Icons.volume_off_outlined,
+        size: 16,
+      ),
+      label: Text(an ? 'Klang an' : 'Klang aus'),
+      style: TextButton.styleFrom(foregroundColor: HbcColors.inkMuted),
     );
   }
 }
