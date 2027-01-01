@@ -25,14 +25,14 @@ class _OnboardingStep {
 const _steps = [
   _OnboardingStep(
     icon: Icons.sports_esports,
-    title: 'Schach zuerst',
+    title: 'Schach mit Biss',
     body:
-        'Lokal gegen den Computer oder einen Freund am selben Gerät - '
-        'klassisch in 2D oder mit einem echten 3D-Brett.',
+        'Gegen den Dachs (den Computer) oder zu zweit an einem Gerät – '
+        'flach von oben oder als Tischansicht.',
   ),
   _OnboardingStep(
     icon: Icons.shield_outlined,
-    title: 'Optional: ein sicherer Kanal zu zweit',
+    title: 'Direkt von Gerät zu Gerät',
     body:
         'Online-Partien laufen direkt zwischen zwei Geräten (WebRTC, '
         'Ende-zu-Ende verschlüsselt) - kein Server, kein Konto. Ihr '
@@ -42,8 +42,8 @@ const _steps = [
         'drumherum.',
   ),
   _OnboardingStep(
-    icon: Icons.extension_outlined,
-    title: 'Optional: der visuelle Cipher',
+    icon: Icons.key_outlined,
+    title: 'Geheimbotschaft im Spiel',
     body:
         'Eine Nachricht lässt sich mit einem Passwort in eine ganz '
         'normale Schachpartie verwandeln - die Züge sind die Nachricht. '
@@ -121,8 +121,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(step.icon, size: 72, color: HbcColors.gold),
-                        const SizedBox(height: 28),
+                        _Bild(step: step, erstes: i == 0),
+                        const SizedBox(height: 32),
                         Text(
                           step.title,
                           textAlign: TextAlign.center,
@@ -176,6 +176,47 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Bild eines Schritts: beim ersten die Logo-Münze, sonst ein Goldmedaillon
+/// mit Symbol – dieselbe Bildsprache wie das Hauptmenü.
+class _Bild extends StatelessWidget {
+  final _OnboardingStep step;
+  final bool erstes;
+
+  const _Bild({required this.step, required this.erstes});
+
+  @override
+  Widget build(BuildContext context) {
+    const schein = [
+      BoxShadow(color: Color(0x55D4AF37), blurRadius: 48, spreadRadius: 4),
+    ];
+    if (erstes) {
+      return Container(
+        width: 190,
+        height: 190,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: schein,
+        ),
+        child: Image.asset('assets/brand/muenze_400.webp', width: 190),
+      );
+    }
+    return Container(
+      width: 128,
+      height: 128,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: schein,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFF3D98B), Color(0xFFD4AF37), Color(0xFF8A6A1F)],
+        ),
+      ),
+      child: Icon(step.icon, size: 60, color: const Color(0xFF14110D)),
     );
   }
 }

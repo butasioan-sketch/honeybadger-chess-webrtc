@@ -23,7 +23,7 @@ void main() {
         expect(find.byKey(ValueKey('square_$file$rank')), findsOneWidget);
       }
     }
-    expect(find.text('Weiss am Zug'), findsOneWidget);
+    expect(find.text('Weiß am Zug'), findsOneWidget);
   });
 
   testWidgets('Antippen von e2 dann e4 fuehrt den Zug aus (lokales Spiel)', (

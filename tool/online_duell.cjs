@@ -12,7 +12,7 @@ async function bereit(page, name) {
   await page.evaluate(() => document.querySelector('flt-semantics-placeholder').click());
   await page.waitForTimeout(1500);
   await page.getByRole('button', { name: 'Überspringen' }).click({ timeout: 60000 }).catch(() => {});
-  await page.getByRole('button', { name: /Online verbinden/ }).click({ timeout: 30000 });
+  await page.getByRole('button', { name: /Online – direkt/ }).click({ timeout: 30000 });
   log(name, 'im Verbindungsbildschirm');
 }
 
@@ -93,6 +93,7 @@ async function bereit(page, name) {
     const [von, nach] = zuege[i];
     const spieler = i % 2 === 0 ? weiss : schwarz;
     const gegner = i % 2 === 0 ? schwarz : weiss;
+    await spieler.bringToFront();
     await feld(spieler, von).click({ timeout: 10000 });
     await spieler.waitForTimeout(300);
     await feld(spieler, nach).click({ timeout: 10000 });

@@ -23,8 +23,8 @@ void main() {
       'Hauptmenue', (tester) async {
     await pumpApp(tester);
 
-    expect(find.text('Schach zuerst'), findsOneWidget);
-    expect(find.text('Gegen Computer spielen'), findsNothing);
+    expect(find.text('Schach mit Biss'), findsOneWidget);
+    expect(find.text('Gegen den Dachs'), findsNothing);
   });
 
   testWidgets('"Überspringen" fuehrt direkt zum Hauptmenue und merkt sich '
@@ -34,7 +34,7 @@ void main() {
     await tester.tap(find.text('Überspringen'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Gegen Computer spielen'), findsOneWidget);
+    expect(find.text('Gegen den Dachs'), findsOneWidget);
     final prefs = await SharedPreferences.getInstance();
     expect(prefs.getBool('onboarding_seen'), isTrue);
   });
@@ -44,18 +44,18 @@ void main() {
   ) async {
     await pumpApp(tester);
 
-    expect(find.text('Schach zuerst'), findsOneWidget);
+    expect(find.text('Schach mit Biss'), findsOneWidget);
     await tester.tap(find.text('Weiter'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Optional: ein sicherer Kanal zu zweit'), findsOneWidget);
+    expect(find.text('Direkt von Gerät zu Gerät'), findsOneWidget);
     await tester.tap(find.text('Weiter'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Optional: der visuelle Cipher'), findsOneWidget);
+    expect(find.text('Geheimbotschaft im Spiel'), findsOneWidget);
     await tester.tap(find.text('Los geht\'s'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Gegen Computer spielen'), findsOneWidget);
+    expect(find.text('Gegen den Dachs'), findsOneWidget);
   });
 }

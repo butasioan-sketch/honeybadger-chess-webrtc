@@ -578,7 +578,7 @@ class _CipherPlaybackBoardState extends State<_CipherPlaybackBoard> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
-              tooltip: _use3D ? 'Zu 2D wechseln' : 'Zu 3D wechseln',
+              tooltip: _use3D ? 'Draufsicht' : 'Tischansicht',
               icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
               onPressed: _toggleBoardMode,
             ),

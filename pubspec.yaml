@@ -38,8 +38,6 @@ dependencies:
   flutter_webrtc: ^1.5.2
   cryptography: ^2.9.0
   shared_preferences: ^2.5.5
-  flutter_cube: ^0.1.1
-  vector_math: ^2.2.0
   meta: ^1.17.0
   qr_flutter: ^4.1.0
   share_plus: ^13.3.1
@@ -98,7 +96,7 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/brand/logo_1024.png
+    - assets/brand/muenze_400.webp
     - assets/brand/icon_foreground.png
     - docs/legal/PRIVACY.de.md
     - docs/legal/IMPRESSUM.md
