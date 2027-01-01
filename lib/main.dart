@@ -198,137 +198,299 @@ class MainMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final haupt = <_Kachel>[
+      _Kachel(
+        Icons.psychology_outlined,
+        'Gegen den Dachs',
+        'Gegen den Computer · 3 Stärken',
+        () => _openGame(context, true),
+      ),
+      _Kachel(
+        Icons.people_outline,
+        'Zu zweit',
+        'Ein Gerät, abwechselnd ziehen',
+        () => _openGame(context, false),
+      ),
+      _Kachel(
+        Icons.lock_outline,
+        'Online – direkt',
+        'Ohne Server und Konto, Ende-zu-Ende verschlüsselt',
+        () => _openConnection(context),
+      ),
+      _Kachel(
+        Icons.key_outlined,
+        'Geheimbotschaft',
+        'Text als Schachpartie verstecken',
+        () => _openCipher(context),
+      ),
+      if (kIsWeb)
+        _Kachel(
+          Icons.install_mobile,
+          'Aufs Handy holen',
+          'Android-App oder als App auf dem iPhone',
+          () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute(builder: (_) => const AufsHandyScreen())),
+        ),
+    ];
+    final klein = <_Kachel>[
+      _Kachel(
+        Icons.share_outlined,
+        'Teilen',
+        null,
+        () => showTeilenSheet(context),
+      ),
+      // Ausgeblendet, solange support_url.dart den Platzhalter enthält.
+      if (istSupportUrlGesetzt(supportLink))
+        _Kachel(
+          Icons.favorite_border,
+          'Unterstützen',
+          null,
+          () => _showSupportSheet(context),
+        ),
+      _Kachel(
+        hbcThema.value == HbcThema.hell
+            ? Icons.dark_mode_outlined
+            : Icons.light_mode_outlined,
+        hbcThema.value == HbcThema.hell ? 'Dunkel' : 'Hell',
+        null,
+        () => setzeThema(
+          hbcThema.value == HbcThema.hell ? HbcThema.dunkel : HbcThema.hell,
+        ),
+      ),
+      _Kachel(
+        HbcFeedback.klangAn
+            ? Icons.volume_up_outlined
+            : Icons.volume_off_outlined,
+        HbcFeedback.klangAn ? 'Klang an' : 'Klang aus',
+        null,
+        () async {
+          final an = HbcFeedback.klangAn;
+          await HbcFeedback.setzeKlang(!an);
+          if (!an) HbcFeedback.move();
+          (context as Element).markNeedsBuild();
+        },
+      ),
+      _Kachel(
+        Icons.gavel_outlined,
+        'Rechtliches',
+        null,
+        () => Navigator.of(
+          context,
+        ).push(MaterialPageRoute(builder: (_) => const LegalScreen())),
+      ),
+    ];
     return Scaffold(
-      body: Center(
-        child: SingleChildScrollView(
-          padding: const EdgeInsets.symmetric(vertical: 24),
+      body: SafeArea(
+        child: LayoutBuilder(
+          builder: (context, c) => _Startseite(
+            breite: c.maxWidth,
+            hoehe: c.maxHeight,
+            haupt: haupt,
+            klein: klein,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// Eine Kachel der Startseite.
+class _Kachel {
+  final IconData icon;
+  final String label;
+  final String? hinweis;
+  final VoidCallback onTap;
+  const _Kachel(this.icon, this.label, this.hinweis, this.onTap);
+}
+
+/// Startseite als Kacheln, die sich jedem Bildschirm anpassen: alles auf
+/// einen Blick, ohne Scrollen (nur bei extrem kleinen Fenstern scrollbar).
+class _Startseite extends StatelessWidget {
+  final double breite, hoehe;
+  final List<_Kachel> haupt, klein;
+  const _Startseite({
+    required this.breite,
+    required this.hoehe,
+    required this.haupt,
+    required this.klein,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    const rand = 16.0, luecke = 12.0;
+    final nutz = (breite - 2 * rand).clamp(0.0, 1100.0);
+    final quer = breite > hoehe * 1.25; // Querformat / Desktop
+    final schrift = MediaQuery.textScalerOf(context).scale(1);
+    var spalten = nutz >= 900
+        ? haupt.length.clamp(1, 5)
+        : nutz >= 560
+        ? 3
+        : 2;
+    // Große Systemschrift: größere, dafür weniger Waben je Reihe.
+    if (schrift > 1.3) spalten = (spalten - 1).clamp(1, 5);
+
+    // Kopf: Münze + Titel, schrumpft mit der Höhe.
+    final muenze = (hoehe * (quer ? 0.18 : 0.15)).clamp(52.0, 150.0);
+    final kopf = muenze + 74;
+    final kleinH = (hoehe * 0.11).clamp(62.0, 84.0);
+    // 16 px Reserve für Schrift-Rundungen und große Systemschrift.
+    final rest = hoehe - kopf - kleinH - 3 * luecke - 2 * rand - 16;
+    final passt = _Waben.wabenHoehe(haupt.length, spalten, nutz, rest) >= 108;
+    final inhalt = Padding(
+      padding: const EdgeInsets.all(rand),
+      child: Center(
+        child: SizedBox(
+          width: nutz,
           child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              const _Muenze(),
-              const SizedBox(height: 22),
-              ShaderMask(
-                shaderCallback: (r) => LinearGradient(
-                  colors: hbcThema.value == HbcThema.hell
-                      ? const [
-                          Color(0xFF8A6A1F),
-                          Color(0xFFB8891E),
-                          Color(0xFF7A5A14),
-                        ]
-                      : const [
-                          Color(0xFFF3D98B),
-                          Color(0xFFD4AF37),
-                          Color(0xFFF3D98B),
-                        ],
-                ).createShader(r),
-                child: const Text(
-                  'HONEY BADGER CHESS',
-                  textAlign: TextAlign.center,
-                  style: TextStyle(
-                    fontSize: 24,
-                    fontWeight: FontWeight.w800,
-                    letterSpacing: 3,
-                    color: Colors.white,
-                  ),
-                ),
+              _Muenze(groesse: muenze),
+              const SizedBox(height: 10),
+              const _Titel(),
+              const SizedBox(height: luecke * 2),
+              _Waben(
+                kacheln: haupt,
+                spalten: spalten,
+                breite: nutz,
+                hoehe: passt ? rest : 360,
               ),
-              const SizedBox(height: 8),
-              Text(
-                'Schach mit Biss. Direkt von Gerät zu Gerät.',
-                textAlign: TextAlign.center,
-                style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
-              ),
-              const SizedBox(height: 32),
-              ConstrainedBox(
-                constraints: const BoxConstraints(maxWidth: 380),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Column(
-                    children: [
-                      _MenuRow(
-                        icon: Icons.psychology_outlined,
-                        label: 'Gegen den Dachs',
-                        hinweis: 'Gegen den Computer · 3 Stärken',
-                        onTap: () => _openGame(context, true),
-                      ),
-                      const SizedBox(height: 12),
-                      _MenuRow(
-                        icon: Icons.people_outline,
-                        label: 'Zu zweit',
-                        hinweis: 'Ein Gerät, abwechselnd ziehen',
-                        onTap: () => _openGame(context, false),
-                      ),
-                      const SizedBox(height: 12),
-                      _MenuRow(
-                        icon: Icons.lock_outline,
-                        label: 'Online – direkt',
-                        hinweis:
-                            'Ohne Server und Konto, Ende-zu-Ende verschlüsselt',
-                        onTap: () => _openConnection(context),
-                      ),
-                      const SizedBox(height: 12),
-                      _MenuRow(
-                        icon: Icons.key_outlined,
-                        label: 'Geheimbotschaft',
-                        hinweis: 'Text als Schachpartie verstecken',
-                        onTap: () => _openCipher(context),
-                      ),
-                      if (kIsWeb) ...[
-                        const SizedBox(height: 12),
-                        _MenuRow(
-                          icon: Icons.install_mobile,
-                          label: 'Aufs Handy holen',
-                          hinweis: 'Android-App oder als App auf dem iPhone',
-                          onTap: () => Navigator.of(context).push(
-                            MaterialPageRoute(
-                              builder: (_) => const AufsHandyScreen(),
-                            ),
-                          ),
-                        ),
-                      ],
+              const SizedBox(height: luecke),
+              SizedBox(
+                height: kleinH,
+                child: Row(
+                  children: [
+                    for (var i = 0; i < klein.length; i++) ...[
+                      if (i > 0) const SizedBox(width: 8),
+                      Expanded(child: _KleineKachel(klein[i])),
                     ],
-                  ),
+                  ],
                 ),
-              ),
-              const SizedBox(height: 24),
-              Wrap(
-                alignment: WrapAlignment.center,
-                spacing: 4,
-                children: [
-                  TextButton.icon(
-                    onPressed: () => showTeilenSheet(context),
-                    icon: const Icon(Icons.share_outlined, size: 16),
-                    label: const Text('Teilen'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: HbcColors.gold,
-                    ),
-                  ),
-                  // Ausgeblendet, solange support_url.dart den Platzhalter
-                  // enthaelt - kein Fantasie-Link im Build (HB-15).
-                  if (istSupportUrlGesetzt(supportLink))
-                    TextButton.icon(
-                      onPressed: () => _showSupportSheet(context),
-                      icon: const Icon(Icons.favorite_border, size: 16),
-                      label: const Text('Unterstützen'),
-                      style: TextButton.styleFrom(
-                        foregroundColor: HbcColors.gold,
-                      ),
-                    ),
-                  const ThemaSchalter(),
-                  const KlangSchalter(),
-                  TextButton.icon(
-                    onPressed: () => Navigator.of(context).push(
-                      MaterialPageRoute(builder: (_) => const LegalScreen()),
-                    ),
-                    icon: const Icon(Icons.gavel_outlined, size: 16),
-                    label: const Text('Rechtliches'),
-                    style: TextButton.styleFrom(
-                      foregroundColor: HbcColors.inkMuted,
-                    ),
-                  ),
-                ],
               ),
             ],
+          ),
+        ),
+      ),
+    );
+    // Immer volle Höhe; scrollt nur, falls es wirklich nicht passt.
+    return SingleChildScrollView(
+      child: ConstrainedBox(
+        constraints: BoxConstraints(minHeight: hoehe),
+        child: Center(child: inhalt),
+      ),
+    );
+  }
+}
+
+class _Titel extends StatelessWidget {
+  const _Titel();
+
+  @override
+  Widget build(BuildContext context) {
+    final hell = hbcThema.value == HbcThema.hell;
+    return Column(
+      children: [
+        ShaderMask(
+          shaderCallback: (r) => LinearGradient(
+            colors: hell
+                ? const [
+                    Color(0xFF8A6A1F),
+                    Color(0xFFB8891E),
+                    Color(0xFF7A5A14),
+                  ]
+                : const [
+                    Color(0xFFF3D98B),
+                    Color(0xFFD4AF37),
+                    Color(0xFFF3D98B),
+                  ],
+          ).createShader(r),
+          child: const FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              'HONEY BADGER CHESS',
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 24,
+                fontWeight: FontWeight.w800,
+                letterSpacing: 3,
+                color: Colors.white,
+              ),
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Text(
+          'Schach mit Biss. Direkt von Gerät zu Gerät.',
+          textAlign: TextAlign.center,
+          style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
+        ),
+      ],
+    );
+  }
+}
+
+BoxDecoration _kachelDeko() {
+  final hell = hbcThema.value == HbcThema.hell;
+  return BoxDecoration(
+    borderRadius: BorderRadius.circular(16),
+    gradient: LinearGradient(
+      begin: Alignment.topLeft,
+      end: Alignment.bottomRight,
+      colors: hell
+          ? const [Color(0xFFFFFDF8), Color(0xFFF4EADA)]
+          : const [Color(0xFF1E1A14), Color(0xFF12100C)],
+    ),
+    border: Border.all(color: const Color(0x66D4AF37)),
+    boxShadow: hell
+        ? const [
+            BoxShadow(
+              color: Color(0x1A5A3A10),
+              blurRadius: 10,
+              offset: Offset(0, 3),
+            ),
+          ]
+        : null,
+  );
+}
+
+/// Kleine Kachel: Symbol über kurzem Wort (Teilen, Klang, Thema …).
+class _KleineKachel extends StatelessWidget {
+  final _Kachel k;
+  const _KleineKachel(this.k);
+
+  @override
+  Widget build(BuildContext context) {
+    return Semantics(
+      button: true,
+      label: k.label,
+      onTap: k.onTap,
+      excludeSemantics: true,
+      child: Material(
+        color: Colors.transparent,
+        child: InkWell(
+          onTap: k.onTap,
+          borderRadius: BorderRadius.circular(14),
+          child: Ink(
+            decoration: _kachelDeko().copyWith(
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(k.icon, color: HbcColors.gold, size: 22),
+                const SizedBox(height: 4),
+                FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 4),
+                    child: Text(
+                      k.label,
+                      style: TextStyle(fontSize: 12, color: HbcColors.ink),
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       ),
@@ -343,7 +505,8 @@ bool hbcDauerAnimationen = true;
 /// Logo-Münze mit warmem Honig-Schein, atmet ganz leicht (aus, wenn das
 /// System „Bewegung reduzieren“ meldet).
 class _Muenze extends StatefulWidget {
-  const _Muenze();
+  final double groesse;
+  const _Muenze({this.groesse = 168});
 
   @override
   State<_Muenze> createState() => _MuenzeState();
@@ -376,8 +539,8 @@ class _MuenzeState extends State<_Muenze> with SingleTickerProviderStateMixin {
       builder: (context, kind) {
         final w = still ? 0.5 : Curves.easeInOut.transform(_c.value);
         return Container(
-          width: 168,
-          height: 168,
+          width: widget.groesse,
+          height: widget.groesse,
           decoration: BoxDecoration(
             shape: BoxShape.circle,
             boxShadow: [
@@ -387,7 +550,7 @@ class _MuenzeState extends State<_Muenze> with SingleTickerProviderStateMixin {
                   const Color(0x66D4AF37),
                   w,
                 )!,
-                blurRadius: 40 + 20 * w,
+                blurRadius: (40 + 20 * w) * widget.groesse / 168,
                 spreadRadius: 2 + 4 * w,
               ),
             ],
@@ -400,98 +563,9 @@ class _MuenzeState extends State<_Muenze> with SingleTickerProviderStateMixin {
         image: true,
         child: Image.asset(
           'assets/brand/muenze_400.webp',
-          width: 168,
-          height: 168,
+          width: widget.groesse,
+          height: widget.groesse,
           filterQuality: FilterQuality.medium,
-        ),
-      ),
-    );
-  }
-}
-
-/// Menü-Karte: Symbol, Name, ein Satz Erklärung. Goldkante wie die Münze.
-class _MenuRow extends StatelessWidget {
-  final IconData icon;
-  final String label;
-  final String hinweis;
-  final VoidCallback onTap;
-
-  const _MenuRow({
-    required this.icon,
-    required this.label,
-    required this.hinweis,
-    required this.onTap,
-  });
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(14),
-        splashColor: const Color(0x33D4AF37),
-        child: Ink(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(14),
-            gradient: LinearGradient(
-              begin: Alignment.topLeft,
-              end: Alignment.bottomRight,
-              colors: hbcThema.value == HbcThema.hell
-                  ? const [Color(0xFFFFFDF8), Color(0xFFF4EADA)]
-                  : const [Color(0xFF1E1A14), Color(0xFF12100C)],
-            ),
-            border: Border.all(color: const Color(0x66D4AF37)),
-            boxShadow: hbcThema.value == HbcThema.hell
-                ? const [
-                    BoxShadow(
-                      color: Color(0x1A5A3A10),
-                      blurRadius: 10,
-                      offset: Offset(0, 3),
-                    ),
-                  ]
-                : null,
-          ),
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
-          child: Row(
-            children: [
-              Container(
-                width: 40,
-                height: 40,
-                decoration: const BoxDecoration(
-                  shape: BoxShape.circle,
-                  gradient: LinearGradient(
-                    begin: Alignment.topLeft,
-                    end: Alignment.bottomRight,
-                    colors: [Color(0xFFF3D98B), Color(0xFF8A6A1F)],
-                  ),
-                ),
-                child: Icon(icon, color: const Color(0xFF14110D), size: 22),
-              ),
-              const SizedBox(width: 14),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      label,
-                      style: TextStyle(
-                        fontSize: 17,
-                        fontWeight: FontWeight.w700,
-                        color: HbcColors.ink,
-                      ),
-                    ),
-                    const SizedBox(height: 2),
-                    Text(
-                      hinweis,
-                      style: TextStyle(fontSize: 13, color: HbcColors.inkMuted),
-                    ),
-                  ],
-                ),
-              ),
-              Icon(Icons.chevron_right, color: HbcColors.gold, size: 22),
-            ],
-          ),
         ),
       ),
     );
@@ -522,6 +596,279 @@ class _KlangSchalterState extends State<KlangSchalter> {
       ),
       label: Text(an ? 'Klang an' : 'Klang aus'),
       style: TextButton.styleFrom(foregroundColor: HbcColors.inkMuted),
+    );
+  }
+}
+
+/// Bienenwabe: Reihen abwechselnd mit [spalten] und [spalten]−1 Sechsecken,
+/// versetzt wie echte Waben. Größe so, dass alles in [hoehe] passt.
+class _Waben extends StatelessWidget {
+  final List<_Kachel> kacheln;
+  final int spalten;
+  final double breite, hoehe;
+  const _Waben({
+    required this.kacheln,
+    required this.spalten,
+    required this.breite,
+    required this.hoehe,
+  });
+
+  static const double luecke = 8;
+  static const double verhaeltnis = 1.1547; // Höhe/Breite, Spitze oben
+
+  /// Reihen: abwechselnd volle und um eins kürzere Reihen (echte Wabe,
+  /// z. B. 2-1-2 oder 3-2). Geht das nicht auf (4 Kacheln → 2-1-1), gleich
+  /// lange Reihen, jede zweite um eine halbe Wabe versetzt.
+  static List<int> reihen(int n, int spalten) {
+    if (spalten >= n) return [n];
+    if (spalten > 1) {
+      final r = <int>[];
+      var rest = n;
+      var voll = true;
+      while (rest > 0) {
+        final soll = voll ? spalten : spalten - 1;
+        if (rest < soll) break;
+        r.add(soll);
+        rest -= soll;
+        voll = !voll;
+      }
+      if (rest == 0) return r;
+    }
+    final pro = spalten > 1 ? (spalten - 1).clamp(1, spalten) : 1;
+    final breit = n <= spalten * 2 && spalten > 1 ? (n / 2).ceil() : pro;
+    return [for (var i = 0; i < n; i += breit) (n - i).clamp(0, breit)];
+  }
+
+  /// Gleich lange Reihen brauchen einen Versatz (halbe Wabe).
+  static bool versetzt(List<int> r) =>
+      r.length > 1 && r.every((k) => k == r.first);
+
+  /// Breite eines Sechsecks, das in Breite und Höhe passt.
+  static double wabenBreite(int n, int spalten, double breite, double hoehe) {
+    final r = reihen(n, spalten);
+    final maxProReihe = r.reduce((a, b) => a > b ? a : b);
+    final extra = versetzt(r) ? 0.5 : 0.0;
+    final nachBreite =
+        (breite - (maxProReihe - 1) * luecke) / (maxProReihe + extra);
+    // Einzelreihe (Desktop): Zickzack braucht eine halbe Wabe extra Höhe.
+    final hFaktor = r.length == 1
+        ? verhaeltnis * 1.5
+        : verhaeltnis * (1 + 0.75 * (r.length - 1));
+    final nachHoehe = (hoehe - (r.length - 1) * luecke * 0.5) / hFaktor;
+    return nachBreite < nachHoehe ? nachBreite : nachHoehe;
+  }
+
+  static double wabenHoehe(int n, int spalten, double breite, double hoehe) =>
+      wabenBreite(n, spalten, breite, hoehe) * verhaeltnis;
+
+  @override
+  Widget build(BuildContext context) {
+    final r = reihen(kacheln.length, spalten);
+    final w = wabenBreite(
+      kacheln.length,
+      spalten,
+      breite,
+      hoehe,
+    ).clamp(90.0, 230.0);
+    final h = w * verhaeltnis;
+    final kinder = <Widget>[];
+    var i = 0;
+    double hoeheGesamt = 0;
+    if (r.length == 1) {
+      // Eine Reihe: Zickzack (jede zweite Wabe eine halbe Höhe tiefer).
+      final n = r.first;
+      final gesamt = n * w + (n - 1) * (luecke - w * 0.0);
+      final start = (breite - gesamt) / 2;
+      for (var k = 0; k < n; k++) {
+        kinder.add(
+          Positioned(
+            left: start + k * (w + luecke),
+            top: k.isOdd ? h * 0.5 : 0,
+            width: w,
+            height: h,
+            child: _Wabe(kacheln[i++]),
+          ),
+        );
+      }
+      hoeheGesamt = h * 1.5;
+    } else {
+      var y = 0.0;
+      final mitVersatz = versetzt(r);
+      for (var z = 0; z < r.length; z++) {
+        final anzahl = r[z];
+        final gesamt = anzahl * w + (anzahl - 1) * luecke;
+        // Gleich lange Reihen: abwechselnd eine Viertelwabe links/rechts,
+        // zusammen der halbe Wabenversatz.
+        final versatz = mitVersatz ? (z.isEven ? -1 : 1) * (w + luecke) / 4 : 0;
+        final start = (breite - gesamt) / 2 + versatz;
+        for (var k = 0; k < anzahl; k++) {
+          kinder.add(
+            Positioned(
+              left: start + k * (w + luecke),
+              top: y,
+              width: w,
+              height: h,
+              child: _Wabe(kacheln[i++]),
+            ),
+          );
+        }
+        y += h * 0.75 + luecke * 0.5;
+      }
+      hoeheGesamt = y - h * 0.75 - luecke * 0.5 + h;
+    }
+    return SizedBox(
+      width: breite,
+      height: hoeheGesamt,
+      child: Stack(clipBehavior: Clip.none, children: kinder),
+    );
+  }
+}
+
+/// Sechseck (Spitze oben) als Pfad.
+Path _sechseck(Size s) {
+  final w = s.width, h = s.height;
+  return Path()
+    ..moveTo(w / 2, 0)
+    ..lineTo(w, h * 0.25)
+    ..lineTo(w, h * 0.75)
+    ..lineTo(w / 2, h)
+    ..lineTo(0, h * 0.75)
+    ..lineTo(0, h * 0.25)
+    ..close();
+}
+
+class _SechseckClipper extends CustomClipper<Path> {
+  @override
+  Path getClip(Size size) => _sechseck(size);
+  @override
+  bool shouldReclip(covariant CustomClipper<Path> oldClipper) => false;
+}
+
+class _SechseckRand extends CustomPainter {
+  final bool hell;
+  _SechseckRand(this.hell);
+  @override
+  void paint(Canvas canvas, Size size) {
+    final p = _sechseck(
+      Size(size.width - 3, size.height - 3),
+    ).shift(const Offset(1.5, 1.5));
+    canvas.drawPath(
+      p,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.6
+        ..color = hell ? const Color(0x99B8891E) : const Color(0x88D4AF37),
+    );
+  }
+
+  @override
+  bool shouldRepaint(covariant _SechseckRand alt) => alt.hell != hell;
+}
+
+/// Eine Wabe: Sechseck mit Goldkante, Medaillon, Name, kurzer Satz.
+class _Wabe extends StatelessWidget {
+  final _Kachel k;
+  const _Wabe(this.k);
+
+  @override
+  Widget build(BuildContext context) {
+    final hell = hbcThema.value == HbcThema.hell;
+    return Semantics(
+      button: true,
+      label: k.label,
+      hint: k.hinweis,
+      onTap: k.onTap,
+      excludeSemantics: true,
+      child: LayoutBuilder(
+        builder: (context, c) {
+          final w = c.maxWidth;
+          final symbol = (w * 0.30).clamp(30.0, 58.0);
+          final mitHinweis = w >= 150 && k.hinweis != null;
+          return CustomPaint(
+            foregroundPainter: _SechseckRand(hell),
+            child: ClipPath(
+              clipper: _SechseckClipper(),
+              child: Material(
+                color: Colors.transparent,
+                child: Ink(
+                  decoration: BoxDecoration(
+                    gradient: LinearGradient(
+                      begin: Alignment.topCenter,
+                      end: Alignment.bottomCenter,
+                      colors: hell
+                          ? const [Color(0xFFFFFDF8), Color(0xFFF1E3C8)]
+                          : const [Color(0xFF241E15), Color(0xFF110F0B)],
+                    ),
+                  ),
+                  child: InkWell(
+                    onTap: k.onTap,
+                    splashColor: const Color(0x44D4AF37),
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(
+                        horizontal: w * 0.10,
+                        vertical: w * 0.22,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            width: symbol,
+                            height: symbol,
+                            decoration: const BoxDecoration(
+                              shape: BoxShape.circle,
+                              gradient: LinearGradient(
+                                begin: Alignment.topLeft,
+                                end: Alignment.bottomRight,
+                                colors: [Color(0xFFF3D98B), Color(0xFF8A6A1F)],
+                              ),
+                            ),
+                            child: Icon(
+                              k.icon,
+                              color: const Color(0xFF14110D),
+                              size: symbol * 0.52,
+                            ),
+                          ),
+                          SizedBox(height: w * 0.05),
+                          // Gleiche Schriftgröße in allen Waben (aus der
+                          // Wabenbreite), notfalls zweizeilig.
+                          Text(
+                            k.label,
+                            textAlign: TextAlign.center,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: TextStyle(
+                              fontSize: (w * 0.095).clamp(12.0, 16.0),
+                              height: 1.15,
+                              fontWeight: FontWeight.w700,
+                              color: HbcColors.ink,
+                            ),
+                          ),
+                          if (mitHinweis) ...[
+                            const SizedBox(height: 2),
+                            Flexible(
+                              child: Text(
+                                k.hinweis!,
+                                textAlign: TextAlign.center,
+                                maxLines: 2,
+                                overflow: TextOverflow.ellipsis,
+                                style: TextStyle(
+                                  fontSize: 11.5,
+                                  height: 1.2,
+                                  color: HbcColors.inkMuted,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          );
+        },
+      ),
     );
   }
 }

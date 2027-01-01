@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:chess/chess.dart' as ch;
 // Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
 // material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
@@ -11,7 +13,7 @@ import 'chess_board_view.dart';
 /// ansicht (perspektivisch gekipptes Brett, aufrechte Figuren). Die alte
 /// flutter_cube-Engine ist entfernt: sie schnitt Dreiecke an der Kamera
 /// nicht ab (schwarzes Dreieck, abgeschnittene Figuren im Browser).
-class BoardSurface extends StatelessWidget {
+class BoardSurface extends StatefulWidget {
   final ch.Chess game;
   final bool use3D;
   final String? selected;
@@ -34,16 +36,68 @@ class BoardSurface extends StatelessWidget {
   });
 
   @override
+  State<BoardSurface> createState() => _BoardSurfaceState();
+}
+
+/// Tischansicht mit 360°: seitlich wischen dreht das Brett, die Knöpfe
+/// ⟲ ⟳ drehen in 45°-Schritten, Doppeltippen auf den Knopf stellt gerade.
+class _BoardSurfaceState extends State<BoardSurface> {
+  double _drehung = 0;
+
+  void _dreheUm(double winkel) => setState(() {
+    _drehung = (_drehung + winkel) % (2 * math.pi);
+  });
+
+  @override
   Widget build(BuildContext context) {
-    return ChessBoardView(
-      game: game,
-      selected: selected,
-      targets: targets,
-      lastFrom: lastFrom,
-      lastTo: lastTo,
-      flipped: flipped,
-      tilted: use3D,
-      onSquareTap: onSquareTap,
+    final brett = ChessBoardView(
+      game: widget.game,
+      selected: widget.selected,
+      targets: widget.targets,
+      lastFrom: widget.lastFrom,
+      lastTo: widget.lastTo,
+      flipped: widget.flipped,
+      tilted: widget.use3D,
+      drehung: widget.use3D ? _drehung : 0,
+      onSquareTap: widget.onSquareTap,
+    );
+    if (!widget.use3D) return brett;
+    // Knöpfe unter dem Brett, nie über spielbaren Feldern.
+    return Column(
+      children: [
+        Expanded(
+          child: GestureDetector(
+            behavior: HitTestBehavior.deferToChild,
+            onHorizontalDragUpdate: (d) => _dreheUm(d.delta.dx * 0.012),
+            child: Center(child: brett),
+          ),
+        ),
+        SizedBox(
+          height: 44,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              IconButton(
+                tooltip: 'Brett nach links drehen',
+                onPressed: () => _dreheUm(-math.pi / 4),
+                icon: const Icon(Icons.rotate_left),
+              ),
+              IconButton(
+                tooltip: 'Brett gerade stellen',
+                onPressed: _drehung.abs() > 0.01
+                    ? () => setState(() => _drehung = 0)
+                    : null,
+                icon: const Icon(Icons.center_focus_strong_outlined),
+              ),
+              IconButton(
+                tooltip: 'Brett nach rechts drehen',
+                onPressed: () => _dreheUm(math.pi / 4),
+                icon: const Icon(Icons.rotate_right),
+              ),
+            ],
+          ),
+        ),
+      ],
     );
   }
 }

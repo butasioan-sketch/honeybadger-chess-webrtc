@@ -33,8 +33,8 @@ void main() {
         .map((a) => a.assetName)
         .toList();
     expect(bilder, hasLength(32));
-    expect(bilder.where((b) => b == 'assets/figuren/wK.webp'), hasLength(1));
-    expect(bilder.where((b) => b == 'assets/figuren/bP.webp'), hasLength(8));
+    expect(bilder.where((b) => b == 'assets/figuren/wK_00.webp'), hasLength(1));
+    expect(bilder.where((b) => b == 'assets/figuren/bP_00.webp'), hasLength(8));
   });
 
   test('alle 12 Figurenbilder liegen im Repo', () {

@@ -9,5 +9,5 @@ os.makedirs(ziel, exist_ok=True)
 for name in sorted(os.listdir(quelle)):
     if name.endswith(".png"):
         bild = Image.open(os.path.join(quelle, name)).convert("RGBA")
-        bild.save(os.path.join(ziel, name[:-4] + ".webp"), "WEBP", quality=88, method=6)
+        bild.save(os.path.join(ziel, name[:-4] + ".webp"), "WEBP", quality=88, method=4)
         print(name[:-4] + ".webp")
