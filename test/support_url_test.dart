@@ -27,6 +27,11 @@ void main() {
       expect(istSupportUrlGesetzt(''), isFalse);
     });
 
+    test('Release nutzt Jonnys PayPal.Me-Link', () {
+      expect(supportUrl, 'https://paypal.me/ioanbutas');
+      expect(istSupportUrlGesetzt(supportUrl), isTrue);
+    });
+
     test('echte Adresse gilt als gesetzt', () {
       expect(istSupportUrlGesetzt('https://example.org/spende'), isTrue);
     });

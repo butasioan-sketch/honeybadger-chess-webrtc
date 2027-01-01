@@ -7,7 +7,7 @@ import 'package:honey_badger_chess/chess3d/board_raycast.dart';
 
 void main() {
   group('squareCenter3D / squareAtWorldXZ', () {
-    test('Rundreise fuer alle 64 Felder liefert dasselbe Feld zurueck', () {
+    test('Rundreise für alle 64 Felder liefert dasselbe Feld zurück', () {
       for (var file = 0; file < 8; file++) {
         for (var rank = 1; rank <= 8; rank++) {
           final square = '${String.fromCharCode(97 + file)}$rank';
@@ -33,7 +33,7 @@ void main() {
   });
 
   group('screenPointToSquare', () {
-    test('Kamera senkrecht ueber dem Brett trifft das erwartete Feld', () {
+    test('Kamera senkrecht über dem Brett trifft das erwartete Feld', () {
       final camera = Camera(
         position: Vector3(0, 10, 0),
         target: Vector3(0, 0, 0),

@@ -19,12 +19,13 @@ Crash-Reporting an Dritte.
 
 ## Was auf deinem Gerät gespeichert wird
 
-Die App speichert nur drei Einstellungen lokal auf deinem Gerät
+Die App speichert nur vier Einstellungen lokal auf deinem Gerät
 (`shared_preferences`):
 
 - die gewählte Stärke des Computergegners,
 - ob das Brett in 2D oder 3D angezeigt wird,
-- ob die Einführung beim ersten Start schon gezeigt wurde.
+- ob die Einführung beim ersten Start schon gezeigt wurde,
+- ob der Klang an oder aus ist.
 
 Diese Einstellungen werden nicht übertragen. Du löschst sie, indem du die
 App-Daten löschst oder die App deinstallierst (in der Web-Version: die
@@ -72,6 +73,12 @@ Der QR-Code wird auf deinem Gerät berechnet, ohne fremden QR-Dienst.
 Erst wenn du auf „WhatsApp", „Facebook" oder das Teilen-Menü tippst, wird
 die jeweilige App oder Website geöffnet. Dann gilt der Datenschutz dieses
 Anbieters. Vorher wird nichts gesendet.
+
+## Freiwillige Spende (PayPal)
+
+Der Menüpunkt „Unterstützen" zeigt nur einen Link zu PayPal.Me und kann ihn
+kopieren. Die App öffnet PayPal nicht selbst und sendet keine Daten. Erst wenn
+du den Link selbst im Browser öffnest, gilt der Datenschutz von PayPal.
 
 ## Web-Version (honey-badger-chess.vercel.app)
 

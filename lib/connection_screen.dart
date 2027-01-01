@@ -122,8 +122,8 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         setState(() {
           _connected = true;
           _status = _crypto.isReady
-              ? 'Verbunden & Ende-zu-Ende verschluesselt.'
-              : 'Verbunden (kein Schluessel!).';
+              ? 'Verbunden & Ende-zu-Ende verschlüsselt.'
+              : 'Verbunden (kein Schlüssel!).';
         });
       }
     };
@@ -168,7 +168,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       // manipulierter/vertauschter Code als gueltige Antwort durchgehen.
       if (guestPub.length != 32) {
         throw const FormatException(
-          'Oeffentlicher Schluessel hat nicht die erwartete Laenge.',
+          'Öffentlicher Schlüssel hat nicht die erwartete Länge.',
         );
       }
       if (data['type'] != 'answer') {
@@ -188,7 +188,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       );
       setState(() {
         _busy = false;
-        _status = 'Schluessel ausgetauscht, verbinde ...';
+        _status = 'Schlüssel ausgetauscht, verbinde ...';
       });
     } catch (e) {
       setState(() {
@@ -214,7 +214,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       // Audit S1: siehe _hostAcceptAnswer - dieselbe Pruefung spiegelverkehrt.
       if (hostPub.length != 32) {
         throw const FormatException(
-          'Oeffentlicher Schluessel hat nicht die erwartete Laenge.',
+          'Öffentlicher Schlüssel hat nicht die erwartete Länge.',
         );
       }
       if (data['type'] != 'offer') {
@@ -242,7 +242,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         _localCode = _encodeSignal(full, myPub);
         _remoteCtrl.clear();
         _busy = false;
-        _status = 'Antwort-Code bereit. Zurueck schicken.';
+        _status = 'Antwort-Code bereit. Zurück schicken.';
       });
     } catch (e) {
       setState(() {
@@ -305,7 +305,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       _role = _Role.none;
       _localCode = '';
       _status =
-          'Verbindung abgebrochen - Sicherheitscode stimmte nicht ueberein.';
+          'Verbindung abgebrochen - Sicherheitscode stimmte nicht überein.';
     });
   }
 
@@ -326,7 +326,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Online verbinden (verschluesselt)')),
+      appBar: AppBar(title: const Text('Online verbinden (verschlüsselt)')),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -386,7 +386,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
             ),
             const SizedBox(height: 8),
             const Text(
-              'Lies diesen Code deinem Freund vor - persoenlich oder ueber '
+              'Lies diesen Code deinem Freund vor - persönlich oder über '
               'einen anderen Kanal als den Einladungs-Code. Nur wenn beide '
               'Seiten denselben Code sehen, ist die Verbindung sicher vor '
               'einem Mittelsmann.',
@@ -408,7 +408,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: _rejectFingerprint,
-                    child: const Text('Stimmt NICHT ueberein'),
+                    child: const Text('Stimmt NICHT überein'),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -419,7 +419,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
                       backgroundColor: HbcColors.success,
                       foregroundColor: HbcColors.obsidian,
                     ),
-                    child: const Text('Stimmt ueberein'),
+                    child: const Text('Stimmt überein'),
                   ),
                 ),
               ],
@@ -432,8 +432,8 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
 
   List<Widget> _roleChooser() => [
     const Text(
-      'Einer lädt ein, der andere tritt bei. Die Schluessel reisen im Code '
-      'mit - ab dem Handschlag ist alles Ende-zu-Ende verschluesselt.',
+      'Einer lädt ein, der andere tritt bei. Die Schlüssel reisen im Code '
+      'mit - ab dem Handschlag ist alles Ende-zu-Ende verschlüsselt.',
       style: TextStyle(color: HbcColors.inkMuted),
     ),
     const SizedBox(height: 20),
@@ -480,10 +480,10 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     // der Schluessel. Der Verbindungsaufbau selbst (STUN, ICE) ist noch
     // nicht verschluesselt.
     const Text(
-      'Dieser Code enthaelt auch Netzwerk-Informationen (u.a. lokale '
-      'IP-Adressen deines Geraets) und nutzt einen oeffentlichen '
-      'Google-STUN-Server (stun.l.google.com) fuer den Verbindungsaufbau - '
-      'nicht nur den Schluessel. Teile ihn nur mit der Person, mit der du '
+      'Dieser Code enthält auch Netzwerk-Informationen (u.a. lokale '
+      'IP-Adressen deines Geräts) und nutzt einen öffentlichen '
+      'Google-STUN-Server (stun.l.google.com) für den Verbindungsaufbau - '
+      'nicht nur den Schlüssel. Teile ihn nur mit der Person, mit der du '
       'wirklich spielen willst.',
       style: TextStyle(fontSize: 11, color: HbcColors.inkMuted),
     ),
@@ -586,7 +586,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     if (_lastCipher.isNotEmpty) ...[
       const SizedBox(height: 12),
       const Text(
-        'Das ging WIRKLICH ueber die Leitung (Geheimtext):',
+        'Das ging WIRKLICH über die Leitung (Geheimtext):',
         style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
       ),
       const SizedBox(height: 4),
