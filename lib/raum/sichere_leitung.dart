@@ -7,7 +7,7 @@ import '../crypto_service.dart';
 
 /// Was die Leitung zum Senden braucht – austauschbar für Tests.
 abstract class RohKanal {
-  void sende(String text);
+  Future<void> sende(String text);
   Future<int> gepuffert();
   set beiNachricht(void Function(String text) f);
 }
@@ -18,7 +18,7 @@ class WebRtcKanal implements RohKanal {
   WebRtcKanal(this.kanal);
 
   @override
-  void sende(String text) => kanal.send(RTCDataChannelMessage(text));
+  Future<void> sende(String text) => kanal.send(RTCDataChannelMessage(text));
 
   @override
   Future<int> gepuffert() async {
@@ -54,6 +54,19 @@ class SichereLeitung {
   /// Ab so viel ungesendeten Bytes wartet [sende].
   static const int pufferGrenze = 1 << 20; // 1 MiB
 
+  /// Größte erlaubte Einzelnachricht (Geheimtext). Ein Datei-Teil von
+  /// 48 KiB ist verschlüsselt und Base64-kodiert rund 87 KB groß.
+  static const int maxNachricht = 160 * 1024;
+
+  /// Höchstens so viele Bytes dürfen unentschlüsselt warten – sonst
+  /// überflutet die Gegenseite uns und wir trennen.
+  static const int maxWartend = 8 * 1024 * 1024;
+  int _wartend = 0;
+
+  /// Wird aufgerufen, wenn die Leitung wegen eines Fehlers oder einer
+  /// Überflutung geschlossen wurde.
+  void Function(String grund)? beiAbbruch;
+
   final _nachrichten = StreamController<Map<String, dynamic>>.broadcast();
   Future<void> _sendeKette = Future.value();
   Future<void> _empfangsKette = Future.value();
@@ -70,7 +83,14 @@ class SichereLeitung {
   Stream<Map<String, dynamic>> get nachrichten => _nachrichten.stream;
 
   void _empfange(String geheim) {
+    if (_geschlossen) return;
+    if (geheim.length > maxNachricht || _wartend + geheim.length > maxWartend) {
+      _abbrechen('Gegenseite sendet zu viel auf einmal');
+      return;
+    }
+    _wartend += geheim.length;
     _empfangsKette = _empfangsKette.then((_) async {
+      _wartend -= geheim.length;
       if (_geschlossen) return;
       try {
         final klar = await crypto.decrypt(geheim);
@@ -79,8 +99,9 @@ class SichereLeitung {
           _nachrichten.add(Map<String, dynamic>.from(daten));
         }
       } catch (_) {
-        // Nicht entschlüsselbar oder kaputt: verwerfen. Die Nummernkette
-        // rückt dann nicht vor (siehe CryptoService.decrypt).
+        // Nicht entschlüsselbar: Die Nummernkette rückt nicht vor, jede
+        // weitere Nachricht würde ebenfalls scheitern – also ehrlich trennen.
+        _abbrechen('Nachricht nicht entschlüsselbar');
       }
     });
   }
@@ -94,14 +115,30 @@ class SichereLeitung {
         if (_geschlossen) throw StateError('Leitung geschlossen');
         await Future<void>.delayed(const Duration(milliseconds: 15));
       }
-      kanal.sende(geheim);
+      try {
+        await kanal.sende(geheim);
+      } catch (e) {
+        // Die Sequenznummer ist verbraucht, die Kette wäre ab hier kaputt:
+        // sauber trennen statt still weiterzulaufen.
+        _abbrechen('Senden fehlgeschlagen');
+        rethrow;
+      }
     });
     // Ein Fehler hält die Kette nicht an; der Aufrufer sieht ihn trotzdem.
     _sendeKette = auftrag.catchError((Object _) {});
     return auftrag;
   }
 
+  bool get geschlossen => _geschlossen;
+
+  void _abbrechen(String grund) {
+    if (_geschlossen) return;
+    schliessen();
+    beiAbbruch?.call(grund);
+  }
+
   void schliessen() {
+    if (_geschlossen) return;
     _geschlossen = true;
     _nachrichten.close();
   }

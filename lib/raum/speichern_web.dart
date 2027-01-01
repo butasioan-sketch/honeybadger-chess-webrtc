@@ -4,7 +4,12 @@ import 'dart:typed_data';
 import 'package:web/web.dart' as web;
 
 Future<void> speichern(String name, String mime, Uint8List daten) async {
-  final blob = web.Blob([daten.toJS].toJS, web.BlobPropertyBag(type: mime));
+  // Immer als neutrale Datei: Der Browser stellt nichts dar und führt nichts
+  // aus, egal welchen Typ die Gegenseite angegeben hat.
+  final blob = web.Blob(
+    [daten.toJS].toJS,
+    web.BlobPropertyBag(type: 'application/octet-stream'),
+  );
   final url = web.URL.createObjectURL(blob);
   final a = web.HTMLAnchorElement()
     ..href = url

@@ -13,7 +13,7 @@ class _Kanal implements RohKanal {
   final gesendet = <String>[];
 
   @override
-  void sende(String text) {
+  Future<void> sende(String text) async {
     gesendet.add(text);
     gegenueber!._f!(text);
   }
@@ -101,4 +101,36 @@ void main() {
     expect(beiA, List.generate(50, (i) => i));
     expect(beiB, List.generate(50, (i) => i));
   });
+
+  test('Überflutung trennt die Leitung', () async {
+    final (ca, _) = await _paar();
+    final k = _Kanal();
+    final l = SichereLeitung(k, ca);
+    String? grund;
+    l.beiAbbruch = (g) => grund = g;
+    k._f!('x' * (SichereLeitung.maxNachricht + 1));
+    expect(l.geschlossen, isTrue);
+    expect(grund, contains('zu viel'));
+  });
+
+  test('Sendefehler trennt die Leitung und meldet den Fehler', () async {
+    final (ca, _) = await _paar();
+    final k = _KaputterKanal();
+    final l = SichereLeitung(k, ca);
+    String? grund;
+    l.beiAbbruch = (g) => grund = g;
+    await expectLater(l.sende({'n': 1}), throwsA(anything));
+    expect(l.geschlossen, isTrue);
+    expect(grund, contains('Senden'));
+    await expectLater(l.sende({'n': 2}), throwsA(isA<StateError>()));
+  });
+}
+
+class _KaputterKanal implements RohKanal {
+  @override
+  Future<void> sende(String text) async => throw Exception('Kanal weg');
+  @override
+  Future<int> gepuffert() async => 0;
+  @override
+  set beiNachricht(void Function(String text) f) {}
 }

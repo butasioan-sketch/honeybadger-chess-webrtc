@@ -1,6 +1,8 @@
 import 'dart:async';
 import 'dart:typed_data';
 
+import 'dart:ui' as ui;
+
 import 'package:audioplayers/audioplayers.dart';
 import 'package:file_picker/file_picker.dart';
 // Flutter 3.50 markiert flutter/material als veraltet (siehe main.dart).
@@ -92,8 +94,10 @@ class _RaumScreenState extends State<RaumScreen> {
   void initState() {
     super.initState();
     raum.sichtbar = true;
-    raum.gelesen();
     raum.addListener(_geaendert);
+    // Nicht während des Aufbaus benachrichtigen (der Spielbildschirm darunter
+    // würde sonst mitten im Build neu zeichnen wollen).
+    WidgetsBinding.instance.addPostFrameCallback((_) => raum.gelesen());
   }
 
   @override
@@ -107,8 +111,8 @@ class _RaumScreenState extends State<RaumScreen> {
 
   void _geaendert() {
     if (!mounted) return;
-    raum.gelesen();
     setState(() {});
+    WidgetsBinding.instance.addPostFrameCallback((_) => raum.gelesen());
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_liste.hasClients) {
         _liste.animateTo(
@@ -204,11 +208,8 @@ class _RaumScreenState extends State<RaumScreen> {
     final d = n.daten;
     if (d == null) return;
     try {
-      await dateiSpeichern(
-        n.dateiName!,
-        n.mime ?? 'application/octet-stream',
-        d,
-      );
+      // Typ lokal aus dem bereinigten Namen, nie die Angabe der Gegenseite.
+      await dateiSpeichern(n.dateiName!, mimeFuer(n.dateiName!), d);
     } catch (_) {
       _hinweis('Speichern nicht möglich.');
     }
@@ -464,15 +465,7 @@ class _DateiInhalt extends StatelessWidget {
               borderRadius: BorderRadius.circular(10),
               child: ConstrainedBox(
                 constraints: const BoxConstraints(maxHeight: 260),
-                child: Image.memory(
-                  d,
-                  fit: BoxFit.cover,
-                  gaplessPlayback: true,
-                  errorBuilder: (_, _, _) => const Padding(
-                    padding: EdgeInsets.all(12),
-                    child: Text('Bild kann hier nicht angezeigt werden'),
-                  ),
-                ),
+                child: SicheresBild(daten: d, breite: 720),
               ),
             ),
           ),
@@ -647,8 +640,83 @@ class _BildGross extends StatelessWidget {
       ),
       body: InteractiveViewer(
         maxScale: 6,
-        child: Center(child: Image.memory(daten)),
+        child: Center(child: SicheresBild(daten: daten, breite: 2048)),
       ),
+    );
+  }
+}
+
+/// Höchstens so viele Bildpunkte dekodiert die App überhaupt – ein
+/// winziges, extrem komprimiertes Riesenbild könnte sonst den Speicher
+/// sprengen („Dekompressionsbombe“).
+const int maxBildpunkte = 40 * 1000 * 1000;
+
+/// Liest nur den Kopf des Bildes (Breite/Höhe), ohne es zu dekodieren.
+Future<(int, int)?> bildMasse(Uint8List daten) async {
+  ui.ImmutableBuffer? puffer;
+  ui.ImageDescriptor? d;
+  try {
+    puffer = await ui.ImmutableBuffer.fromUint8List(daten);
+    d = await ui.ImageDescriptor.encoded(puffer);
+    return (d.width, d.height);
+  } catch (_) {
+    return null;
+  } finally {
+    d?.dispose();
+    puffer?.dispose();
+  }
+}
+
+/// Zeigt ein fremdes Bild erst nach Größenprüfung und immer verkleinert
+/// dekodiert ([breite] Pixel breit höchstens).
+class SicheresBild extends StatefulWidget {
+  final Uint8List daten;
+  final int breite;
+  const SicheresBild({super.key, required this.daten, required this.breite});
+
+  @override
+  State<SicheresBild> createState() => _SicheresBildState();
+}
+
+class _SicheresBildState extends State<SicheresBild> {
+  late final Future<(int, int)?> _masse = bildMasse(widget.daten);
+
+  @override
+  Widget build(BuildContext context) {
+    return FutureBuilder<(int, int)?>(
+      future: _masse,
+      builder: (context, s) {
+        if (s.connectionState != ConnectionState.done) {
+          return const SizedBox(
+            width: 120,
+            height: 80,
+            child: Center(child: CircularProgressIndicator(strokeWidth: 2)),
+          );
+        }
+        final m = s.data;
+        if (m == null ||
+            m.$1 <= 0 ||
+            m.$2 <= 0 ||
+            m.$1 * m.$2 > maxBildpunkte) {
+          return const Padding(
+            padding: EdgeInsets.all(12),
+            child: Text(
+              'Keine Vorschau (Bild zu groß oder unbekanntes Format) – '
+              'zum Ansehen speichern.',
+            ),
+          );
+        }
+        return Image.memory(
+          widget.daten,
+          fit: BoxFit.contain,
+          gaplessPlayback: true,
+          cacheWidth: m.$1 > widget.breite ? widget.breite : null,
+          errorBuilder: (_, _, _) => const Padding(
+            padding: EdgeInsets.all(12),
+            child: Text('Bild kann hier nicht angezeigt werden'),
+          ),
+        );
+      },
     );
   }
 }

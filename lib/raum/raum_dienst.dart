@@ -21,6 +21,12 @@ class RaumNachricht {
   int uebertragen = 0;
 
   bool angekommen = false; // Gegenseite hat bestätigt
+  bool angekuendigt = false; // Datei-Ankündigung ist raus
+
+  /// Eigene Datei fertig übertragen oder fremde fertig empfangen – erst dann
+  /// darf der Inhalt bei Speichermangel freigegeben werden.
+  bool get fertigGesendet =>
+      vonMir ? angekommen || fehler != null : daten != null;
   String? fehler;
 
   RaumNachricht({
@@ -65,6 +71,17 @@ class RaumDienst extends ChangeNotifier {
   static const int teilGroesse = 48 * 1024;
   static const int maxGleichzeitigEingehend = 3;
 
+  /// Höchstens so viele Nachrichten im Verlauf; ältere fallen heraus.
+  static const int maxNachrichten = 1000;
+
+  /// Höchstens so viele Datei-Bytes im Arbeitsspeicher (fertige + laufende).
+  /// Darüber werden die Inhalte der ältesten Dateien freigegeben – die Zeile
+  /// bleibt mit Hinweis stehen.
+  static const int maxSpeicher = 300 * 1024 * 1024;
+
+  /// Kommt so lange kein Teil einer Datei, wird der Empfang abgebrochen.
+  static const Duration empfangsPause = Duration(seconds: 60);
+
   final List<RaumNachricht> nachrichten = [];
   final Map<String, _Eingang> _eingaenge = {};
   final Set<String> _abgebrochen = {};
@@ -86,6 +103,12 @@ class RaumDienst extends ChangeNotifier {
   /// Steuerzeichen, höchstens 120 Zeichen.
   static String sichererName(String roh) {
     var n = roh.split(RegExp(r'[\\/]')).last;
+    // Unsichtbare Richtungszeichen entfernen: sonst kann „rechnung[RLO]fdp.exe“
+    // als „rechnungexe.pdf“ erscheinen.
+    n = n.replaceAll(
+      RegExp('[\u200E\u200F\u061C\u202A-\u202E\u2066-\u2069]'),
+      '',
+    );
     n = n.replaceAll(RegExp(r'[\x00-\x1F\x7F<>:"|?*]'), '_').trim();
     if (n.isEmpty || n == '.' || n == '..') n = 'datei';
     return n.length > 120 ? n.substring(n.length - 120) : n;
@@ -106,8 +129,37 @@ class RaumDienst extends ChangeNotifier {
 
   void _neu(RaumNachricht n) {
     nachrichten.add(n);
+    while (nachrichten.length > maxNachrichten) {
+      nachrichten.removeAt(0);
+    }
     if (!n.vonMir && !sichtbar) ungelesen++;
+    _speicherBegrenzen();
     notifyListeners();
+  }
+
+  int get _speicherBelegt {
+    var s = 0;
+    for (final n in nachrichten) {
+      s += n.daten?.length ?? 0;
+    }
+    for (final e in _eingaenge.values) {
+      s += e.nachricht.groesse;
+    }
+    return s;
+  }
+
+  /// Gibt die Inhalte der ältesten fertigen Dateien frei, bis der Speicher
+  /// unter [maxSpeicher] liegt.
+  void _speicherBegrenzen() {
+    var belegt = _speicherBelegt;
+    for (final n in nachrichten) {
+      if (belegt <= maxSpeicher) break;
+      final d = n.daten;
+      if (d == null || !n.fertigGesendet) continue;
+      belegt -= d.length;
+      n.daten = null;
+      n.fehler = 'Aus dem Speicher entfernt (zu viele Dateien)';
+    }
   }
 
   // ---------------------------------------------------------------- Senden
@@ -150,6 +202,8 @@ class RaumDienst extends ChangeNotifier {
     final teile = (daten.length / teilGroesse).ceil();
     try {
       final sha = await Sha256().hash(daten);
+      if (_abgebrochen.contains(n.id)) return;
+      n.angekuendigt = true;
       await _sende({
         't': 'datei',
         'id': n.id,
@@ -184,6 +238,8 @@ class RaumDienst extends ChangeNotifier {
     _abgebrochen.add(n.id);
     n.fehler = 'Abgebrochen';
     notifyListeners();
+    // Noch nicht angekündigt: Die Gegenseite weiß nichts davon.
+    if (!n.angekuendigt) return;
     try {
       await _sende({'t': 'abbruch', 'id': n.id});
     } catch (_) {}
@@ -253,6 +309,10 @@ class RaumDienst extends ChangeNotifier {
     if (teile != (groesse / teilGroesse).ceil()) return;
     if (_finde(id) != null) return;
     if (_eingaenge.length >= maxGleichzeitigEingehend) return;
+    if (_speicherBelegt + groesse > maxSpeicher) {
+      _speicherBegrenzen();
+      if (_speicherBelegt + groesse > maxSpeicher) return;
+    }
     final n = RaumNachricht(
       id: id,
       vonMir: false,
@@ -261,7 +321,9 @@ class RaumDienst extends ChangeNotifier {
       mime: mime,
       groesse: groesse,
     );
-    _eingaenge[id] = _Eingang(n, teile, sha);
+    final e = _Eingang(n, teile, sha);
+    _eingaenge[id] = e;
+    e.wecker = Timer(empfangsPause, () => _zeitUm(id));
     _neu(n);
   }
 
@@ -270,7 +332,7 @@ class RaumDienst extends ChangeNotifier {
     final i = m['i'];
     final d = m['d'];
     if (e == null || i is! int || d is! String) return;
-    if (i != e.naechstes) {
+    if (i != e.naechstes || i >= e.teile) {
       return _verwerfe(id, e, 'Teile in falscher Reihenfolge');
     }
     final Uint8List bytes;
@@ -279,19 +341,31 @@ class RaumDienst extends ChangeNotifier {
     } catch (_) {
       return _verwerfe(id, e, 'Beschädigte Daten');
     }
-    if (bytes.length > teilGroesse ||
-        e.puffer.length + bytes.length > e.nachricht.groesse) {
-      return _verwerfe(id, e, 'Datei größer als angekündigt');
+    // Jeder Teil hat genau die erwartete Länge (der letzte den Rest) – so
+    // lassen sich keine Millionen Mini-Teile einschleusen.
+    final erwartet = i < e.teile - 1
+        ? teilGroesse
+        : e.nachricht.groesse - (e.teile - 1) * teilGroesse;
+    if (bytes.length != erwartet) {
+      return _verwerfe(id, e, 'Teil hat falsche Länge');
     }
+    e.wecker?.cancel();
+    e.wecker = Timer(empfangsPause, () => _zeitUm(id));
     e.puffer.add(bytes);
     e.naechstes++;
     e.nachricht.uebertragen = e.puffer.length;
     notifyListeners();
   }
 
+  void _zeitUm(String id) {
+    final e = _eingaenge[id];
+    if (e != null) _verwerfe(id, e, 'Übertragung abgerissen');
+  }
+
   Future<void> _fertig(String id) async {
     final e = _eingaenge.remove(id);
     if (e == null) return;
+    e.wecker?.cancel();
     if (e.naechstes != e.teile || e.puffer.length != e.nachricht.groesse) {
       return _verwerfe(id, e, 'Datei unvollständig');
     }
@@ -308,6 +382,7 @@ class RaumDienst extends ChangeNotifier {
 
   void _verwerfe(String id, _Eingang e, String grund) {
     _eingaenge.remove(id);
+    e.wecker?.cancel();
     e.puffer.clear();
     e.nachricht.fehler = grund;
     notifyListeners();
@@ -316,6 +391,10 @@ class RaumDienst extends ChangeNotifier {
   @override
   void dispose() {
     _abo?.cancel();
+    for (final e in _eingaenge.values) {
+      e.wecker?.cancel();
+    }
+    _eingaenge.clear();
     super.dispose();
   }
 }
@@ -326,5 +405,6 @@ class _Eingang {
   final String sha;
   final BytesBuilder puffer = BytesBuilder(copy: false);
   int naechstes = 0;
+  Timer? wecker;
   _Eingang(this.nachricht, this.teile, this.sha);
 }

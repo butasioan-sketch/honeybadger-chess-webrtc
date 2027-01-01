@@ -20,6 +20,10 @@ import 'widgets/board_surface.dart';
 /// Schach ueber die bereits verbundene, verschluesselte WebRTC-Leitung.
 /// Der Host spielt Weiss, der Gast Schwarz. Jeder Zug wird verschluesselt
 /// uebertragen.
+/// Routenname der Online-Partie – damit „Zurück“ am Spielende auch aus dem
+/// geöffneten Raum heraus genau bis vor die Partie springt.
+const String onlinePartieRoute = '/online-partie';
+
 class OnlineGameScreen extends StatefulWidget {
   final RTCDataChannel channel;
   final CryptoService crypto;
@@ -59,6 +63,11 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     _raum = RaumDienst(eingang: _leitung.nachrichten, sende: _leitung.sende);
     _raum.addListener(_raumGeaendert);
     _spielAbo = _leitung.nachrichten.listen(_spielNachricht);
+    _leitung.beiAbbruch = (grund) {
+      if (!mounted) return;
+      setState(() => _peerConnected = false);
+      _endGame('Verbindung getrennt: $grund.');
+    };
     widget.channel.onDataChannelState = (state) {
       if (state == RTCDataChannelState.RTCDataChannelClosed ||
           state == RTCDataChannelState.RTCDataChannelClosing) {
@@ -171,7 +180,12 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();
-              Navigator.of(context).pop();
+              // Auch wenn der Raum gerade offen ist: zurück bis vor die Partie.
+              final nav = Navigator.of(context);
+              nav.popUntil(
+                (r) => r.settings.name == onlinePartieRoute || r.isFirst,
+              );
+              if (nav.canPop()) nav.pop();
             },
             child: const Text('Zurück'),
           ),

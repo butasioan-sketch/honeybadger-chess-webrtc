@@ -100,4 +100,45 @@ void main() {
       throwsArgumentError,
     );
   });
+
+  test('Mini-Teile statt voller Teile werden abgewiesen', () async {
+    final zuB = StreamController<Map<String, dynamic>>();
+    final b = RaumDienst(eingang: zuB.stream, sende: (m) async {});
+    zuB.add({
+      't': 'datei',
+      'id': 'x1',
+      'name': 'a.bin',
+      'mime': 'application/octet-stream',
+      'groesse': RaumDienst.teilGroesse * 2,
+      'teile': 2,
+      'sha': 'AAAA',
+    });
+    zuB.add({'t': 'teil', 'id': 'x1', 'i': 0, 'd': 'AAAA'}); // 3 Byte
+    await warte();
+    expect(b.nachrichten.single.fehler, contains('falsche Länge'));
+  });
+
+  test('mehr Teile als angekündigt werden abgewiesen', () async {
+    final zuB = StreamController<Map<String, dynamic>>();
+    final b = RaumDienst(eingang: zuB.stream, sende: (m) async {});
+    zuB.add({
+      't': 'datei',
+      'id': 'x2',
+      'name': 'a.bin',
+      'mime': 'application/octet-stream',
+      'groesse': 3,
+      'teile': 1,
+      'sha': 'AAAA',
+    });
+    zuB.add({'t': 'teil', 'id': 'x2', 'i': 0, 'd': 'AAAA'});
+    zuB.add({'t': 'teil', 'id': 'x2', 'i': 1, 'd': 'AAAA'});
+    await warte();
+    // Ein Teil zu viel = Manipulation: ganze Datei verworfen.
+    expect(b.nachrichten.single.fehler, contains('Reihenfolge'));
+    expect(b.nachrichten.single.daten, isNull);
+  });
+
+  test('unsichtbare Richtungszeichen werden aus Namen entfernt', () {
+    expect(RaumDienst.sichererName('rechnung\u202Efdp.exe'), 'rechnungfdp.exe');
+  });
 }
