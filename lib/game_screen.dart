@@ -310,7 +310,7 @@ class _GameScreenState extends State<GameScreen> {
               widget.vsComputer
                   ? 'Du spielst Weiß (unten) · Stufe: ${_difficultyLabel()}'
                   : 'Lokales 2-Spieler-Spiel',
-              style: const TextStyle(color: HbcColors.inkMuted),
+              style: TextStyle(color: HbcColors.inkMuted),
             ),
           ),
         ],

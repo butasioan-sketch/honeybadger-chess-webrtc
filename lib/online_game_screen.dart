@@ -370,7 +370,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
             padding: const EdgeInsets.all(12),
             child: Text(
               'Verschlüsselte Partie - jeder Zug geht E2E über die Leitung.',
-              style: const TextStyle(color: HbcColors.inkMuted, fontSize: 12),
+              style: TextStyle(color: HbcColors.inkMuted, fontSize: 12),
             ),
           ),
         ],

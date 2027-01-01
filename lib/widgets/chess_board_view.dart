@@ -3,6 +3,7 @@
 // qr_flutter) noch flutter/material nutzen.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../ui/hbc_theme.dart';
 import 'package:chess/chess.dart' as ch;
 
 /// Schriftfamilie der Figuren-Glyphen: mitgeliefert (assets/fonts, OFL),
@@ -19,6 +20,30 @@ String pieceGlyph(ch.PieceType t) {
   if (t == ch.Chess.KNIGHT) return '♞';
   return '♟';
 }
+
+/// Bilddatei der gerenderten 3D-Figur (eigene Blender-Modelle,
+/// tool/figuren/figuren.py), z. B. assets/figuren/wN.webp.
+String figurBild(ch.Piece p) {
+  final t = p.type;
+  final k = t == ch.Chess.KING
+      ? 'K'
+      : t == ch.Chess.QUEEN
+      ? 'Q'
+      : t == ch.Chess.ROOK
+      ? 'R'
+      : t == ch.Chess.BISHOP
+      ? 'B'
+      : t == ch.Chess.KNIGHT
+      ? 'N'
+      : 'P';
+  return 'assets/figuren/${p.color == ch.Chess.WHITE ? 'w' : 'b'}$k.webp';
+}
+
+/// Alle zwölf Figurenbilder – zum Vorladen beim Start (kein Flackern).
+final List<String> alleFigurBilder = [
+  for (final f in ['w', 'b'])
+    for (final k in ['K', 'Q', 'R', 'B', 'N', 'P']) 'assets/figuren/$f$k.webp',
+];
 
 const _figurName = {
   'k': 'König',
@@ -59,13 +84,13 @@ String feldBeschreibung(
 /// Gold, Elfenbein) – bewusst kein Grün wie bei allen anderen Schach-Apps.
 class BrettFarben {
   BrettFarben._();
-  static const hell = Color(0xFFEADFC8); // Elfenbein
-  static const hellTief = Color(0xFFDCCDAE);
-  static const dunkel = Color(0xFF9C7A4A); // Honigholz
-  static const dunkelTief = Color(0xFF7E5F36);
+  static Color get hell => hbcPalette.feldHell;
+  static Color get hellTief => hbcPalette.feldHellTief;
+  static Color get dunkel => hbcPalette.feldDunkel;
+  static Color get dunkelTief => hbcPalette.feldDunkelTief;
   static const gold = Color(0xFFD4AF37);
-  static const goldHell = Color(0xFFF3D98B);
-  static const goldTief = Color(0xFF8A6A1F);
+  static Color get goldHell => hbcPalette.rahmenHell;
+  static Color get goldTief => hbcPalette.rahmenTief;
   static const obsidian = Color(0xFF14110D);
   static const elfenbein = Color(0xFFF6EEDC);
   static const schachRot = Color(0xFFE0483A);
@@ -207,7 +232,7 @@ class ChessBoardView extends StatelessWidget {
           padding: EdgeInsets.all(rahmen),
           decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(rahmen * 0.9),
-            gradient: const LinearGradient(
+            gradient: LinearGradient(
               begin: Alignment.topLeft,
               end: Alignment.bottomRight,
               colors: [
@@ -228,15 +253,19 @@ class ChessBoardView extends StatelessWidget {
           ),
           child: ClipRRect(
             borderRadius: BorderRadius.circular(rahmen * 0.4),
-            clipBehavior: tilted ? Clip.none : Clip.antiAlias,
+            // Keine Beschneidung: hohe Figuren in Reihe 8 dürfen über den
+            // Rand ragen (sonst fehlt z. B. das Königskreuz).
+            clipBehavior: Clip.none,
             child: Stack(
-              clipBehavior: tilted ? Clip.none : Clip.hardEdge,
+              clipBehavior: Clip.none,
               children: [
                 ...felder,
                 IgnorePointer(
                   // Felder sagen die Figur schon an; ohne das lägen die
                   // Glyphen für Bildschirmleser doppelt über den Feldern.
-                  child: ExcludeSemantics(child: Stack(children: figuren)),
+                  child: ExcludeSemantics(
+                    child: Stack(clipBehavior: Clip.none, children: figuren),
+                  ),
                 ),
               ],
             ),
@@ -304,8 +333,8 @@ class _GleitendeFigur extends StatelessWidget {
   }
 }
 
-/// Figur mit Kontur: Weiß = Elfenbein mit dunkler Kante, Schwarz = Obsidian
-/// mit Goldkante (wie die Münze). Gut lesbar auf hellen und dunklen Feldern.
+/// Figur als gerendertes 3D-Bild: Weiß = Elfenbeinholz, Schwarz = Ebenholz,
+/// Dame/König mit Goldakzenten, weicher Schatten mitgerendert.
 class _Figur extends StatelessWidget {
   final ch.Piece piece;
   final double groesse;
@@ -319,88 +348,52 @@ class _Figur extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final weiss = piece.color == ch.Chess.WHITE;
-    final glyph = pieceGlyph(piece.type);
-    final fs = groesse * (aufrecht ? 0.92 : 0.82);
-    TextStyle stil(Paint? p, Color? farbe) => TextStyle(
-      fontFamily: pieceFontFamily,
-      fontSize: fs,
-      height: 1,
-      foreground: p,
-      color: farbe,
+    // Gerenderte Figur: Bildkasten 1,7 Felder groß, Sockelmitte bei 80 %
+    // der Feldhöhe – hohe Figuren ragen (wie echte) ins Feld dahinter.
+    final kasten = groesse * 1.7;
+    Widget bild = Image.asset(
+      figurBild(piece),
+      width: kasten,
+      height: kasten,
+      filterQuality: FilterQuality.medium,
+      gaplessPlayback: true,
+      errorBuilder: (_, _, _) => _schriftFigur(),
     );
-    final kante = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = fs * (weiss ? 0.07 : 0.06)
-      ..strokeJoin = StrokeJoin.round
-      ..color = weiss ? BrettFarben.obsidian : BrettFarben.gold;
-
-    Widget figur = Stack(
-      alignment: Alignment.center,
-      children: [
-        // Weicher Schlagschatten der Figurform selbst (kein Kreis-Fleck).
-        Text(
-          glyph,
-          style: stil(null, const Color(0x00000000)).copyWith(
-            shadows: [
-              Shadow(
-                color: const Color(0x73000000),
-                blurRadius: fs * 0.06,
-                offset: Offset(0, fs * 0.04),
-              ),
-            ],
-          ),
-        ),
-        Text(glyph, style: stil(kante, null)),
-        Text(
-          glyph,
-          style:
-              stil(
-                null,
-                weiss ? BrettFarben.elfenbein : BrettFarben.obsidian,
-              ).copyWith(
-                shadows: [
-                  Shadow(
-                    color: weiss
-                        ? const Color(0x55FFFFFF)
-                        : const Color(0x33D4AF37),
-                    blurRadius: fs * 0.02,
-                    offset: Offset(-fs * 0.01, -fs * 0.015),
-                  ),
-                ],
-              ),
-        ),
-      ],
-    );
-
-    if (!aufrecht) return Center(child: figur);
-    // Tischansicht: Figur aufstellen (Gegen-Drehung) und Schatten darunter.
+    if (aufrecht) {
+      bild = Transform(
+        alignment: const Alignment(0, 0.78),
+        transform: Matrix4.rotationX(tischNeigung),
+        child: bild,
+      );
+    }
     return Stack(
       clipBehavior: Clip.none,
-      alignment: Alignment.bottomCenter,
       children: [
         Positioned(
-          bottom: groesse * 0.1,
-          child: Container(
-            width: groesse * 0.78,
-            height: groesse * 0.34,
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(groesse),
-              gradient: const RadialGradient(
-                colors: [Color(0x70000000), Color(0x00000000)],
-              ),
-            ),
-          ),
-        ),
-        Positioned(
-          bottom: groesse * 0.16,
-          child: Transform(
-            alignment: Alignment.bottomCenter,
-            transform: Matrix4.rotationX(tischNeigung),
-            child: figur,
-          ),
+          left: (groesse - kasten) / 2,
+          top: groesse * 0.80 - kasten * (455 / 512),
+          width: kasten,
+          height: kasten,
+          child: bild,
         ),
       ],
+    );
+  }
+
+  /// Ersatz, falls ein Bild fehlt: Figur aus der Schachschrift.
+  Widget _schriftFigur() {
+    final weiss = piece.color == ch.Chess.WHITE;
+    final fs = groesse * 0.82;
+    return Center(
+      child: Text(
+        pieceGlyph(piece.type),
+        style: TextStyle(
+          fontFamily: pieceFontFamily,
+          fontSize: fs,
+          height: 1,
+          color: weiss ? BrettFarben.elfenbein : BrettFarben.obsidian,
+        ),
+      ),
     );
   }
 }

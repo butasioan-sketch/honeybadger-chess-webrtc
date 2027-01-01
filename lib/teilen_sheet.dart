@@ -105,7 +105,7 @@ class TeilenSheet extends StatelessWidget {
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Schick die App an Freunde - oder lass sie den QR-Code '
               'scannen. Erst wenn du tippst, öffnet sich die gewählte App.',
               style: TextStyle(color: HbcColors.inkMuted),
@@ -132,7 +132,7 @@ class TeilenSheet extends StatelessWidget {
               onPressed: () => _system(context),
             ),
             const SizedBox(height: 4),
-            const Text(
+            Text(
               'Instagram, TikTok und Telegram haben keinen eigenen '
               'Teilen-Link. Sie erscheinen nur im Teilen-Menü, wenn sie '
               'auf dem Gerät installiert sind.',
@@ -159,7 +159,7 @@ class TeilenSheet extends StatelessWidget {
             const SizedBox(height: 20),
             Center(child: HbcQrCode(daten: url)),
             const SizedBox(height: 8),
-            const Center(
+            Center(
               child: Text(
                 'Mit der Handy-Kamera scannen, um die App zu öffnen.\n'
                 'Der QR-Code entsteht auf deinem Gerät.',

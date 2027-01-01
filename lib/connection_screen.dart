@@ -386,7 +386,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 8),
-            const Text(
+            Text(
               'Lies diesen Code deinem Freund vor - persönlich oder über '
               'einen anderen Kanal als den Einladungs-Code. Nur wenn beide '
               'Seiten denselben Code sehen, ist die Verbindung sicher vor '
@@ -418,7 +418,9 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
                     onPressed: _confirmFingerprint,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: HbcColors.success,
-                      foregroundColor: HbcColors.obsidian,
+                      foregroundColor: HbcColors.istHell
+                          ? Colors.white
+                          : HbcColors.obsidian,
                     ),
                     child: const Text('Stimmt überein'),
                   ),
@@ -432,7 +434,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
   ];
 
   List<Widget> _roleChooser() => [
-    const Text(
+    Text(
       'Einer lädt ein, der andere tritt bei. Die Schlüssel reisen im Code '
       'mit - ab dem Handschlag ist alles Ende-zu-Ende verschlüsselt.',
       style: TextStyle(color: HbcColors.inkMuted),
@@ -480,7 +482,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     // Audit S4: ehrlich sagen, was tatsaechlich im Code steckt - nicht nur
     // der Schluessel. Der Verbindungsaufbau selbst (STUN, ICE) ist noch
     // nicht verschluesselt.
-    const Text(
+    Text(
       'Dieser Code enthält auch Netzwerk-Informationen (u.a. lokale '
       'IP-Adressen deines Geräts) und nutzt einen öffentlichen '
       'Google-STUN-Server (stun.l.google.com) für den Verbindungsaufbau - '
@@ -586,7 +588,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     ),
     if (_lastCipher.isNotEmpty) ...[
       const SizedBox(height: 12),
-      const Text(
+      Text(
         'Das ging WIRKLICH über die Leitung (Geheimtext):',
         style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
       ),

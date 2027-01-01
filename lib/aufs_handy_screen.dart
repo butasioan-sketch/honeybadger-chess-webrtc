@@ -43,7 +43,7 @@ class AufsHandyScreen extends StatelessWidget {
             label: const Text('Android-App herunterladen'),
           ),
           const SizedBox(height: 8),
-          const Text(
+          Text(
             'Datei öffnen, dann „Installieren“. Android fragt einmal, ob der '
             'Browser Apps installieren darf – das ist normal bei Apps außerhalb '
             'des Play Stores. Kein Konto, keine Werbung.',
@@ -59,7 +59,7 @@ class AufsHandyScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           const _Titel(Icons.phone_iphone, 'iPhone & iPad'),
-          const Text(
+          Text(
             'In Safari diese Seite öffnen → Teilen-Symbol (Quadrat mit Pfeil) '
             '→ „Zum Home-Bildschirm“. Die App startet dann wie eine normale '
             'App, ohne Adressleiste.',
@@ -67,14 +67,14 @@ class AufsHandyScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           const _Titel(Icons.install_mobile, 'Ohne Download (jedes Handy)'),
-          const Text(
+          Text(
             'Android/Chrome: Menü ⋮ → „App installieren“ oder „Zum '
             'Startbildschirm hinzufügen“.',
             style: TextStyle(color: HbcColors.inkMuted),
           ),
           const SizedBox(height: 24),
           const _Titel(Icons.qr_code_2, 'Vom Laptop aufs Handy'),
-          const Text(
+          Text(
             'Mit der Handy-Kamera scannen:',
             style: TextStyle(color: HbcColors.inkMuted),
           ),
@@ -97,7 +97,7 @@ class AufsHandyScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 8),
-          const Center(
+          Center(
             child: SelectableText(
               appUrl,
               style: TextStyle(color: HbcColors.gold),

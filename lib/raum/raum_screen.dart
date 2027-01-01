@@ -174,7 +174,7 @@ class _RaumScreenState extends State<RaumScreen> {
     final liste = raum.nachrichten;
     return Scaffold(
       appBar: AppBar(
-        title: const Column(
+        title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text('Privater Raum'),
@@ -229,7 +229,7 @@ class _LeererRaum extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return const Center(
+    return Center(
       child: Padding(
         padding: EdgeInsets.all(32),
         child: Column(
@@ -276,9 +276,9 @@ class _Eingabe extends StatelessWidget {
       top: false,
       child: Container(
         padding: const EdgeInsets.fromLTRB(6, 6, 6, 8),
-        decoration: const BoxDecoration(
-          color: Color(0xFF12100C),
-          border: Border(top: BorderSide(color: Color(0x33D4AF37))),
+        decoration: BoxDecoration(
+          color: HbcColors.surface,
+          border: const Border(top: BorderSide(color: Color(0x33D4AF37))),
         ),
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.end,
@@ -378,13 +378,21 @@ class _Blase extends StatelessWidget {
               bottomRight: Radius.circular(mir ? 4 : 16),
             ),
             gradient: mir
-                ? const LinearGradient(
-                    colors: [Color(0xFF3A2E14), Color(0xFF2A2210)],
+                ? LinearGradient(
+                    colors: HbcColors.istHell
+                        ? const [Color(0xFFF7E7BE), Color(0xFFF0DBA6)]
+                        : const [Color(0xFF3A2E14), Color(0xFF2A2210)],
                   )
                 : null,
-            color: mir ? null : const Color(0xFF1E1A14),
+            color: mir
+                ? null
+                : (HbcColors.istHell ? Colors.white : const Color(0xFF1E1A14)),
             border: Border.all(
-              color: mir ? const Color(0x66D4AF37) : const Color(0x22FFFFFF),
+              color: mir
+                  ? const Color(0x66D4AF37)
+                  : (HbcColors.istHell
+                        ? HbcColors.hairline
+                        : const Color(0x22FFFFFF)),
             ),
           ),
           child: Column(
@@ -419,10 +427,7 @@ class _Blase extends StatelessWidget {
                     ),
                   Text(
                     zeit,
-                    style: const TextStyle(
-                      fontSize: 11,
-                      color: HbcColors.inkMuted,
-                    ),
+                    style: TextStyle(fontSize: 11, color: HbcColors.inkMuted),
                   ),
                   if (mir) ...[
                     const SizedBox(width: 4),
@@ -497,10 +502,7 @@ class _DateiInhalt extends StatelessWidget {
                     ),
                     Text(
                       groesseText(n.groesse),
-                      style: const TextStyle(
-                        fontSize: 12,
-                        color: HbcColors.inkMuted,
-                      ),
+                      style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
                     ),
                   ],
                 ),
@@ -515,7 +517,7 @@ class _DateiInhalt extends StatelessWidget {
                 IconButton(
                   tooltip: 'Abbrechen',
                   onPressed: onAbbrechen,
-                  icon: const Icon(Icons.close, color: HbcColors.inkMuted),
+                  icon: Icon(Icons.close, color: HbcColors.inkMuted),
                 ),
             ],
           ),
@@ -637,6 +639,7 @@ class _BildGross extends StatelessWidget {
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
+        foregroundColor: Colors.white,
         title: Text(name, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
