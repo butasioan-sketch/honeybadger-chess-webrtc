@@ -29,8 +29,8 @@ void main() {
     final bilder = tester
         .widgetList<Image>(find.byType(Image))
         .map((i) => i.image)
-        .whereType<ResizeImage>()
-        .map((r) => (r.imageProvider as AssetImage).assetName)
+        .whereType<AssetImage>()
+        .map((a) => a.assetName)
         .toList();
     expect(bilder, hasLength(32));
     expect(bilder.where((b) => b == 'assets/figuren/wK.webp'), hasLength(1));
