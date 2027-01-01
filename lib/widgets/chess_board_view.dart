@@ -148,7 +148,7 @@ class _ChessSquare extends StatelessWidget {
 
     return Semantics(
       button: onTap != null,
-      selected: isSelected,
+      // Kein selected:-Zustand: „ausgewählt“ steht schon im Label (sonst doppelt).
       label: feldBeschreibung(
         square,
         piece,

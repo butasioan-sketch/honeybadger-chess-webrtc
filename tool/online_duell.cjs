@@ -66,6 +66,7 @@ async function bereit(page, name) {
   log('A sieht:', textA.join(' | ').slice(0, 400));
   log('B sieht:', textB.join(' | ').slice(0, 400));
   log('Sicherheitscode A/B:', codeA, codeB, codeA && codeA === codeB ? 'GLEICH' : 'UNGLEICH/FEHLT');
+  if (!codeA || codeA !== codeB) throw new Error('Sicherheitscodes fehlen oder sind verschieden');
   await a.getByRole('button', { name: /^Stimmt (ue|ü)berein$/ }).last().click();
   await b.getByRole('button', { name: /^Stimmt (ue|ü)berein$/ }).last().click();
   await a.waitForTimeout(3000);
@@ -87,7 +88,7 @@ async function bereit(page, name) {
   // Wer ist Weiß? Der mit dem aktiven Zug-Hinweis - wir probieren A zuerst.
   let weiss = a, schwarz = b;
   const zuege = [['e2','e4'],['e7','e5'],['g1','f3'],['b8','c6'],['f1','c4'],['g8','f6'],['d2','d3'],['f8','c5'],['e1','g1'],['d7','d6']];
-  let ok = 0;
+  let ok = 0, getauscht = false;
   for (let i = 0; i < zuege.length; i++) {
     const [von, nach] = zuege[i];
     const spieler = i % 2 === 0 ? weiss : schwarz;
@@ -99,12 +100,13 @@ async function bereit(page, name) {
     const lSp = await label(spieler, nach), lGe = await label(gegner, nach);
     const gut = lSp && lGe && !lSp.includes('leer') && lSp.split(',')[1] === lGe.split(',')[1];
     log(`Zug ${i + 1} ${von}-${nach}:`, gut ? 'OK' : 'FEHLT', '|', lSp, '|', lGe);
-    if (!gut && i === 0) { [weiss, schwarz] = [b, a]; i = -1; log('tausche Farben'); continue; }
+    if (!gut && i === 0 && !getauscht) { getauscht = true; [weiss, schwarz] = [b, a]; i = -1; log('tausche Farben'); continue; }
     if (gut) ok++; else break;
   }
   log(`Züge über die Leitung angekommen: ${ok}/${zuege.length}`);
   await a.screenshot({ path: require('os').tmpdir() + '/hbc-duell-a.png' });
   await b.screenshot({ path: require('os').tmpdir() + '/hbc-duell-b.png' });
   log('Konsolenfehler:', fehler.length ? fehler.slice(0, 10) : 'keine');
+  if (ok !== zuege.length || fehler.length) process.exitCode = 1;
   await browser.close();
 })().catch((e) => { console.error('ABBRUCH', e.message); process.exit(1); });

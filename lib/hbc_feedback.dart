@@ -19,12 +19,27 @@ enum HbcKlang {
 /// Spielt einen Klang ab. Austauschbar, damit Tests ohne Audio-Gerät laufen.
 typedef KlangSpieler = void Function(HbcKlang klang);
 
+/// Ein Player pro Klang (6 insgesamt), einmal angelegt und wiederverwendet:
+/// kein Player-Leck, egal wie viele Züge gespielt werden.
+final Map<HbcKlang, AudioPlayer> _player = {};
+
 void _audioSpieler(HbcKlang klang) {
-  final p = AudioPlayer();
-  p.onPlayerComplete.first.then((_) => p.dispose());
-  p
-      .play(AssetSource(klang.asset), mode: PlayerMode.lowLatency, volume: 0.9)
-      .catchError((Object _) => p.dispose());
+  final p = _player.putIfAbsent(
+    klang,
+    () => AudioPlayer()..setReleaseMode(ReleaseMode.stop),
+  );
+  () async {
+    try {
+      await p.stop();
+      await p.play(
+        AssetSource(klang.asset),
+        mode: PlayerMode.lowLatency,
+        volume: 0.9,
+      );
+    } catch (_) {
+      // Kein Audio (Browser ohne Freigabe, Gerät stumm): still weiter.
+    }
+  }();
 }
 
 const _klangPrefsKey = 'klang_an';
@@ -46,14 +61,22 @@ class HbcFeedback {
   static KlangSpieler spieler = _audioSpieler;
 
   static Future<void> ladeEinstellung() async {
-    final prefs = await SharedPreferences.getInstance();
-    klangAn = prefs.getBool(_klangPrefsKey) ?? true;
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      klangAn = prefs.getBool(_klangPrefsKey) ?? true;
+    } catch (_) {
+      // Speicher blockiert (z. B. privates Browserfenster): Standard behalten.
+    }
   }
 
   static Future<void> setzeKlang(bool an) async {
     klangAn = an;
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setBool(_klangPrefsKey, an);
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setBool(_klangPrefsKey, an);
+    } catch (_) {
+      // Nicht speicherbar: gilt dann nur bis zum Schließen.
+    }
   }
 
   static void _spiele(HbcKlang k) {

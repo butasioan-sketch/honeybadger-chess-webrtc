@@ -17,11 +17,11 @@ import 'support_url.dart';
 import 'teilen_sheet.dart';
 import 'ui/hbc_theme.dart';
 
-void main() {
+Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   LicenseRegistry.addLicense(_schriftLizenzen);
-  // Klang-Einstellung laden, ohne den Start aufzuhalten.
-  HbcFeedback.ladeEinstellung();
+  // Vor dem ersten Bild laden, damit der Schalter gleich richtig steht.
+  await HbcFeedback.ladeEinstellung();
   runApp(const HoneyBadgerChessApp());
 }
 
@@ -150,12 +150,22 @@ class MainMenu extends StatelessWidget {
             ),
             const SizedBox(height: 12),
             OutlinedButton.icon(
-              onPressed: () {
-                Clipboard.setData(ClipboardData(text: supportLink));
-                ScaffoldMessenger.of(ctx).showSnackBar(
-                  const SnackBar(
-                    content: Text('Link kopiert'),
-                    duration: Duration(seconds: 1),
+              onPressed: () async {
+                final messenger = ScaffoldMessenger.of(ctx);
+                var ok = true;
+                try {
+                  await Clipboard.setData(ClipboardData(text: supportLink));
+                } catch (_) {
+                  ok = false;
+                }
+                messenger.showSnackBar(
+                  SnackBar(
+                    content: Text(
+                      ok
+                          ? 'Link kopiert'
+                          : 'Kopieren nicht möglich – bitte Link markieren',
+                    ),
+                    duration: const Duration(seconds: 2),
                   ),
                 );
               },
@@ -172,83 +182,88 @@ class MainMenu extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       body: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const Icon(Icons.flag, size: 72, color: HbcColors.gold),
-            const SizedBox(height: 20),
-            const Text(
-              'Honey Badger Chess',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
-            const SizedBox(height: 8),
-            const Text(
-              'Schach - schnell & gnadenlos',
-              style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
-            ),
-            const SizedBox(height: 40),
-            SizedBox(
-              width: 300,
-              child: Column(
-                children: [
-                  _MenuRow(
-                    label: 'Gegen Computer spielen',
-                    onTap: () => _openGame(context, true),
-                  ),
-                  const SizedBox(height: 10),
-                  _MenuRow(
-                    label: 'Gegen Freund spielen',
-                    onTap: () => _openGame(context, false),
-                  ),
-                  const SizedBox(height: 10),
-                  _MenuRow(
-                    label: 'Online verbinden',
-                    onTap: () => _openConnection(context),
-                  ),
-                  const SizedBox(height: 10),
-                  _MenuRow(
-                    label: 'Visueller Cipher',
-                    onTap: () => _openCipher(context),
-                  ),
-                ],
+        child: SingleChildScrollView(
+          padding: const EdgeInsets.symmetric(vertical: 24),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              const Icon(Icons.flag, size: 72, color: HbcColors.gold),
+              const SizedBox(height: 20),
+              const Text(
+                'Honey Badger Chess',
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
               ),
-            ),
-            const SizedBox(height: 24),
-            Wrap(
-              alignment: WrapAlignment.center,
-              spacing: 4,
-              children: [
-                TextButton.icon(
-                  onPressed: () => showTeilenSheet(context),
-                  icon: const Icon(Icons.share_outlined, size: 16),
-                  label: const Text('Teilen'),
-                  style: TextButton.styleFrom(foregroundColor: HbcColors.gold),
+              const SizedBox(height: 8),
+              const Text(
+                'Schach - schnell & gnadenlos',
+                style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
+              ),
+              const SizedBox(height: 40),
+              SizedBox(
+                width: 300,
+                child: Column(
+                  children: [
+                    _MenuRow(
+                      label: 'Gegen Computer spielen',
+                      onTap: () => _openGame(context, true),
+                    ),
+                    const SizedBox(height: 10),
+                    _MenuRow(
+                      label: 'Gegen Freund spielen',
+                      onTap: () => _openGame(context, false),
+                    ),
+                    const SizedBox(height: 10),
+                    _MenuRow(
+                      label: 'Online verbinden',
+                      onTap: () => _openConnection(context),
+                    ),
+                    const SizedBox(height: 10),
+                    _MenuRow(
+                      label: 'Visueller Cipher',
+                      onTap: () => _openCipher(context),
+                    ),
+                  ],
                 ),
-                // Ausgeblendet, solange support_url.dart den Platzhalter
-                // enthaelt - kein Fantasie-Link im Build (HB-15).
-                if (istSupportUrlGesetzt(supportLink))
+              ),
+              const SizedBox(height: 24),
+              Wrap(
+                alignment: WrapAlignment.center,
+                spacing: 4,
+                children: [
                   TextButton.icon(
-                    onPressed: () => _showSupportSheet(context),
-                    icon: const Icon(Icons.favorite_border, size: 16),
-                    label: const Text('Unterstützen'),
+                    onPressed: () => showTeilenSheet(context),
+                    icon: const Icon(Icons.share_outlined, size: 16),
+                    label: const Text('Teilen'),
                     style: TextButton.styleFrom(
                       foregroundColor: HbcColors.gold,
                     ),
                   ),
-                const KlangSchalter(),
-                TextButton.icon(
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute(builder: (_) => const LegalScreen()),
+                  // Ausgeblendet, solange support_url.dart den Platzhalter
+                  // enthaelt - kein Fantasie-Link im Build (HB-15).
+                  if (istSupportUrlGesetzt(supportLink))
+                    TextButton.icon(
+                      onPressed: () => _showSupportSheet(context),
+                      icon: const Icon(Icons.favorite_border, size: 16),
+                      label: const Text('Unterstützen'),
+                      style: TextButton.styleFrom(
+                        foregroundColor: HbcColors.gold,
+                      ),
+                    ),
+                  const KlangSchalter(),
+                  TextButton.icon(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute(builder: (_) => const LegalScreen()),
+                    ),
+                    icon: const Icon(Icons.gavel_outlined, size: 16),
+                    label: const Text('Rechtliches'),
+                    style: TextButton.styleFrom(
+                      foregroundColor: HbcColors.inkMuted,
+                    ),
                   ),
-                  icon: const Icon(Icons.gavel_outlined, size: 16),
-                  label: const Text('Rechtliches'),
-                  style: TextButton.styleFrom(
-                    foregroundColor: HbcColors.inkMuted,
-                  ),
-                ),
-              ],
-            ),
-          ],
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
