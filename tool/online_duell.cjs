@@ -131,6 +131,8 @@ async function bereit(page, name) {
     await b.getByRole('button', { name: 'Speichern', exact: true }).last().waitFor({ timeout: 30000 });
     log('Raum: Datei probe.pdf (300 KB) bei B vollständig + geprüft');
     raumOk = true;
+    await a.screenshot({ path: require('os').tmpdir() + '/hbc-raum-a.png' }).catch(() => {});
+    await b.screenshot({ path: require('os').tmpdir() + '/hbc-raum-b.png' }).catch(() => {});
   } catch (e) {
     log('Raum FEHLER', e.message.split('\n')[0]);
     await a.screenshot({ path: require('os').tmpdir() + '/hbc-raum-a.png' }).catch(() => {});

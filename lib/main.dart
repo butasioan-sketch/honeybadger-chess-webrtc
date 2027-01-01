@@ -489,11 +489,7 @@ class _MenuRow extends StatelessWidget {
                   ],
                 ),
               ),
-              const Icon(
-                Icons.chevron_right,
-                color: Color(0xFFD4AF37),
-                size: 22,
-              ),
+              Icon(Icons.chevron_right, color: HbcColors.gold, size: 22),
             ],
           ),
         ),

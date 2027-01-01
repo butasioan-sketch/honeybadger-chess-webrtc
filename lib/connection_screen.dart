@@ -418,7 +418,9 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
                     onPressed: _confirmFingerprint,
                     style: ElevatedButton.styleFrom(
                       backgroundColor: HbcColors.success,
-                      foregroundColor: HbcColors.obsidian,
+                      foregroundColor: HbcColors.istHell
+                          ? Colors.white
+                          : HbcColors.obsidian,
                     ),
                     child: const Text('Stimmt überein'),
                   ),

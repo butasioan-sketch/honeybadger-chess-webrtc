@@ -101,7 +101,7 @@ class CipherScreen extends StatelessWidget {
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Visueller Cipher'),
+          title: const Text('Geheimbotschaft'),
           actions: [
             IconButton(
               tooltip: 'Was ist das?',

@@ -351,12 +351,10 @@ class _Figur extends StatelessWidget {
     // Gerenderte Figur: Bildkasten 1,7 Felder groß, Sockelmitte bei 80 %
     // der Feldhöhe – hohe Figuren ragen (wie echte) ins Feld dahinter.
     final kasten = groesse * 1.7;
-    final dpr = MediaQuery.maybeDevicePixelRatioOf(context) ?? 2;
     Widget bild = Image.asset(
       figurBild(piece),
       width: kasten,
       height: kasten,
-      cacheWidth: (kasten * dpr).round().clamp(64, 512),
       filterQuality: FilterQuality.medium,
       gaplessPlayback: true,
       errorBuilder: (_, _, _) => _schriftFigur(),

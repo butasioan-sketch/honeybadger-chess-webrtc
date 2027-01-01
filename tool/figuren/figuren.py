@@ -7,6 +7,9 @@ Aufruf (schwerer Job!):
   FIGUREN  z. B. "wK,bK" (Standard: alle 12)
   SAMPLES  Cycles-Samples (Standard 96)
 
+Danach in WebP umwandeln (die App lädt assets/figuren/*.webp):
+  python3 tool/figuren/nach_webp.py build/figuren assets/figuren
+
 Alle Figuren nutzen dieselbe Kamera – dadurch stimmen die Größen
 zueinander, und jede Figur steht im Bild auf derselben Grundlinie.
 Die Formen sind eigene Drechsel-Profile im klassischen Stil; der Springer

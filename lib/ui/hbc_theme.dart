@@ -156,7 +156,15 @@ class HbcColors {
   static Color get aufGold => hbcPalette.aufGold;
 
   static const Color danger = Color(0xFFC1554A);
-  static const Color success = Color(0xFF5FA875);
+
+  /// Erfolgsgrün: im hellen Thema dunkler, damit Schrift darauf/daneben
+  /// lesbar bleibt (≥ 4,5:1).
+  static Color get success => hbcThema.value == HbcThema.hell
+      ? const Color(0xFF2E6B40)
+      : const Color(0xFF5FA875);
+
+  /// Ist das helle Thema aktiv?
+  static bool get istHell => hbcThema.value == HbcThema.hell;
 }
 
 /// Monospace-Textstil fuer alles, was ein Code, Fingerprint oder
