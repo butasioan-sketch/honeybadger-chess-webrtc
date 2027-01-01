@@ -63,6 +63,10 @@ class SichereLeitung {
   static const int maxWartend = 8 * 1024 * 1024;
   int _wartend = 0;
 
+  /// Auch viele leere Nachrichten dürfen die Warteschlange nicht füllen.
+  static const int maxWartendAnzahl = 2000;
+  int _wartendAnzahl = 0;
+
   /// Wird aufgerufen, wenn die Leitung wegen eines Fehlers oder einer
   /// Überflutung geschlossen wurde.
   void Function(String grund)? beiAbbruch;
@@ -84,13 +88,17 @@ class SichereLeitung {
 
   void _empfange(String geheim) {
     if (_geschlossen) return;
-    if (geheim.length > maxNachricht || _wartend + geheim.length > maxWartend) {
+    if (geheim.length > maxNachricht ||
+        _wartend + geheim.length > maxWartend ||
+        _wartendAnzahl >= maxWartendAnzahl) {
       _abbrechen('Gegenseite sendet zu viel auf einmal');
       return;
     }
     _wartend += geheim.length;
+    _wartendAnzahl++;
     _empfangsKette = _empfangsKette.then((_) async {
       _wartend -= geheim.length;
+      _wartendAnzahl--;
       if (_geschlossen) return;
       try {
         final klar = await crypto.decrypt(geheim);

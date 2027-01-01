@@ -129,8 +129,19 @@ class RaumDienst extends ChangeNotifier {
 
   void _neu(RaumNachricht n) {
     nachrichten.add(n);
-    while (nachrichten.length > maxNachrichten) {
-      nachrichten.removeAt(0);
+    // Älteste abgeschlossene Einträge fallen heraus – nie laufende
+    // Übertragungen, sonst gingen Bestätigungen ins Leere.
+    var i = 0;
+    while (nachrichten.length > maxNachrichten && i < nachrichten.length) {
+      final alt = nachrichten[i];
+      final laeuft =
+          _eingaenge.containsKey(alt.id) ||
+          (alt.vonMir && !alt.angekommen && alt.fehler == null);
+      if (laeuft) {
+        i++;
+      } else {
+        nachrichten.removeAt(i);
+      }
     }
     if (!n.vonMir && !sichtbar) ungelesen++;
     _speicherBegrenzen();
@@ -150,8 +161,8 @@ class RaumDienst extends ChangeNotifier {
 
   /// Gibt die Inhalte der ältesten fertigen Dateien frei, bis der Speicher
   /// unter [maxSpeicher] liegt.
-  void _speicherBegrenzen() {
-    var belegt = _speicherBelegt;
+  void _speicherBegrenzen({int zusaetzlich = 0}) {
+    var belegt = _speicherBelegt + zusaetzlich;
     for (final n in nachrichten) {
       if (belegt <= maxSpeicher) break;
       final d = n.daten;
@@ -188,6 +199,12 @@ class RaumDienst extends ChangeNotifier {
   Future<void> sendeDatei(String name, String mime, Uint8List daten) async {
     if (daten.length > maxDateiGroesse) {
       throw ArgumentError('Höchstens 100 MB pro Datei.');
+    }
+    _speicherBegrenzen(zusaetzlich: daten.length);
+    if (_speicherBelegt + daten.length > maxSpeicher) {
+      throw ArgumentError(
+        'Gerade laufen zu viele Dateien – bitte warten, bis sie angekommen sind.',
+      );
     }
     final n = RaumNachricht(
       id: neueId(),
@@ -281,6 +298,7 @@ class RaumDienst extends ChangeNotifier {
       case 'abbruch':
         final e = _eingaenge.remove(id);
         if (e != null) {
+          e.wecker?.cancel();
           e.nachricht.fehler = 'Vom Absender abgebrochen';
           notifyListeners();
         }
@@ -309,10 +327,8 @@ class RaumDienst extends ChangeNotifier {
     if (teile != (groesse / teilGroesse).ceil()) return;
     if (_finde(id) != null) return;
     if (_eingaenge.length >= maxGleichzeitigEingehend) return;
-    if (_speicherBelegt + groesse > maxSpeicher) {
-      _speicherBegrenzen();
-      if (_speicherBelegt + groesse > maxSpeicher) return;
-    }
+    _speicherBegrenzen(zusaetzlich: groesse);
+    if (_speicherBelegt + groesse > maxSpeicher) return;
     final n = RaumNachricht(
       id: id,
       vonMir: false,

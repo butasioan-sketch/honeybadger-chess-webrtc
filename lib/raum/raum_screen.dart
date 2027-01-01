@@ -152,7 +152,15 @@ class _RaumScreenState extends State<RaumScreen> {
           continue;
         }
         final bytes = await f.readAsBytes();
-        unawaited(raum.sendeDatei(f.name, mimeFuer(f.name), bytes));
+        unawaited(
+          raum
+              .sendeDatei(f.name, mimeFuer(f.name), bytes)
+              .catchError(
+                (Object e) => _hinweis(
+                  e is ArgumentError ? '${e.message}' : 'Datei nicht gesendet.',
+                ),
+              ),
+        );
       }
     } catch (_) {
       _hinweis('Datei konnte nicht gelesen werden.');
@@ -679,7 +687,14 @@ class SicheresBild extends StatefulWidget {
 }
 
 class _SicheresBildState extends State<SicheresBild> {
-  late final Future<(int, int)?> _masse = bildMasse(widget.daten);
+  late Future<(int, int)?> _masse = bildMasse(widget.daten);
+
+  @override
+  void didUpdateWidget(SicheresBild alt) {
+    super.didUpdateWidget(alt);
+    // Anderes Bild im selben Platz: Maße neu prüfen.
+    if (!identical(alt.daten, widget.daten)) _masse = bildMasse(widget.daten);
+  }
 
   @override
   Widget build(BuildContext context) {
