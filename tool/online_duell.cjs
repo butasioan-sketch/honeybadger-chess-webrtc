@@ -2,7 +2,7 @@
 // WebRTC, lokal): Einladung, Antwort, Sicherheitscode, 10 Züge inkl. Rochade.
 // Aufruf: flutter build web …; python3 -m http.server 18420 -d build/web &
 //   PLAYWRIGHT_PFAD=…/node_modules/playwright node tool/online_duell.cjs http://127.0.0.1:18420
-const { chromium } = require('process.env.PLAYWRIGHT_PFAD || "playwright"');
+const { chromium } = require(process.env.PLAYWRIGHT_PFAD || 'playwright');
 const URL = process.argv[2];
 const log = (...a) => console.log(new Date().toISOString().slice(11, 19), ...a);
 
