@@ -18,9 +18,9 @@ class _OnboardingStep {
   });
 }
 
-// Store-konform formuliert: keine Messenger-/Anonymitaets-Versprechen,
+// Store-konform formuliert: keine Anonymitaets-Versprechen,
 // keine "military-grade"-Marketingfloskeln - nur, was die App wirklich
-// tut. Schritt 2/3 sagen explizit "kein Messenger", damit niemand die App
+// tut (seit 01.01.2027 mit privatem Raum fuer Nachrichten/Dateien), damit niemand die App
 // mit falschen Erwartungen installiert.
 const _steps = [
   _OnboardingStep(
@@ -34,12 +34,11 @@ const _steps = [
     icon: Icons.shield_outlined,
     title: 'Direkt von Gerät zu Gerät',
     body:
-        'Online-Partien laufen direkt zwischen zwei Geräten (WebRTC, '
-        'Ende-zu-Ende verschlüsselt) - kein Server, kein Konto. Ihr '
-        'tauscht einen Code aus und bestätigt einen kurzen '
-        'Sicherheitscode, bevor die Partie beginnt. Das ist kein '
-        'Messenger - nur eine Schachpartie mit einem sicheren Kanal '
-        'drumherum.',
+        'Online-Partie und privater Raum laufen direkt zwischen zwei '
+        'Geräten (WebRTC, Ende-zu-Ende verschlüsselt) – kein Server, kein '
+        'Konto. Ihr tauscht einen Code aus und bestätigt einen kurzen '
+        'Sicherheitscode. Dann gehen Züge, Nachrichten, Bilder, PDFs, '
+        'Audio und Videos nur zwischen euch zweien hin und her.',
   ),
   _OnboardingStep(
     icon: Icons.key_outlined,

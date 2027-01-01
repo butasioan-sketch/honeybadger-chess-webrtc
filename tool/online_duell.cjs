@@ -105,9 +105,40 @@ async function bereit(page, name) {
     if (gut) ok++; else break;
   }
   log(`Züge über die Leitung angekommen: ${ok}/${zuege.length}`);
+
+  // Privater Raum: Text + Datei von A nach B.
+  let raumOk = false;
+  try {
+    for (const p of [a, b]) {
+      await p.bringToFront();
+      await p.getByRole('button', { name: /Privater Raum/ }).click({ timeout: 10000 });
+    }
+    await a.bringToFront();
+    await a.getByRole('textbox', { name: /Nachricht/ }).click();
+    await a.keyboard.type('Hallo aus Fenster A');
+    await a.getByRole('button', { name: 'Senden', exact: true }).last().click();
+    await b.bringToFront();
+    await b.locator('[aria-label*="Hallo aus Fenster A"]').first().waitFor({ state: 'attached', timeout: 15000 });
+    log('Raum: Text bei B angekommen');
+    await a.bringToFront();
+    const [wahl] = await Promise.all([
+      a.waitForEvent('filechooser', { timeout: 10000 }),
+      a.getByRole('button', { name: /Datei senden/ }).click(),
+    ]);
+    await wahl.setFiles({ name: 'probe.pdf', mimeType: 'application/pdf', buffer: Buffer.alloc(300000, 7) });
+    await b.bringToFront();
+    await b.locator('[aria-label*="probe.pdf"]').first().waitFor({ state: 'attached', timeout: 30000 });
+    await b.getByRole('button', { name: 'Speichern', exact: true }).last().waitFor({ timeout: 30000 });
+    log('Raum: Datei probe.pdf (300 KB) bei B vollständig + geprüft');
+    raumOk = true;
+  } catch (e) {
+    log('Raum FEHLER', e.message.split('\n')[0]);
+    await a.screenshot({ path: require('os').tmpdir() + '/hbc-raum-a.png' }).catch(() => {});
+    await b.screenshot({ path: require('os').tmpdir() + '/hbc-raum-b.png' }).catch(() => {});
+  }
   await a.screenshot({ path: require('os').tmpdir() + '/hbc-duell-a.png' });
   await b.screenshot({ path: require('os').tmpdir() + '/hbc-duell-b.png' });
   log('Konsolenfehler:', fehler.length ? fehler.slice(0, 10) : 'keine');
-  if (ok !== zuege.length || fehler.length) process.exitCode = 1;
+  if (ok !== zuege.length || fehler.length || !raumOk) process.exitCode = 1;
   await browser.close();
 })().catch((e) => { console.error('ABBRUCH', e.message); process.exit(1); });

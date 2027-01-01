@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 // Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
 // material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
 // qr_flutter) noch flutter/material nutzen.
@@ -10,6 +11,9 @@ import 'board_mode_prefs.dart';
 import 'crypto_service.dart';
 import 'hbc_feedback.dart';
 import 'move_codec.dart';
+import 'raum/raum_dienst.dart';
+import 'raum/raum_screen.dart';
+import 'raum/sichere_leitung.dart';
 import 'ui/hbc_theme.dart';
 import 'widgets/board_surface.dart';
 
@@ -49,25 +53,12 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     super.initState();
     _game = ch.Chess();
     _loadBoardMode();
-    // Eingehende Nachrichten dieser Leitung ab jetzt hier verarbeiten.
-    widget.channel.onMessage = (RTCDataChannelMessage msg) async {
-      try {
-        final clear = await widget.crypto.decrypt(msg.text);
-        if (isResignPayload(clear)) {
-          // Eine Aufgabe nach Spielende ist kein gueltiges Ereignis mehr
-          // (z.B. eine verspaetete/wiederholte Nachricht) - ignorieren.
-          if (_gameEnded || _game.game_over) return;
-          _endGame('Der Gegner hat aufgegeben - du gewinnst!');
-          return;
-        }
-        final move = decodeMovePayload(clear);
-        if (move != null) {
-          _applyRemoteMove(move.from, move.to, move.ply);
-        }
-      } catch (_) {
-        // Nachricht ignorieren, wenn sie nicht lesbar ist.
-      }
-    };
+    // Ab hier läuft alles über die gesicherte Leitung (Warteschlange für
+    // Ver-/Entschlüsseln): Schachzüge hier, Nachrichten/Dateien im Raum.
+    _leitung = SichereLeitung.webrtc(widget.channel, widget.crypto);
+    _raum = RaumDienst(eingang: _leitung.nachrichten, sende: _leitung.sende);
+    _raum.addListener(_raumGeaendert);
+    _spielAbo = _leitung.nachrichten.listen(_spielNachricht);
     widget.channel.onDataChannelState = (state) {
       if (state == RTCDataChannelState.RTCDataChannelClosed ||
           state == RTCDataChannelState.RTCDataChannelClosing) {
@@ -81,6 +72,42 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
         _handleDisconnect();
       }
     };
+  }
+
+  late final SichereLeitung _leitung;
+  late final RaumDienst _raum;
+  StreamSubscription<Map<String, dynamic>>? _spielAbo;
+
+  void _raumGeaendert() {
+    if (mounted) setState(() {});
+  }
+
+  void _spielNachricht(Map<String, dynamic> m) {
+    final clear = jsonEncode(m);
+    if (isResignPayload(clear)) {
+      // Eine Aufgabe nach Spielende ist kein gueltiges Ereignis mehr
+      // (z.B. eine verspaetete/wiederholte Nachricht) - ignorieren.
+      if (_gameEnded || _game.game_over) return;
+      _endGame('Der Gegner hat aufgegeben - du gewinnst!');
+      return;
+    }
+    final move = decodeMovePayload(clear);
+    if (move != null) _applyRemoteMove(move.from, move.to, move.ply);
+  }
+
+  void _raumOeffnen() {
+    Navigator.of(
+      context,
+    ).push(MaterialPageRoute(builder: (_) => RaumScreen(raum: _raum)));
+  }
+
+  @override
+  void dispose() {
+    _spielAbo?.cancel();
+    _raum.removeListener(_raumGeaendert);
+    _raum.dispose();
+    _leitung.schliessen();
+    super.dispose();
   }
 
   Future<void> _loadBoardMode() async {
@@ -122,8 +149,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     if (_peerConnected) {
       try {
         final payload = encodeResignPayload();
-        final encrypted = await widget.crypto.encrypt(payload);
-        widget.channel.send(RTCDataChannelMessage(encrypted));
+        await _leitung.sende(jsonDecode(payload) as Map<String, dynamic>);
       } catch (_) {
         // Wenn das Senden fehlschlaegt, trotzdem lokal beenden.
       }
@@ -196,8 +222,12 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     });
     // Zug verschluesselt an den Gegner schicken.
     final payload = encodeMovePayload(from, to, _game.history.length);
-    final encrypted = await widget.crypto.encrypt(payload);
-    widget.channel.send(RTCDataChannelMessage(encrypted));
+    try {
+      await _leitung.sende(jsonDecode(payload) as Map<String, dynamic>);
+    } catch (_) {
+      _handleDisconnect();
+      return;
+    }
     _checkEnd();
   }
 
@@ -261,6 +291,17 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
       appBar: AppBar(
         title: Text('Online-Schach (${widget.amWhite ? "Weiß" : "Schwarz"})'),
         actions: [
+          IconButton(
+            tooltip: 'Privater Raum (Nachrichten & Dateien)',
+            onPressed: _raumOeffnen,
+            icon: Badge(
+              isLabelVisible: _raum.ungelesen > 0,
+              label: Text('${_raum.ungelesen}'),
+              backgroundColor: const Color(0xFFD4AF37),
+              textColor: const Color(0xFF14110D),
+              child: const Icon(Icons.forum_outlined),
+            ),
+          ),
           IconButton(
             tooltip: _use3D ? 'Draufsicht' : 'Tischansicht',
             icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
