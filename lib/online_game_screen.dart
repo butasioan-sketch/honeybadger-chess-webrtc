@@ -259,10 +259,10 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('Online-Schach (${widget.amWhite ? "Weiss" : "Schwarz"})'),
+        title: Text('Online-Schach (${widget.amWhite ? "Weiß" : "Schwarz"})'),
         actions: [
           IconButton(
-            tooltip: _use3D ? 'Zu 2D wechseln' : 'Zu 3D wechseln',
+            tooltip: _use3D ? 'Draufsicht' : 'Tischansicht',
             icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
             onPressed: _toggleBoardMode,
           ),

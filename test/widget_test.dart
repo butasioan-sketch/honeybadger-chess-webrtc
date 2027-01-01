@@ -18,9 +18,9 @@ void main() {
     await tester.pumpWidget(const HoneyBadgerChessApp());
     await tester.pump(); // async onboarding-Check im Startup-Gate durchlaufen
 
-    expect(find.text('Honey Badger Chess'), findsOneWidget);
-    expect(find.text('Gegen Computer spielen'), findsOneWidget);
-    expect(find.text('Gegen Freund spielen'), findsOneWidget);
-    expect(find.text('Visueller Cipher'), findsOneWidget);
+    expect(find.text('HONEY BADGER CHESS'), findsOneWidget);
+    expect(find.text('Gegen den Dachs'), findsOneWidget);
+    expect(find.text('Zu zweit'), findsOneWidget);
+    expect(find.text('Geheimbotschaft'), findsOneWidget);
   });
 }

@@ -207,6 +207,7 @@ void main() {
     await tester.pumpWidget(const HoneyBadgerChessApp());
     await tester.pump();
 
+    await tester.ensureVisible(find.text('Teilen'));
     await tester.tap(find.text('Teilen'));
     await tester.pumpAndSettle();
     expect(find.text('Honey Badger Chess teilen'), findsOneWidget);

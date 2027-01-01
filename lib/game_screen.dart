@@ -178,7 +178,7 @@ class _GameScreenState extends State<GameScreen> {
     HbcFeedback.gameEnd();
     String msg;
     if (_game.in_checkmate) {
-      final winner = _game.turn == ch.Chess.WHITE ? 'Schwarz' : 'Weiss';
+      final winner = _game.turn == ch.Chess.WHITE ? 'Schwarz' : 'Weiß';
       msg = 'Schachmatt! $winner gewinnt.';
     } else if (_game.in_stalemate) {
       msg = 'Patt - unentschieden.';
@@ -221,7 +221,7 @@ class _GameScreenState extends State<GameScreen> {
       return 'Remis';
     }
     if (_aiThinking) return 'Computer denkt ...';
-    final side = _game.turn == ch.Chess.WHITE ? 'Weiss' : 'Schwarz';
+    final side = _game.turn == ch.Chess.WHITE ? 'Weiß' : 'Schwarz';
     final check = _game.in_check ? '  -  Schach!' : '';
     return '$side am Zug$check';
   }
@@ -239,7 +239,7 @@ class _GameScreenState extends State<GameScreen> {
         title: const Text('Honey Badger Chess'),
         actions: [
           IconButton(
-            tooltip: _use3D ? 'Zu 2D wechseln' : 'Zu 3D wechseln',
+            tooltip: _use3D ? 'Draufsicht' : 'Tischansicht',
             icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
             onPressed: _toggleBoardMode,
           ),
@@ -308,7 +308,7 @@ class _GameScreenState extends State<GameScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(
               widget.vsComputer
-                  ? 'Du spielst Weiss (unten)  -  Stufe: ${_difficultyLabel()}'
+                  ? 'Du spielst Weiß (unten) · Stufe: ${_difficultyLabel()}'
                   : 'Lokales 2-Spieler-Spiel',
               style: const TextStyle(color: HbcColors.inkMuted),
             ),

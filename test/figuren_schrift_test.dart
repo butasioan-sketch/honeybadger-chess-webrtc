@@ -31,7 +31,8 @@ void main() {
         .widgetList<Text>(find.byType(Text))
         .where((t) => glyphen.contains(t.data))
         .toList();
-    expect(figuren, hasLength(32));
+    // Drei Ebenen je Figur (Schatten, Kontur, Füllung) → 32 Figuren = 96 Texte.
+    expect(figuren, hasLength(96));
     for (final t in figuren) {
       expect(t.style?.fontFamily, pieceFontFamily);
     }

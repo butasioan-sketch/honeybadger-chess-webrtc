@@ -187,42 +187,70 @@ class MainMenu extends StatelessWidget {
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(Icons.flag, size: 72, color: HbcColors.gold),
-              const SizedBox(height: 20),
-              const Text(
-                'Honey Badger Chess',
-                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              const _Muenze(),
+              const SizedBox(height: 22),
+              ShaderMask(
+                shaderCallback: (r) => const LinearGradient(
+                  colors: [
+                    Color(0xFFF3D98B),
+                    Color(0xFFD4AF37),
+                    Color(0xFFF3D98B),
+                  ],
+                ).createShader(r),
+                child: const Text(
+                  'HONEY BADGER CHESS',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 24,
+                    fontWeight: FontWeight.w800,
+                    letterSpacing: 3,
+                    color: Colors.white,
+                  ),
+                ),
               ),
               const SizedBox(height: 8),
               const Text(
-                'Schach - schnell & gnadenlos',
+                'Schach mit Biss. Direkt von Gerät zu Gerät.',
+                textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
               ),
-              const SizedBox(height: 40),
-              SizedBox(
-                width: 300,
-                child: Column(
-                  children: [
-                    _MenuRow(
-                      label: 'Gegen Computer spielen',
-                      onTap: () => _openGame(context, true),
-                    ),
-                    const SizedBox(height: 10),
-                    _MenuRow(
-                      label: 'Gegen Freund spielen',
-                      onTap: () => _openGame(context, false),
-                    ),
-                    const SizedBox(height: 10),
-                    _MenuRow(
-                      label: 'Online verbinden',
-                      onTap: () => _openConnection(context),
-                    ),
-                    const SizedBox(height: 10),
-                    _MenuRow(
-                      label: 'Visueller Cipher',
-                      onTap: () => _openCipher(context),
-                    ),
-                  ],
+              const SizedBox(height: 32),
+              ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 380),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 20),
+                  child: Column(
+                    children: [
+                      _MenuRow(
+                        icon: Icons.psychology_outlined,
+                        label: 'Gegen den Dachs',
+                        hinweis: 'Gegen den Computer · 3 Stärken',
+                        onTap: () => _openGame(context, true),
+                      ),
+                      const SizedBox(height: 12),
+                      _MenuRow(
+                        icon: Icons.people_outline,
+                        label: 'Zu zweit',
+                        hinweis: 'Ein Gerät, abwechselnd ziehen',
+                        onTap: () => _openGame(context, false),
+                      ),
+                      const SizedBox(height: 12),
+                      _MenuRow(
+                        icon: Icons.lock_outline,
+                        label: 'Online – direkt',
+                        hinweis:
+                            'Ohne Server und Konto, Ende-zu-Ende verschlüsselt',
+                        onTap: () => _openConnection(context),
+                      ),
+                      const SizedBox(height: 12),
+                      _MenuRow(
+                        icon: Icons.key_outlined,
+                        label: 'Geheimbotschaft',
+                        hinweis: 'Text als Schachpartie verstecken',
+                        onTap: () => _openCipher(context),
+                      ),
+                    ],
+                  ),
                 ),
               ),
               const SizedBox(height: 24),
@@ -270,48 +298,155 @@ class MainMenu extends StatelessWidget {
   }
 }
 
-/// Eine "Terminal-Zeile" im Hauptmenue statt eines eigenfarbigen
-/// Material-Buttons pro Modus - eine einzige Optik fuer alle vier
-/// Eintraege, Gold als einzige Akzentfarbe statt gruen/blau/orange/lila.
+/// Endlos laufende Zier-Animationen (Münze). In Tests aus
+/// (test/flutter_test_config.dart), sonst wartet pumpAndSettle ewig.
+bool hbcDauerAnimationen = true;
+
+/// Logo-Münze mit warmem Honig-Schein, atmet ganz leicht (aus, wenn das
+/// System „Bewegung reduzieren“ meldet).
+class _Muenze extends StatefulWidget {
+  const _Muenze();
+
+  @override
+  State<_Muenze> createState() => _MuenzeState();
+}
+
+class _MuenzeState extends State<_Muenze> with SingleTickerProviderStateMixin {
+  late final AnimationController _c = AnimationController(
+    vsync: this,
+    duration: const Duration(seconds: 4),
+    value: 0.5,
+  );
+
+  @override
+  void initState() {
+    super.initState();
+    if (hbcDauerAnimationen) _c.repeat(reverse: true);
+  }
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final still = MediaQuery.of(context).disableAnimations;
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (context, kind) {
+        final w = still ? 0.5 : Curves.easeInOut.transform(_c.value);
+        return Container(
+          width: 168,
+          height: 168,
+          decoration: BoxDecoration(
+            shape: BoxShape.circle,
+            boxShadow: [
+              BoxShadow(
+                color: Color.lerp(
+                  const Color(0x33D4AF37),
+                  const Color(0x66D4AF37),
+                  w,
+                )!,
+                blurRadius: 40 + 20 * w,
+                spreadRadius: 2 + 4 * w,
+              ),
+            ],
+          ),
+          child: kind,
+        );
+      },
+      child: Semantics(
+        label: 'Logo: Honigdachs vor einem Schach-Springer',
+        image: true,
+        child: Image.asset(
+          'assets/brand/muenze_400.webp',
+          width: 168,
+          height: 168,
+          filterQuality: FilterQuality.medium,
+        ),
+      ),
+    );
+  }
+}
+
+/// Menü-Karte: Symbol, Name, ein Satz Erklärung. Goldkante wie die Münze.
 class _MenuRow extends StatelessWidget {
+  final IconData icon;
   final String label;
+  final String hinweis;
   final VoidCallback onTap;
 
-  const _MenuRow({required this.label, required this.onTap});
+  const _MenuRow({
+    required this.icon,
+    required this.label,
+    required this.hinweis,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     return Material(
-      color: HbcColors.surface,
-      borderRadius: BorderRadius.circular(4),
+      color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(4),
-        child: Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+        borderRadius: BorderRadius.circular(14),
+        splashColor: const Color(0x33D4AF37),
+        child: Ink(
           decoration: BoxDecoration(
-            border: Border.all(color: HbcColors.hairline),
-            borderRadius: BorderRadius.circular(4),
+            borderRadius: BorderRadius.circular(14),
+            gradient: const LinearGradient(
+              begin: Alignment.topLeft,
+              end: Alignment.bottomRight,
+              colors: [Color(0xFF1E1A14), Color(0xFF12100C)],
+            ),
+            border: Border.all(color: const Color(0x66D4AF37)),
           ),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
           child: Row(
             children: [
-              const Text(
-                '>',
-                style: TextStyle(
-                  fontFamily: 'monospace',
-                  color: HbcColors.gold,
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
+              Container(
+                width: 40,
+                height: 40,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  gradient: LinearGradient(
+                    begin: Alignment.topLeft,
+                    end: Alignment.bottomRight,
+                    colors: [Color(0xFFF3D98B), Color(0xFF8A6A1F)],
+                  ),
                 ),
+                child: Icon(icon, color: const Color(0xFF14110D), size: 22),
               ),
-              const SizedBox(width: 12),
+              const SizedBox(width: 14),
               Expanded(
-                child: Text(label, style: const TextStyle(fontSize: 16)),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: const TextStyle(
+                        fontSize: 17,
+                        fontWeight: FontWeight.w700,
+                        color: HbcColors.ink,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      hinweis,
+                      style: const TextStyle(
+                        fontSize: 13,
+                        color: HbcColors.inkMuted,
+                      ),
+                    ),
+                  ],
+                ),
               ),
               const Icon(
                 Icons.chevron_right,
-                color: HbcColors.inkMuted,
-                size: 20,
+                color: Color(0xFFD4AF37),
+                size: 22,
               ),
             ],
           ),

@@ -5,13 +5,12 @@ import 'package:chess/chess.dart' as ch;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
-import '../chess3d/chess_board_3d.dart';
 import 'chess_board_view.dart';
 
-/// Gemeinsamer Contract fuer die 2D- und die 3D-Brettdarstellung. Screens
-/// reichen genau diese Parameter durch und muessen weder `ChessBoard3D`
-/// noch `flutter_cube` kennen noch zwei fast identische Aufrufe pflegen -
-/// das Umschalten zwischen 2D/3D passiert ausschliesslich hier.
+/// Gemeinsamer Contract fuer Draufsicht und Tischansicht. [use3D] = Tisch-
+/// ansicht (perspektivisch gekipptes Brett, aufrechte Figuren). Die alte
+/// flutter_cube-Engine ist entfernt: sie schnitt Dreiecke an der Kamera
+/// nicht ab (schwarzes Dreieck, abgeschnittene Figuren im Browser).
 class BoardSurface extends StatelessWidget {
   final ch.Chess game;
   final bool use3D;
@@ -36,24 +35,15 @@ class BoardSurface extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return use3D
-        ? ChessBoard3D(
-            game: game,
-            selected: selected,
-            targets: targets,
-            lastFrom: lastFrom,
-            lastTo: lastTo,
-            flipped: flipped,
-            onSquareTap: onSquareTap,
-          )
-        : ChessBoardView(
-            game: game,
-            selected: selected,
-            targets: targets,
-            lastFrom: lastFrom,
-            lastTo: lastTo,
-            flipped: flipped,
-            onSquareTap: onSquareTap,
-          );
+    return ChessBoardView(
+      game: game,
+      selected: selected,
+      targets: targets,
+      lastFrom: lastFrom,
+      lastTo: lastTo,
+      flipped: flipped,
+      tilted: use3D,
+      onSquareTap: onSquareTap,
+    );
   }
 }
