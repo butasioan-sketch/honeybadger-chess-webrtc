@@ -67,6 +67,22 @@ ChaCha20-Poly1305). Es gibt keinen Server von uns, über den die Partie läuft.
 
 Die App nutzt keinen TURN-Server (Weiterleitungs-Server).
 
+## Privater Raum: Nachrichten und Dateien
+
+Während einer Online-Verbindung könnt ihr euch Textnachrichten und Dateien
+(z. B. Bilder, PDFs, Audio, Videos, bis 100 MB pro Datei) schicken. Sie
+laufen über dieselbe Ende-zu-Ende-verschlüsselte Direktverbindung wie die
+Schachzüge – nicht über einen Server des Anbieters, und kein Dritter kann
+sie lesen. Nachrichten und Dateien liegen nur im Arbeitsspeicher der beiden
+Geräte, solange der Raum offen ist; die App speichert sie nicht dauerhaft.
+Eine Datei landet nur dann auf deinem Gerät, wenn du sie selbst speicherst
+oder teilst. Was die Gegenseite mit empfangenen Inhalten macht (z. B.
+speichern oder weitergeben), liegt außerhalb der App.
+
+Wie bei jeder Internetverbindung sind die IP-Adressen der beiden Geräte
+füreinander und für die beteiligten Netzbetreiber sichtbar; die Inhalte
+sind es nicht.
+
 ## Teilen und QR-Code
 
 Der QR-Code wird auf deinem Gerät berechnet, ohne fremden QR-Dienst.

@@ -313,6 +313,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     if (!mounted || _channel == null) return;
     Navigator.of(context).push(
       MaterialPageRoute(
+        settings: const RouteSettings(name: onlinePartieRoute),
         builder: (_) => OnlineGameScreen(
           channel: _channel!,
           crypto: _crypto,
