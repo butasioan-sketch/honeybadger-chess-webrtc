@@ -5,7 +5,7 @@
     "display": "standalone",
     "background_color": "#0A0A0A",
     "theme_color": "#C9A227",
-    "description": "Original-Schachspiel: gegen den Computer, zu zweit am Gerät oder online direkt von Gerät zu Gerät (verschlüsselt, ohne Konto). Mit 2D/3D-Brett und optionalem Zug-Rätsel „Visueller Cipher“.",
+    "description": "Schach mit Biss: gegen den Computer, zu zweit oder online direkt von Gerät zu Gerät – Ende-zu-Ende verschlüsselt, ohne Konto. Mit privatem Raum für Nachrichten und Dateien.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [
