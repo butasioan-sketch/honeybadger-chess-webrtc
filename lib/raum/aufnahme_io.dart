@@ -9,14 +9,18 @@ Future<String> aufnahmePfad(String endung) async {
   return '${d.path}/aufnahme.$endung';
 }
 
-/// Liest die Aufnahme und löscht die temporäre Datei sofort.
-Future<Uint8List> aufnahmeLesen(String pfad) async {
-  final f = File(pfad);
+/// Liest die Aufnahme (Bytes, kein Blob-Typ auf dem Handy).
+Future<(Uint8List, String?)> aufnahmeLesen(String pfad) async =>
+    (await File(pfad).readAsBytes(), null);
+
+/// Löscht die Zwischendatei samt ihrem temporären Ordner.
+Future<void> aufraeumen(String pfad) async {
   try {
-    return await f.readAsBytes();
-  } finally {
-    try {
-      await f.parent.delete(recursive: true);
-    } catch (_) {}
-  }
+    final ordner = File(pfad).parent;
+    if (ordner.path.contains('hbc_sprache')) {
+      await ordner.delete(recursive: true);
+    } else {
+      await File(pfad).delete();
+    }
+  } catch (_) {}
 }

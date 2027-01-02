@@ -88,6 +88,15 @@ class RaumDienst extends ChangeNotifier {
   int ungelesen = 0;
   bool sichtbar = false;
 
+  /// Verbindung zum Gegenüber ist weg (vom Spielbildschirm gemeldet).
+  bool getrennt = false;
+
+  void trennen() {
+    if (getrennt) return;
+    getrennt = true;
+    notifyListeners();
+  }
+
   RaumDienst({
     required Stream<Map<String, dynamic>> eingang,
     required Future<void> Function(Map<String, dynamic>) sende,

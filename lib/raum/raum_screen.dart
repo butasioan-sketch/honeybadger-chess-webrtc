@@ -85,12 +85,13 @@ class RaumScreen extends StatefulWidget {
   State<RaumScreen> createState() => _RaumScreenState();
 }
 
-class _RaumScreenState extends State<RaumScreen> {
+class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
   final _eingabe = TextEditingController();
   final _liste = ScrollController();
   bool _waehltDatei = false;
   final _aufnahme = Sprachaufnahme();
   Timer? _uhr;
+  bool _sendetAufnahme = false;
 
   RaumDienst get raum => widget.raum;
 
@@ -99,6 +100,7 @@ class _RaumScreenState extends State<RaumScreen> {
     super.initState();
     raum.sichtbar = true;
     raum.addListener(_geaendert);
+    WidgetsBinding.instance.addObserver(this);
     // Nicht während des Aufbaus benachrichtigen (der Spielbildschirm darunter
     // würde sonst mitten im Build neu zeichnen wollen).
     WidgetsBinding.instance.addPostFrameCallback((_) => raum.gelesen());
@@ -107,6 +109,7 @@ class _RaumScreenState extends State<RaumScreen> {
   @override
   void dispose() {
     raum.removeListener(_geaendert);
+    WidgetsBinding.instance.removeObserver(this);
     raum.sichtbar = false;
     _uhr?.cancel();
     unawaited(_aufnahme.dispose());
@@ -115,8 +118,21 @@ class _RaumScreenState extends State<RaumScreen> {
     super.dispose();
   }
 
+  /// App im Hintergrund: Aufnahme sofort verwerfen, Mikrofon aus.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed && _aufnahme.aktiv) {
+      unawaited(_aufnahmeVerwerfen(hinweis: 'Aufnahme verworfen.'));
+    }
+  }
+
   void _geaendert() {
     if (!mounted) return;
+    if (raum.getrennt && _aufnahme.aktiv) {
+      unawaited(
+        _aufnahmeVerwerfen(hinweis: 'Verbindung weg – Aufnahme verworfen.'),
+      );
+    }
     setState(() {});
     WidgetsBinding.instance.addPostFrameCallback((_) => raum.gelesen());
     WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -147,24 +163,41 @@ class _RaumScreenState extends State<RaumScreen> {
   }
 
   Future<void> _aufnahmeStarten() async {
+    if (_aufnahme.aktiv || raum.getrennt) return;
+    setState(() {});
     final ok = await _aufnahme.starten(beiGrenze: _aufnahmeSenden);
     if (!mounted) return;
+    setState(() {});
     if (!ok) {
+      if (raum.getrennt) return;
       _hinweis(
         'Kein Mikrofon: Bitte den Zugriff auf das Mikrofon erlauben '
         '(Browser: Schloss-Symbol neben der Adresse).',
       );
       return;
     }
+    _uhr?.cancel();
     _uhr = Timer.periodic(const Duration(milliseconds: 250), (_) {
-      if (mounted) setState(() {});
+      if (!mounted) return;
+      // Von einer anderen Seite überdeckt (z. B. Bildansicht): verwerfen.
+      if (ModalRoute.of(context)?.isCurrent == false) {
+        unawaited(_aufnahmeVerwerfen(hinweis: 'Aufnahme verworfen.'));
+        return;
+      }
+      setState(() {});
     });
-    setState(() {});
   }
 
   Future<void> _aufnahmeSenden() async {
+    if (_sendetAufnahme || !_aufnahme.laeuft) return;
+    _sendetAufnahme = true;
     _uhr?.cancel();
-    final s = await _aufnahme.beenden();
+    final Sprachnachricht? s;
+    try {
+      s = await _aufnahme.beenden();
+    } finally {
+      _sendetAufnahme = false;
+    }
     if (!mounted) return;
     setState(() {});
     if (s == null) {
@@ -184,10 +217,13 @@ class _RaumScreenState extends State<RaumScreen> {
     );
   }
 
-  Future<void> _aufnahmeVerwerfen() async {
+  Future<void> _aufnahmeVerwerfen({String? hinweis}) async {
     _uhr?.cancel();
+    final warAktiv = _aufnahme.aktiv;
     await _aufnahme.verwerfen();
-    if (mounted) setState(() {});
+    if (!mounted) return;
+    setState(() {});
+    if (warAktiv && hinweis != null) _hinweis(hinweis);
   }
 
   Future<void> _dateiWaehlen() async {
@@ -251,7 +287,7 @@ class _RaumScreenState extends State<RaumScreen> {
                     ),
                   ),
           ),
-          if (_aufnahme.laeuft)
+          if (_aufnahme.aktiv)
             _AufnahmeLeiste(
               dauer: _aufnahme.dauer,
               onSenden: _aufnahmeSenden,
@@ -262,7 +298,7 @@ class _RaumScreenState extends State<RaumScreen> {
               controller: _eingabe,
               onSenden: _senden,
               onDatei: _dateiWaehlen,
-              onMikrofon: _aufnahmeStarten,
+              onMikrofon: raum.getrennt ? null : _aufnahmeStarten,
               waehlt: _waehltDatei,
             ),
         ],
@@ -319,7 +355,7 @@ class _Eingabe extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback onSenden;
   final VoidCallback onDatei;
-  final VoidCallback onMikrofon;
+  final VoidCallback? onMikrofon;
   final bool waehlt;
 
   const _Eingabe({
