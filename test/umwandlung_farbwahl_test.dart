@@ -75,6 +75,10 @@ void main() {
         expect(find.text('Umwandeln in …'), findsNothing);
         // ignore: avoid_print
         print(
+          'DEBUG exc=${tester.takeException()} status=${find.textContaining('am Zug').evaluate().map((e) => (e.widget as Text).data).toList()}',
+        );
+        // ignore: avoid_print
+        print(
           'DEBUG $code ansagen=$ansagen labels=${tester.semantics.find(find.byKey(const ValueKey('square_e8'))).label}',
         );
         expect(find.bySemanticsLabel(RegExp('^e8, $name')), findsOneWidget);
