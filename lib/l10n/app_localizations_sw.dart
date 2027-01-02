@@ -99,7 +99,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get boardViewTable => 'Mwonekano wa mezani';
 
   @override
-  String get undoMove => 'Tendua nyendo';
+  String get undoMove => 'Tendua hatua';
 
   @override
   String get difficulty => 'Kiwango cha ugumu';
@@ -162,7 +162,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get squareCapturePossible => 'unaweza kula';
 
   @override
-  String get squareLastMove => 'nyendo ya mwisho';
+  String get squareLastMove => 'hatua ya mwisho';
 
   @override
   String get listSeparator => ', ';
@@ -183,7 +183,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get cipherHelpTooltip => 'Hiki ni nini?';
 
   @override
-  String get cipherTabEncode => 'Simba';
+  String get cipherTabEncode => 'Simba fiche';
 
   @override
   String get cipherTabDecode => 'Fumbua';
@@ -213,7 +213,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cipherEncodeIntro =>
-      'Simba maandishi kwa nenosiri – matokeo yanaonekana kama mchezo wa kawaida wa sataranji. Ujumbe mfupi (takriban hadi herufi ~200) hufanya kazi kwa uhakika zaidi: kwa ujumbe mrefu zaidi, njia ya nasibu ubaoni inaweza kuisha mapema kwa shahmati/mkwamo.';
+      'Simba maandishi fiche kwa nenosiri – matokeo yanaonekana kama mchezo wa kawaida wa sataranji. Ujumbe mfupi (takriban hadi herufi ~200) hufanya kazi kwa uhakika zaidi: kwa ujumbe mrefu zaidi, njia ya nasibu ubaoni inaweza kuisha mapema kwa shahmati/mkwamo.';
 
   @override
   String get cipherMessageLabel => 'Ujumbe';
@@ -222,7 +222,8 @@ class AppLocalizationsSw extends AppLocalizations {
   String get passwordLabel => 'Nenosiri';
 
   @override
-  String get cipherEncodeButton => 'Simba & onyesha kama sataranji';
+  String get cipherEncodeButton =>
+      'Simba fiche na uonyeshe kama mchezo wa sataranji';
 
   @override
   String cipherHalfMoves(int count) {
@@ -262,7 +263,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get cipherDecodeIntro =>
-      'Bandika nyendo (kutoka kichupo cha Simba) na nenosiri ili kupata ujumbe tena.';
+      'Bandika nyendo (kutoka kichupo cha Simba fiche) na nenosiri ili kupata ujumbe tena.';
 
   @override
   String get cipherPasteMovesLabel => 'Bandika nyendo';
@@ -275,7 +276,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String cipherMoveCounter(int ply, int total) {
-    return 'Nyendo $ply / $total';
+    return 'Hatua $ply / $total';
   }
 
   @override
@@ -304,7 +305,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String cipherErrorInvalidMove(String move) {
-    return 'Nyendo batili au isiyowezekana katika sehemu hii ya mfuatano: “$move”.';
+    return 'Hatua batili au isiyowezekana katika sehemu hii ya mfuatano: “$move”.';
   }
 
   @override
@@ -348,7 +349,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get connConnectedE2e =>
-      'Imeunganishwa & imesimbwa mwisho hadi mwisho.';
+      'Imeunganishwa & imesimbwa fiche mwisho hadi mwisho.';
 
   @override
   String get connConnectedNoKey => 'Imeunganishwa (hakuna ufunguo!).';
@@ -373,7 +374,8 @@ class AppLocalizationsSw extends AppLocalizations {
   String get connCreatingAnswer => 'Inaunda jibu …';
 
   @override
-  String get connAnswerReady => 'Msimbo wa jibu uko tayari. Utume tena.';
+  String get connAnswerReady =>
+      'Msimbo wa jibu uko tayari. Mrudishie rafiki yako.';
 
   @override
   String get connErrorInviteInvalid => 'Hitilafu: msimbo wa mwaliko si halali';
@@ -386,7 +388,7 @@ class AppLocalizationsSw extends AppLocalizations {
       'Muunganisho umeghairiwa – msimbo wa usalama haukulingana.';
 
   @override
-  String get connTitle => 'Unganisha mtandaoni (imesimbwa)';
+  String get connTitle => 'Unganisha mtandaoni (imesimbwa fiche)';
 
   @override
   String get connStartChess => 'ANZA SATARANJI';
@@ -406,7 +408,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get connRoleIntro =>
-      'Mtu mmoja anaalika, mwingine anajiunga. Funguo husafiri ndani ya msimbo – kuanzia kupeana mkono, kila kitu kimesimbwa mwisho hadi mwisho.';
+      'Mtu mmoja anaalika, mwingine anajiunga. Funguo husafiri ndani ya msimbo – kuanzia kupeana mkono, kila kitu kimesimbwa fiche mwisho hadi mwisho.';
 
   @override
   String get connInviteButton => 'Alika (unda msimbo)';
@@ -446,7 +448,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get connGuestStep2 => '2. Mrudishie rafiki yako msimbo huu wa jibu:';
 
   @override
-  String get connTestChat => 'Gumzo la majaribio lililosimbwa:';
+  String get connTestChat => 'Gumzo la majaribio lililosimbwa fiche:';
 
   @override
   String get messageHint => 'Ujumbe …';
@@ -522,7 +524,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get onlineFooter =>
-      'Mchezo uliosimbwa – kila nyendo husafiri ikiwa imesimbwa mwisho hadi mwisho.';
+      'Mchezo uliosimbwa fiche – kila hatua husafiri ikiwa imesimbwa fiche mwisho hadi mwisho.';
 
   @override
   String get lineErrorFlood =>
@@ -624,7 +626,7 @@ class AppLocalizationsSw extends AppLocalizations {
   String get roomTitle => 'Chumba cha faragha';
 
   @override
-  String get roomSubtitle => 'Imesimbwa mwisho hadi mwisho · bila seva';
+  String get roomSubtitle => 'Imesimbwa fiche mwisho hadi mwisho · bila seva';
 
   @override
   String get roomSaveFailed => 'Haiwezekani kuhifadhi.';
@@ -634,7 +636,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get roomEmptyBody =>
-      'Ujumbe, picha, rekodi za sauti, PDF na video huenda moja kwa moja kutoka kifaa hadi kifaa – zimesimbwa, bila seva, bila akaunti. Hakuna kinachohifadhiwa popote: mkifunga chumba, historia inatoweka.';
+      'Ujumbe, picha, rekodi za sauti, PDF na video huenda moja kwa moja kutoka kifaa hadi kifaa – zimesimbwa fiche, bila seva, bila akaunti. Hakuna kinachohifadhiwa popote: mkifunga chumba, historia inatoweka.';
 
   @override
   String get roomSendFileTooltip => 'Tuma faili (picha, PDF, sauti, video …)';
@@ -832,7 +834,7 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get startOnlineHint =>
-      'Bila seva wala akaunti, imesimbwa mwisho hadi mwisho';
+      'Bila seva wala akaunti, imesimbwa fiche mwisho hadi mwisho';
 
   @override
   String get startCipherHint => 'Ficha maandishi kama sataranji';

@@ -18,7 +18,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get onboardingStart => 'শুরু করি';
 
   @override
-  String get onboarding1Title => 'দাঁতওয়ালা দাবা';
+  String get onboarding1Title => 'ধারালো দাবা';
 
   @override
   String get onboarding1Body =>
@@ -450,7 +450,8 @@ class AppLocalizationsBn extends AppLocalizations {
   String get send => 'পাঠান';
 
   @override
-  String get connWireCiphertext => 'লাইনে আসলে যা গিয়েছে (সাইফারটেক্সট):';
+  String get connWireCiphertext =>
+      'নেটওয়ার্কে আসলে যা পাঠানো হয়েছে (সাইফারটেক্সট):';
 
   @override
   String onlineDisconnectedReason(String reason) {
@@ -822,7 +823,7 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get startOnlineHint =>
-      'সার্ভার ও অ্যাকাউন্ট ছাড়া, এন্ড-টু-এন্ড এনক্রিপ্ট';
+      'সার্ভার ও অ্যাকাউন্ট ছাড়া, এন্ড-টু-এন্ড এনক্রিপ্টেড';
 
   @override
   String get startCipherHint => 'টেক্সটকে দাবা খেলায় লুকান';
@@ -846,7 +847,7 @@ class AppLocalizationsBn extends AppLocalizations {
   String get soundOff => 'শব্দ বন্ধ';
 
   @override
-  String get startTagline => 'দাঁতওয়ালা দাবা। সরাসরি ডিভাইস থেকে ডিভাইসে।';
+  String get startTagline => 'ধারালো দাবা। সরাসরি ডিভাইস থেকে ডিভাইসে।';
 
   @override
   String get logoSemantics => 'লোগো: দাবার ঘোড়ার সামনে একটি হানি ব্যাজার';
