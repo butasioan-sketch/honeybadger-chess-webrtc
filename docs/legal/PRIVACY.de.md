@@ -74,20 +74,27 @@ Während einer Online-Verbindung könnt ihr euch Textnachrichten und Dateien
 laufen über dieselbe Ende-zu-Ende-verschlüsselte Direktverbindung wie die
 Schachzüge – nicht über einen Server des Anbieters, und kein Dritter kann
 sie lesen. Nachrichten und Dateien liegen nur im Arbeitsspeicher der beiden
-Geräte, solange der Raum offen ist; die App speichert sie nicht dauerhaft.
+Geräte, solange der Raum offen ist; die App speichert sie nicht dauerhaft
+(Ausnahme: die kurzzeitige Zwischendatei einer Sprachaufnahme, siehe unten).
 Eine Datei landet nur dann auf deinem Gerät, wenn du sie selbst speicherst
 oder teilst. Was die Gegenseite mit empfangenen Inhalten macht (z. B.
 speichern oder weitergeben), liegt außerhalb der App.
 
 **Sprachnachrichten:** Das Mikrofon wird nur benutzt, wenn du im Raum auf das
-Mikrofon-Symbol tippst, und nur, bis du die Aufnahme sendest oder verwirfst.
-Nach höchstens 5 Minuten endet die Aufnahme und wird automatisch gesendet.
-Verlässt du den Raum, geht die App in den Hintergrund oder reißt die
-Verbindung ab, wird die Aufnahme verworfen und nicht gesendet. Dafür fragt
-dein Gerät bzw. Browser einmal nach der Erlaubnis. Die Aufnahme wird wie
-eine Datei verschlüsselt direkt an deinen Spielpartner geschickt. Auf dem
-Handy entsteht dabei eine temporäre Datei im App-Cache, die die App nach dem
-Senden oder Verwerfen löscht.
+Mikrofon-Symbol tippst und die Nutzung des Mikrofons in deinem Gerät bzw.
+Browser erlaubt hast. Diese Erlaubnis kannst du dort jederzeit wieder
+entziehen; je nach System wird sie auch erneut abgefragt. Die Aufnahme läuft
+nur, bis du sie sendest oder verwirfst. Nach höchstens 5 Minuten endet sie
+und wird automatisch gesendet. Verlässt du den Raum, geht die App in den
+Hintergrund oder reißt die Verbindung ab, wird eine laufende Aufnahme
+verworfen und nicht gesendet. Die Aufnahme wird wie eine Datei
+Ende-zu-Ende-verschlüsselt direkt an deinen Spielpartner geschickt, nicht
+über einen Server des Anbieters. In der Android- und iPhone-App entsteht dabei
+eine temporäre Datei im App-Cache, die die App nach dem Senden oder Verwerfen
+löscht; im Browser bleibt die Aufnahme im Arbeitsspeicher. Rechtsgrundlage
+ist die Durchführung der von dir genutzten Funktion (Art. 6 Abs. 1 lit. b
+DSGVO); der Zugriff auf das Mikrofon erfolgt nur auf deine Anforderung
+(§ 25 Abs. 2 Nr. 2 TDDDG). [prüfen lassen]
 
 Wie bei jeder Internetverbindung sind die IP-Adressen der beiden Geräte
 füreinander und für die beteiligten Netzbetreiber sichtbar; die Inhalte

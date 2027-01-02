@@ -22,7 +22,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get onboarding1Body =>
-      'Lawan si Bagar (komputer) atau main berdua pada satu peranti – paparan rata dari atas atau paparan meja.';
+      'Lawan si Badger (komputer) atau main berdua pada satu peranti – paparan rata dari atas atau paparan meja.';
 
   @override
   String get onboarding2Title => 'Terus dari peranti ke peranti';
@@ -89,7 +89,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String statusToMoveCheck(String side) {
-    return 'Giliran $side  –  sah!';
+    return 'Giliran $side  –  syah!';
   }
 
   @override
@@ -505,10 +505,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get onlineOpponentsTurn => 'Giliran lawan';
 
   @override
-  String get onlineYourTurnCheck => 'Giliran anda  –  sah!';
+  String get onlineYourTurnCheck => 'Giliran anda  –  syah!';
 
   @override
-  String get onlineOpponentsTurnCheck => 'Giliran lawan  –  sah!';
+  String get onlineOpponentsTurnCheck => 'Giliran lawan  –  syah!';
 
   @override
   String onlineTitle(String side) {
@@ -813,7 +813,7 @@ class AppLocalizationsMs extends AppLocalizations {
   String get copyFailedSelectLink => 'Tidak dapat menyalin – sila pilih pautan';
 
   @override
-  String get startVsBadger => 'Lawan si Bagar';
+  String get startVsBadger => 'Lawan si Badger';
 
   @override
   String get startVsBadgerHint => 'Melawan komputer · 3 tahap';
@@ -857,7 +857,7 @@ class AppLocalizationsMs extends AppLocalizations {
       'Catur yang menggigit. Terus dari peranti ke peranti.';
 
   @override
-  String get logoSemantics => 'Logo: bagar madu di hadapan kuda catur';
+  String get logoSemantics => 'Logo: ratel di hadapan kuda catur';
 
   @override
   String updateTitel(String version) {

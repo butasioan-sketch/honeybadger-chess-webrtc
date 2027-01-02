@@ -249,7 +249,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String cipherLengthRisky(int length) {
-    return '$length תווים – עשוי לעבוד, ניסיונות חוזרים נעשים סבירים יותר.';
+    return '$length תווים – זה עשוי לעבוד, אך גדל הסיכוי שיידרשו ניסיונות חוזרים.';
   }
 
   @override
@@ -384,7 +384,7 @@ class AppLocalizationsHe extends AppLocalizations {
   String get connTitle => 'חיבור מקוון (מוצפן)';
 
   @override
-  String get connStartChess => 'התחלת שחמט';
+  String get connStartChess => 'התחלת משחק שחמט';
 
   @override
   String get fingerprintCompareTitle => 'השוואת קוד האבטחה';

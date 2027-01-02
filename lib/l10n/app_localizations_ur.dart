@@ -851,7 +851,7 @@ class AppLocalizationsUr extends AppLocalizations {
   String get startTagline => 'دانتوں والی شطرنج۔ براہِ راست ڈیوائس سے ڈیوائس۔';
 
   @override
-  String get logoSemantics => 'لوگو: شطرنج کے گھوڑے کے سامنے شہد بجو';
+  String get logoSemantics => 'لوگو: شطرنج کے گھوڑے کے سامنے شہد خور بجو';
 
   @override
   String updateTitel(String version) {
