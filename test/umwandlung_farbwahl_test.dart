@@ -73,6 +73,10 @@ void main() {
         await tester.tap(find.byKey(ValueKey('umwandlung_$code')));
         await tester.pumpAndSettle();
         expect(find.text('Umwandeln in …'), findsNothing);
+        // ignore: avoid_print
+        print(
+          'DEBUG $code ansagen=$ansagen labels=${tester.semantics.find(find.byKey(const ValueKey('square_e8'))).label}',
+        );
         expect(find.bySemanticsLabel(RegExp('^e8, $name')), findsOneWidget);
         expect(find.bySemanticsLabel(RegExp('^e7, leer')), findsOneWidget);
         expect(ansagen.last, contains('Umwandlung in $name'));
@@ -168,19 +172,19 @@ void main() {
 
     test('Schach, Matt und Patt haben eigene Ansagen', () {
       final schach = ch.Chess.fromFEN('4k3/8/8/8/8/8/8/R3K3 w - - 0 1')
-        ..move('Ra8');
+        ..move({'from': 'a1', 'to': 'a8'});
       expect(
         zugAnsage(l, letzter(schach), schach),
         'weißer Turm nach a8. Schach!',
       );
       final matt = ch.Chess.fromFEN('6k1/5ppp/8/8/8/8/8/R3K3 w - - 0 1')
-        ..move('Ra8');
+        ..move({'from': 'a1', 'to': 'a8'});
       expect(
         zugAnsage(l, letzter(matt), matt),
         'weißer Turm nach a8. Schachmatt.',
       );
       final patt = ch.Chess.fromFEN('7k/8/6K1/8/8/8/8/5Q2 w - - 0 1')
-        ..move('Qf7');
+        ..move({'from': 'f1', 'to': 'f7'});
       expect(
         zugAnsage(l, letzter(patt), patt),
         'weiße Dame nach f7. Patt – Remis.',
