@@ -22,7 +22,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get onboarding1Body =>
-      'In aghaidh an Bhroic (an ríomhaire) nó beirt ar an ngléas céanna – cothrom ón mbarr nó mar radharc boird.';
+      'Imir in aghaidh an Bhroic (an ríomhaire) nó bígí ag imirt beirt ar an ngléas céanna – leis an gclár cothrom ó thuas nó i radharc boird.';
 
   @override
   String get onboarding2Title => 'Díreach ó ghléas go gléas';
@@ -36,7 +36,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get onboarding3Body =>
-      'Le pasfhocal, is féidir teachtaireacht a iompú ina gnáthchluiche fichille – is iad na bearta an teachtaireacht. Ní teachtaire é seo ach oiread: caithfidh tú féin an tsraith beart a chur ar aghaidh.';
+      'Le pasfhocal, is féidir teachtaireacht a iompú ina gnáthchluiche fichille – is iad na bearta an teachtaireacht. Ní aip teachtaireachtaí í seo ach oiread: caithfidh tú féin an tsraith beart a chur ar aghaidh.';
 
   @override
   String get appTitle => 'Honey Badger Chess';
@@ -65,7 +65,8 @@ class AppLocalizationsGa extends AppLocalizations {
   String get resultStalemate => 'Leamhsháinn – comhscór.';
 
   @override
-  String get resultThreefold => 'Comhscór de bharr athrá suímh.';
+  String get resultThreefold =>
+      'Comhscór toisc gur tháinig an suíomh céanna chun cinn trí huaire.';
 
   @override
   String get resultInsufficientMaterial => 'Comhscór – easpa ábhair.';
@@ -193,7 +194,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get cipherHelpBody1 =>
-      'Ní teachtaire é seo. Níl freastalaithe, seachadadh ná teagmhálaithe ann – níl ann ach sraith beart a chóipeálann tú féin agus a thugann tú don duine eile ar bhealach éigin (comhrá, ríomhphost, blúire páipéir, cibé rud is mian libh). An té a fheiceann an tsraith beart gan an pasfhocal a bheith aige, ní fheiceann sé ach gnáthchluiche fichille.';
+      'Ní aip teachtaireachtaí í seo. Níl freastalaithe, seachadadh ná teagmhálaithe ann – níl ann ach sraith beart a chóipeálann tú féin agus a thugann tú don duine eile ar bhealach éigin (comhrá, ríomhphost, blúire páipéir, cibé rud is mian leat). An té a fheiceann an tsraith beart gan an pasfhocal a bheith aige, ní fheiceann sé ach gnáthchluiche fichille.';
 
   @override
   String get cipherHelpBody2 =>
@@ -398,7 +399,7 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get fingerprintCompareBody =>
-      'Léigh an cód seo os ard do do chara – duine le duine nó trí chainéal eile seachas an cód cuiridh. Ní bhíonn an ceangal slán ó ionsaí fir sa lár (man-in-the-middle) ach amháin má fheiceann an dá thaobh an cód céanna.';
+      'Léigh an cód seo os ard do do chara – duine le duine nó trí chainéal eile seachas an ceann a úsáideadh don chód cuiridh. Ní bhíonn an ceangal slán ó ionsaí fir sa lár (man-in-the-middle) ach amháin má fheiceann an dá thaobh an cód céanna.';
 
   @override
   String get fingerprintNoMatch => 'NÍ mheaitseálann';
@@ -787,7 +788,7 @@ class AppLocalizationsGa extends AppLocalizations {
   String get legalTitle => 'Dlíthiúil';
 
   @override
-  String get legalPrivacy => 'Príobháideachas';
+  String get legalPrivacy => 'Beartas príobháideachais';
 
   @override
   String get legalImprint => 'Fógra dlíthiúil (Impressum)';

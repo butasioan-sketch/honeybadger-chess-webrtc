@@ -199,7 +199,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get cipherHelpBody2 =>
-      'Trumpos žinutės (maždaug iki ~200 simbolių) yra patikimiausios – ilgesnių žinučių atsitiktinis kelias per lentą gali anksčiau laiko baigtis matu/patu, ir tada automatiškai bandoma iš naujo.';
+      'Patikimiausia šifruoti trumpas žinutes (maždaug iki 200 simbolių) – šifruojant ilgesnes žinutes, atsitiktinė ėjimų seka gali per anksti baigtis matu arba patu. Tada automatiškai bandoma iš naujo.';
 
   @override
   String get cipherHelpWarning =>
@@ -215,7 +215,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get cipherEncodeIntro =>
-      'Užšifruokite tekstą slaptažodžiu – rezultatas atrodo kaip įprasta šachmatų partija. Trumpos žinutės (maždaug iki ~200 simbolių) veikia patikimiausiai: ilgesnių žinučių atsitiktinis kelias per lentą gali anksčiau laiko baigtis matu/patu.';
+      'Užšifruokite tekstą slaptažodžiu – rezultatas atrodo kaip įprasta šachmatų partija. Patikimiausia šifruoti trumpas žinutes (maždaug iki 200 simbolių): šifruojant ilgesnes žinutes, atsitiktinė ėjimų seka gali per anksti baigtis matu arba patu.';
 
   @override
   String get cipherMessageLabel => 'Žinutė';
@@ -320,7 +320,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get cipherErrorNoHeader =>
-      'Tai ne tinkama šifro ėjimų seka (antraštės nėra arba ji neteisinga).';
+      'Tai netinkama šifro ėjimų seka (antraštės nėra arba ji neteisinga).';
 
   @override
   String get cipherErrorCorrupt =>
@@ -458,7 +458,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get connWireCiphertext =>
-      'Štai kas IŠ TIKRŲJŲ buvo perduota linija (šifruotas tekstas):';
+      'Štai kas IŠ TIKRŲJŲ buvo perduota tinklu (šifruotas tekstas):';
 
   @override
   String onlineDisconnectedReason(String reason) {
@@ -523,7 +523,7 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get onlineFooter =>
-      'Šifruota partija – kiekvienas ėjimas linija keliauja visapusiškai šifruotas.';
+      'Šifruota partija – kiekvienas ėjimas perduodamas tinklu visapusiškai šifruotas.';
 
   @override
   String get lineErrorFlood => 'kita pusė siunčia per daug vienu metu';
@@ -829,7 +829,7 @@ class AppLocalizationsLt extends AppLocalizations {
   String get startTwoPlayersHint => 'Vienas įrenginys, paeiliui';
 
   @override
-  String get startOnline => 'Internetu tiesiai';
+  String get startOnline => 'Tiesioginis ryšys internetu';
 
   @override
   String get startOnlineHint =>
