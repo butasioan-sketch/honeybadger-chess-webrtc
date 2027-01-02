@@ -36,7 +36,7 @@ def leeren():
     bpy.ops.wm.read_factory_settings(use_empty=True)
 
 
-def szene():
+def szene(schwarz=False):
     s = bpy.context.scene
     s.render.engine = "CYCLES"
     s.cycles.device = "CPU"
@@ -63,8 +63,10 @@ def szene():
     s.world = welt
     welt.use_nodes = True
     bg = welt.node_tree.nodes["Background"]
+    # Wenig Umgebungslicht: sonst spiegelt der Lack überall grau und
+    # Ebenholz wirkt wie Nussbaum (Kontrast-Runde 02.01.2027).
     bg.inputs["Color"].default_value = (0.42, 0.40, 0.38, 1)
-    bg.inputs["Strength"].default_value = 0.28
+    bg.inputs["Strength"].default_value = 0.04 if schwarz else 0.10
 
     # Kamera: orthografisch, leicht von oben (wie am Tisch sitzend).
     cam_d = bpy.data.cameras.new("Kamera")
@@ -91,19 +93,31 @@ def szene():
         r = Vector((0, 0, 0.8)) - Vector(ort)
         o.rotation_euler = r.to_track_quat("-Z", "Y").to_euler()
 
-    flaeche("Haupt", (-3.4, -3.2, 4.2), 1050, 2.6, (1.0, 0.95, 0.88))
-    flaeche("Kante", (3.2, 3.0, 2.6), 700, 1.6, (0.90, 0.94, 1.0))
-    flaeche("Fuell", (3.6, -3.0, 1.2), 55, 3.0)
+    # Hauptlicht kleiner und stärker: klare Richtung, Tiefe in Rillen und
+    # Sockelringen. Zwei Randlichter von hinten oben zeichnen eine helle
+    # Kontur (wichtig für Schwarz auf dunklem Feld).
+    flaeche("Haupt", (-3.4, -3.2, 4.2), 1500, 1.5, (1.0, 0.94, 0.85))
+    # Elfenbein braucht wenig Randlicht (sonst flach), Ebenholz viel.
+    rand = 1.0 if schwarz else 0.35
+    flaeche("Kante", (3.0, 3.2, 3.0), 1300 * rand, 1.0, (0.92, 0.95, 1.0))
+    flaeche("Rand", (-2.6, 3.4, 3.6), 1000 * rand, 0.9, (1.0, 0.96, 0.90))
+    flaeche("Fuell", (3.6, -3.0, 1.2), 40, 3.0)
 
     # Schattenfänger: nur der weiche Schatten landet im Bild.
     bpy.ops.mesh.primitive_plane_add(size=8, location=(0, 0, 0))
     boden = bpy.context.active_object
     boden.is_shadow_catcher = True
+    # Der Boden darf sich nicht im Lack spiegeln und kein Licht hochwerfen:
+    # sonst wird Ebenholz grau (Spiegelung der hell beleuchteten Fläche)
+    # und Elfenbein flach (Aufhellung von unten).
+    boden.visible_glossy = False
+    boden.visible_diffuse = False
     return s
 
 
 # ------------------------------------------------------------------ Material
-def holz(name, farbe, dunkler, rau, lack, kante=(0.35, 0.30, 0.26)):
+def holz(name, farbe, dunkler, rau, lack, kante=(0.35, 0.30, 0.26),
+         rille=(0.35, 0.25, 0.18)):
     m = bpy.data.materials.new(name)
     m.use_nodes = True
     nt = m.node_tree
@@ -144,17 +158,37 @@ def holz(name, farbe, dunkler, rau, lack, kante=(0.35, 0.30, 0.26)):
     nt.links.new(lw.outputs["Facing"], kr.inputs["Fac"])
     nt.links.new(rp.outputs["Color"], mix.inputs["Color1"])
     nt.links.new(kr.outputs["Color"], mix.inputs["Color2"])
-    nt.links.new(mix.outputs["Color"], p.inputs["Base Color"])
+    # Umgebungsverdeckung: Rillen, Sockelringe, Zinnen und Maul dunkler.
+    ao = nt.nodes.new("ShaderNodeAmbientOcclusion")
+    ao.samples = 16
+    ao.inputs["Distance"].default_value = 0.12
+    ar = nt.nodes.new("ShaderNodeValToRGB")
+    ar.color_ramp.elements[0].position = 0.35
+    ar.color_ramp.elements[0].color = (*rille, 1)
+    ar.color_ramp.elements[1].position = 1.0
+    ar.color_ramp.elements[1].color = (1, 1, 1, 1)
+    nt.links.new(ao.outputs["AO"], ar.inputs["Fac"])
+    mix2 = nt.nodes.new("ShaderNodeMixRGB")
+    mix2.blend_type = "MULTIPLY"
+    mix2.inputs["Fac"].default_value = 1.0
+    nt.links.new(mix.outputs["Color"], mix2.inputs["Color1"])
+    nt.links.new(ar.outputs["Color"], mix2.inputs["Color2"])
+    nt.links.new(mix2.outputs["Color"], p.inputs["Base Color"])
     return m
 
 
-def gold():
+def gold(leuchten=0.35):
     m = bpy.data.materials.new("Gold")
     m.use_nodes = True
     p = m.node_tree.nodes["Principled BSDF"]
     p.inputs["Base Color"].default_value = (0.86, 0.62, 0.22, 1)
     p.inputs["Metallic"].default_value = 1.0
-    p.inputs["Roughness"].default_value = 0.22
+    p.inputs["Roughness"].default_value = 0.20
+    # Seit der Boden nicht mehr spiegelt und die Umgebung dunkler ist, hätte
+    # Gold kaum etwas zu spiegeln und wirkte bronzen: leichtes Eigenleuchten
+    # hält König und Dame golden.
+    p.inputs["Emission Color"].default_value = (0.86, 0.60, 0.18, 1)
+    p.inputs["Emission Strength"].default_value = leuchten
     return m
 
 
@@ -376,15 +410,23 @@ def main():
             if nur_winkel is not None and str(i) not in nur_winkel.split(","):
                 continue
             leeren()
-            s = szene()
+            s = szene(schwarz=code[0] == "b")
             if code[0] == "w":
-                m = holz("Elfenbein", (0.58, 0.40, 0.20), (0.44, 0.28, 0.12),
-                         0.40, 0.25, kante=(0.16, 0.11, 0.07))
-                s.view_settings.exposure = -0.75
+                # Wärmeres Elfenbein, Kanten nur leicht dunkler (die feine
+                # dunkle Kontur kommt in nach_webp.py dazu), Rillen deutlich.
+                m = holz("Elfenbein", (0.62, 0.43, 0.20), (0.47, 0.30, 0.12),
+                         0.38, 0.25, kante=(0.42, 0.32, 0.22),
+                         rille=(0.30, 0.19, 0.10))
+                s.view_settings.exposure = -0.85
             else:
-                m = holz("Ebenholz", (0.018, 0.010, 0.007), (0.06, 0.03, 0.017),
-                         0.30, 0.55, kante=(0.9, 0.9, 0.9))
-            FIGUREN[code[1]](m, gold())
+                # Tieferes Ebenholz: fast schwarz, Glanz nur an den Kanten.
+                m = holz("Ebenholz", (0.008, 0.005, 0.0035), (0.024, 0.013, 0.007),
+                         0.26, 0.5, kante=(0.9, 0.9, 0.9),
+                         rille=(0.4, 0.4, 0.4))
+                p = m.node_tree.nodes["Principled BSDF"]
+                p.inputs["Specular IOR Level"].default_value = 0.35
+            # Weiß wird dunkler belichtet (-0,85): Gold dort stärker leuchten.
+            FIGUREN[code[1]](m, gold(0.8 if code[0] == "w" else 0.35))
             # Alles an einen Dreh-Anker hängen: Rahmen i = Brett um i·Schritt
             # gedreht. Schwarz schaut zur anderen Seite (Springer sehen sich an).
             anker = bpy.data.objects.new("Anker", None)
