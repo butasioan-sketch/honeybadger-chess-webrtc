@@ -129,6 +129,8 @@ class BrettFarben {
   static const gold = Color(0xFFD4AF37);
   static Color get goldHell => hbcPalette.rahmenHell;
   static Color get goldTief => hbcPalette.rahmenTief;
+  static Color get schriftAufHell => hbcPalette.schriftAufHell;
+  static Color get schriftAufDunkel => hbcPalette.schriftAufDunkel;
   static const obsidian = Color(0xFF14110D);
   static const elfenbein = Color(0xFFF6EEDC);
   static const schachRot = Color(0xFFE0483A);
@@ -321,6 +323,22 @@ class ChessBoardView extends StatelessWidget {
               clipBehavior: Clip.none,
               children: [
                 ...felder,
+                // Feine dunkle Linie zwischen Goldrahmen und Feldern: das
+                // Brett ist klar abgegrenzt, auch wo helles Feld an hellen
+                // Rahmen stößt. Unter den Figuren (hohe Figuren in Reihe 8
+                // ragen darüber).
+                Positioned.fill(
+                  child: IgnorePointer(
+                    child: DecoratedBox(
+                      decoration: BoxDecoration(
+                        border: Border.all(
+                          color: const Color(0xB3140E08),
+                          width: (rahmen * 0.12).clamp(1.0, 2.0),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
                 IgnorePointer(
                   // Felder sagen die Figur schon an; ohne das lägen die
                   // Glyphen für Bildschirmleser doppelt über den Feldern.
@@ -507,7 +525,13 @@ class _Feld extends StatelessWidget {
   Widget build(BuildContext context) {
     final grund = hell ? BrettFarben.hell : BrettFarben.dunkel;
     final tief = hell ? BrettFarben.hellTief : BrettFarben.dunkelTief;
-    final beschrift = hell ? BrettFarben.dunkelTief : BrettFarben.hell;
+    // Letzter Zug / Auswahl hellen das Feld auf: dort auf dunklem Feld
+    // dunkle Schrift (>= 4,5:1 auch unter der Goldtönung).
+    final beschrift = hell
+        ? BrettFarben.schriftAufHell
+        : (isLastMove || isSelected)
+        ? const Color(0xFF1A120A)
+        : BrettFarben.schriftAufDunkel;
 
     return Semantics(
       button: onTap != null,

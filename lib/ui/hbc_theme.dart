@@ -23,6 +23,8 @@ class HbcPalette {
   // Brett
   final Color feldHell, feldHellTief, feldDunkel, feldDunkelTief;
   final Color rahmenHell, rahmenTief, tisch;
+  // Koordinaten (a–h, 1–8) auf hellem bzw. dunklem Feld, je >= 4,5:1.
+  final Color schriftAufHell, schriftAufDunkel;
   const HbcPalette({
     required this.helligkeit,
     required this.obsidian,
@@ -40,6 +42,8 @@ class HbcPalette {
     required this.rahmenHell,
     required this.rahmenTief,
     required this.tisch,
+    required this.schriftAufHell,
+    required this.schriftAufDunkel,
   });
 }
 
@@ -54,13 +58,18 @@ const HbcPalette paletteDunkel = HbcPalette(
   ink: Color(0xFFF5F3EE),
   inkMuted: Color(0xFFA9A398),
   aufGold: Color(0xFF0A0A0A),
+  // Dunkle Felder etwas heller als früher (7A5C3A/634829): Schwarz auf
+  // dunklem Feld und die dunkle Figurenkontur brauchen Leuchtdichte
+  // >= 0,12 für 3:1 (tool/figuren/kontrast.py). Verlauf flacher.
   feldHell: Color(0xFFD9C7A3),
   feldHellTief: Color(0xFFC7B28B),
-  feldDunkel: Color(0xFF7A5C3A),
-  feldDunkelTief: Color(0xFF634829),
+  feldDunkel: Color(0xFF8E6C45),
+  feldDunkelTief: Color(0xFF85643F),
   rahmenHell: Color(0xFFF3D98B),
   rahmenTief: Color(0xFF8A6A1F),
   tisch: Color(0xFF0A0A0A),
+  schriftAufHell: Color(0xFF3A2814),
+  schriftAufDunkel: Color(0xFFFFFDF8),
 );
 
 /// „Ahorn & Nussbaum“ – hell, freundlich, tagsüber.
@@ -74,13 +83,17 @@ const HbcPalette paletteHell = HbcPalette(
   ink: Color(0xFF221B12),
   inkMuted: Color(0xFF6A5F4F),
   aufGold: Color(0xFFFFFFFF),
+  // Dunkle Felder etwas tiefer als früher (B9875A/A3724A): hell/dunkel
+  // klarer getrennt, Verlauf flacher (Koordinaten bleiben lesbar).
   feldHell: Color(0xFFF3E3C3),
   feldHellTief: Color(0xFFE8D3AB),
-  feldDunkel: Color(0xFFB9875A),
-  feldDunkelTief: Color(0xFFA3724A),
+  feldDunkel: Color(0xFFAE7C50),
+  feldDunkelTief: Color(0xFFA57449),
   rahmenHell: Color(0xFFB07A47),
   rahmenTief: Color(0xFF6E4524),
   tisch: Color(0xFFF6EFE3),
+  schriftAufHell: Color(0xFF1A120A),
+  schriftAufDunkel: Color(0xFF1A120A),
 );
 
 /// Aktuelles Thema; die App baut sich bei Änderung neu auf.
