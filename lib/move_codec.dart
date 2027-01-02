@@ -4,20 +4,32 @@ import 'package:chess/chess.dart' as ch;
 final RegExp _squarePattern = RegExp(r'^[a-h][1-8]$');
 
 /// Findet den zu [from] -> [to] passenden legalen Zug im aktuellen
-/// Brettzustand. Bei einer Bauernumwandlung wird, falls moeglich, die
-/// Umwandlung zur Dame gewaehlt (wie in der Online-Partie gewuenscht).
-/// Gibt `null` zurueck, wenn kein legaler Zug existiert.
-ch.Move? resolveMove(ch.Chess game, String from, String to) {
+/// Brettzustand. Bei einer Bauernumwandlung wird die Figur [promotion]
+/// gewaehlt ('q', 'r', 'b' oder 'n'); ohne Angabe die Dame. Gibt `null`
+/// zurueck, wenn kein passender legaler Zug existiert (auch bei einer
+/// unbekannten [promotion]).
+ch.Move? resolveMove(
+  ch.Chess game,
+  String from,
+  String to, {
+  String? promotion,
+}) {
   final moves = game.generate_moves({'square': from});
-  ch.Move? fallback;
+  final wunsch = promotion ?? 'q';
   for (final m in moves) {
     if (m.toAlgebraic != to) continue;
-    if (m.promotion == null || m.promotion == ch.Chess.QUEEN) {
-      return m;
-    }
-    fallback ??= m;
+    if (m.promotion == null || m.promotion!.name == wunsch) return m;
   }
-  return fallback;
+  return null;
+}
+
+/// Ist der Zug [from] -> [to] eine Bauernumwandlung? Dann muss die
+/// Oberflaeche vorher fragen, in welche Figur umgewandelt wird.
+bool istUmwandlung(ch.Chess game, String from, String to) {
+  for (final m in game.generate_moves({'square': from})) {
+    if (m.toAlgebraic == to && m.promotion != null) return true;
+  }
+  return false;
 }
 
 /// Baut die verschluesselbare JSON-Nutzlast fuer einen gesendeten Zug.

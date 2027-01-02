@@ -872,4 +872,159 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'По-късно';
+
+  @override
+  String get onlineWaitingPeer => 'Изчакване на приложението на противника…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Моля, и двамата обновете приложението';
+
+  @override
+  String get onlineUpdateBothTitle => 'Различни версии на приложението';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Другото приложение е с по-стара или по-нова версия. За да няма грешни ходове, партията не започва. Моля, и двамата обновете приложението и се свържете отново.';
+
+  @override
+  String get onlineDesync =>
+      'Двете дъски вече не съвпадат. Партията е прекратена, за да няма грешни ходове.';
+
+  @override
+  String get onlineMoreActions => 'Още действия';
+
+  @override
+  String get onlineOfferDraw => 'Предложи реми';
+
+  @override
+  String get onlineDrawOfferPending => 'Предложено реми – чака се отговор…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Предложение за реми';
+
+  @override
+  String get onlineDrawOfferBody => 'Противникът предлага реми. Приемаш ли?';
+
+  @override
+  String get onlineAccept => 'Приеми';
+
+  @override
+  String get onlineDecline => 'Откажи';
+
+  @override
+  String get onlineDrawAgreed => 'Договорено реми.';
+
+  @override
+  String get onlineDrawDeclined => 'Предложението ти за реми е отхвърлено.';
+
+  @override
+  String get onlineRequestUndo => 'Поискай връщане на ход';
+
+  @override
+  String get onlineUndoPending => 'Поискано връщане – чака се отговор…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Връщане на ход';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Противникът иска да върне последния си ход. Съгласен ли си?';
+
+  @override
+  String get onlineUndoDone => 'Ходът е върнат.';
+
+  @override
+  String get onlineUndoDeclined => 'Молбата ти за връщане на ход е отхвърлена.';
+
+  @override
+  String get onlineOfferExpired => 'Предложението вече не е валидно.';
+
+  @override
+  String get promotionTitle => 'Произвеждане в…';
+
+  @override
+  String get aiColorChoice => 'Избери цвят';
+
+  @override
+  String get aiColorWhite => 'Играй с белите';
+
+  @override
+  String get aiColorBlack => 'Играй с черните';
+
+  @override
+  String get aiColorRandom => 'Случаен цвят';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Играеш с черните (долу) · Ниво: $level';
+  }
+
+  @override
+  String get shareCode => 'Сподели кода';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece на $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece взима на $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: малка рокада';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: голяма рокада';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, произвеждане в $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Шах!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Мат.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Пат – реми.';
+  }
+
+  @override
+  String get connHelpTitle => 'Как да се свържеш';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Единият кани и изпраща своя код за покана на другия, например чрез споделяне или копиране.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Другият се присъединява, поставя кода и изпраща обратно кода за отговор.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Поканилият поставя кода за отговор и се свързва.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Двамата сравняват кода за сигурност – най-добре по телефона или лично. Потвърдете само ако е еднакъв.';
+
+  @override
+  String get connHelpNetwork =>
+      'Добре е да знаеш: За изграждане на връзката приложението използва STUN услугата на Google. Тя вижда IP адресите ви, но не и ходовете или съобщенията. В някои мрежи (напр. фирмени или мобилни) не може да се осъществи връзка; тогава често помага друга мрежа, например Wi-Fi вместо мобилни данни.';
+
+  @override
+  String get close => 'Затвори';
 }

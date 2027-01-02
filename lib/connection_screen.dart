@@ -7,11 +7,13 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
+import 'package:share_plus/share_plus.dart';
 import 'crypto_service.dart';
 import 'hbc_feedback.dart';
 import 'l10n/l10n.dart';
 import 'online_game_screen.dart';
 import 'ui/hbc_theme.dart';
+import 'widgets/verbindungs_hilfe.dart';
 
 class ConnectionScreen extends StatefulWidget {
   const ConnectionScreen({super.key});
@@ -104,6 +106,9 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       if (!_crypto.isReady) return;
       try {
         final clear = await _crypto.decrypt(msg.text);
+        // Nachrichten des Spielprotokolls (z. B. `hallo` der schon
+        // geöffneten Partie) gehören nicht in den Test-Chat.
+        if (clear.startsWith('{"t":')) return;
         if (clear == '__START__') {
           // Audit S1: vor der Sicherheitscode-Bestaetigung ist die
           // Verbindung nicht als MITM-frei erwiesen - Spielstart ignorieren.
@@ -281,6 +286,16 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     );
   }
 
+  /// Teilt den Code über das Teilen-Menü des Geräts; klappt das nicht
+  /// (z. B. Browser ohne Teilen-Funktion), wird er kopiert.
+  Future<void> _share(String code) async {
+    try {
+      await SharePlus.instance.share(ShareParams(text: code));
+    } catch (_) {
+      if (mounted) _copy(code);
+    }
+  }
+
   Future<void> _startAsHost() async {
     if (!_fingerprintConfirmed) return;
     final enc = await _crypto.encrypt('__START__');
@@ -328,7 +343,16 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
   Widget build(BuildContext context) {
     final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: Text(l.connTitle)),
+      appBar: AppBar(
+        title: Text(l.connTitle),
+        actions: [
+          IconButton(
+            tooltip: l.connHelpTitle,
+            icon: const Icon(Icons.help_outline),
+            onPressed: () => zeigeVerbindungsHilfe(context),
+          ),
+        ],
+      ),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -467,10 +491,21 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       ),
     ),
     const SizedBox(height: 6),
-    OutlinedButton.icon(
-      onPressed: () => _copy(code),
-      icon: const Icon(Icons.copy, size: 18),
-      label: Text(l.copyCode),
+    Wrap(
+      spacing: 8,
+      runSpacing: 6,
+      children: [
+        OutlinedButton.icon(
+          onPressed: () => _copy(code),
+          icon: const Icon(Icons.copy, size: 18),
+          label: Text(l.copyCode),
+        ),
+        OutlinedButton.icon(
+          onPressed: () => _share(code),
+          icon: const Icon(Icons.share, size: 18),
+          label: Text(l.shareCode),
+        ),
+      ],
     ),
     const SizedBox(height: 6),
     // Audit S4: ehrlich sagen, was tatsaechlich im Code steckt - nicht nur

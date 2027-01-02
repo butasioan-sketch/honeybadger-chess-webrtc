@@ -867,4 +867,158 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Để sau';
+
+  @override
+  String get onlineWaitingPeer => 'Đang chờ ứng dụng của đối phương …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Cả hai hãy cập nhật ứng dụng';
+
+  @override
+  String get onlineUpdateBothTitle => 'Phiên bản ứng dụng khác nhau';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Ứng dụng bên kia có phiên bản cũ hơn hoặc mới hơn. Để tránh nước đi sai, ván cờ sẽ không bắt đầu. Cả hai hãy cập nhật ứng dụng rồi kết nối lại.';
+
+  @override
+  String get onlineDesync =>
+      'Hai bàn cờ không còn khớp nhau. Ván cờ đã kết thúc để tránh nước đi sai.';
+
+  @override
+  String get onlineMoreActions => 'Thao tác khác';
+
+  @override
+  String get onlineOfferDraw => 'Đề nghị hòa';
+
+  @override
+  String get onlineDrawOfferPending => 'Đã đề nghị hòa – đang chờ trả lời …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Lời đề nghị hòa';
+
+  @override
+  String get onlineDrawOfferBody => 'Đối phương đề nghị hòa. Chấp nhận?';
+
+  @override
+  String get onlineAccept => 'Chấp nhận';
+
+  @override
+  String get onlineDecline => 'Từ chối';
+
+  @override
+  String get onlineDrawAgreed => 'Hai bên đồng ý hòa.';
+
+  @override
+  String get onlineDrawDeclined => 'Lời đề nghị hòa của bạn đã bị từ chối.';
+
+  @override
+  String get onlineRequestUndo => 'Xin đi lại';
+
+  @override
+  String get onlineUndoPending => 'Đã xin đi lại – đang chờ trả lời …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Yêu cầu đi lại';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Đối phương muốn đi lại nước vừa rồi của mình. Bạn đồng ý không?';
+
+  @override
+  String get onlineUndoDone => 'Đã đi lại nước cờ.';
+
+  @override
+  String get onlineUndoDeclined => 'Yêu cầu đi lại của bạn đã bị từ chối.';
+
+  @override
+  String get onlineOfferExpired => 'Lời đề nghị không còn hiệu lực.';
+
+  @override
+  String get promotionTitle => 'Phong cấp thành …';
+
+  @override
+  String get aiColorChoice => 'Chọn màu';
+
+  @override
+  String get aiColorWhite => 'Cầm quân Trắng';
+
+  @override
+  String get aiColorBlack => 'Cầm quân Đen';
+
+  @override
+  String get aiColorRandom => 'Màu ngẫu nhiên';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Bạn cầm quân Đen (bên dưới) · Cấp độ: $level';
+  }
+
+  @override
+  String get shareCode => 'Chia sẻ mã';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece đến $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece ăn quân ở $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: nhập thành ngắn';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: nhập thành dài';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, phong cấp thành $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Chiếu!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Chiếu hết.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Hết nước đi (pat) – hòa.';
+  }
+
+  @override
+  String get connHelpTitle => 'Cách kết nối';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Một người mời và gửi mã mời của mình cho người kia, ví dụ qua Chia sẻ hoặc Sao chép.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Người kia tham gia, dán mã và gửi lại mã phản hồi.';
+
+  @override
+  String get connHelpStep3 => '3. Người mời dán mã phản hồi và kết nối.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Cả hai so sánh mã bảo mật, tốt nhất qua điện thoại hoặc gặp trực tiếp. Chỉ xác nhận khi mã giống nhau.';
+
+  @override
+  String get connHelpNetwork =>
+      'Nên biết: Để thiết lập kết nối, ứng dụng dùng dịch vụ STUN của Google. Dịch vụ này thấy địa chỉ IP của các bạn, nhưng không thấy nước đi hay tin nhắn. Ở một số mạng (ví dụ mạng công ty hoặc mạng di động) sẽ không kết nối được; khi đó dùng mạng khác thường giúp ích, chẳng hạn Wi-Fi thay cho dữ liệu di động.';
+
+  @override
+  String get close => 'Đóng';
 }

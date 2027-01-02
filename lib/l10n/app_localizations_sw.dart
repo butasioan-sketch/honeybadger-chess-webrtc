@@ -878,4 +878,160 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Baadaye';
+
+  @override
+  String get onlineWaitingPeer => 'Inasubiri programu ya mpinzani wako …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Nyote wawili sasisheni programu';
+
+  @override
+  String get onlineUpdateBothTitle => 'Matoleo tofauti ya programu';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Programu nyingine ina toleo la zamani zaidi au jipya zaidi. Ili kuepuka hatua zisizo sahihi, mchezo hautachezwa. Nyote wawili sasisheni programu na muunganishe upya.';
+
+  @override
+  String get onlineDesync =>
+      'Mbao mbili hazilingani tena. Mchezo umesitishwa ili kuepuka hatua zisizo sahihi.';
+
+  @override
+  String get onlineMoreActions => 'Vitendo zaidi';
+
+  @override
+  String get onlineOfferDraw => 'Pendekeza sare';
+
+  @override
+  String get onlineDrawOfferPending => 'Sare imependekezwa – inasubiri jibu …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Pendekezo la sare';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Mpinzani wako anapendekeza sare. Unakubali?';
+
+  @override
+  String get onlineAccept => 'Kubali';
+
+  @override
+  String get onlineDecline => 'Kataa';
+
+  @override
+  String get onlineDrawAgreed => 'Sare imekubaliwa.';
+
+  @override
+  String get onlineDrawDeclined => 'Pendekezo lako la sare limekataliwa.';
+
+  @override
+  String get onlineRequestUndo => 'Omba kurudisha hatua';
+
+  @override
+  String get onlineUndoPending => 'Ombi limetumwa – inasubiri jibu …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Kurudisha hatua';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Mpinzani wako anataka kurudisha hatua yake ya mwisho. Unakubali?';
+
+  @override
+  String get onlineUndoDone => 'Hatua imerudishwa.';
+
+  @override
+  String get onlineUndoDeclined => 'Ombi lako la kurudisha hatua limekataliwa.';
+
+  @override
+  String get onlineOfferExpired => 'Pendekezo halitumiki tena.';
+
+  @override
+  String get promotionTitle => 'Pandisha kuwa …';
+
+  @override
+  String get aiColorChoice => 'Chagua rangi';
+
+  @override
+  String get aiColorWhite => 'Cheza Nyeupe';
+
+  @override
+  String get aiColorBlack => 'Cheza Nyeusi';
+
+  @override
+  String get aiColorRandom => 'Rangi ya nasibu';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Unacheza Nyeusi (chini) · Kiwango: $level';
+  }
+
+  @override
+  String get shareCode => 'Shiriki msimbo';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece kwenda $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece – kukamata kwenye $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: kasri fupi';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: kasri ndefu';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, kupandishwa kuwa $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Shah!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Shahmati.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Mkwamo – sare.';
+  }
+
+  @override
+  String get connHelpTitle => 'Jinsi ya kuunganisha';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Mtu mmoja anaalika na kumtumia mwenzake msimbo wa mwaliko, kwa mfano kupitia Shiriki au Nakili.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Mtu mwingine anajiunga, anabandika msimbo na kurudisha msimbo wa jibu.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Aliyealika anabandika msimbo wa jibu na kuunganisha.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Nyote wawili linganisheni msimbo wa usalama, ikiwezekana kwa simu au ana kwa ana. Thibitisheni tu ikiwa unafanana.';
+
+  @override
+  String get connHelpNetwork =>
+      'Vizuri kujua: Ili kuanzisha muunganisho, programu inatumia huduma ya STUN ya Google. Huduma hiyo huona anwani zenu za IP, lakini haioni hatua wala ujumbe. Katika baadhi ya mitandao (k.m. ya makampuni au ya simu) muunganisho haufaulu; hapo mara nyingi husaidia kutumia mtandao mwingine, kwa mfano Wi-Fi badala ya data ya simu.';
+
+  @override
+  String get close => 'Funga';
 }

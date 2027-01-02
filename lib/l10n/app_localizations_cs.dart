@@ -872,4 +872,159 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Později';
+
+  @override
+  String get onlineWaitingPeer => 'Čekám na aplikaci soupeře…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Aktualizujte prosím oba aplikaci';
+
+  @override
+  String get onlineUpdateBothTitle => 'Různé verze aplikace';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Druhá aplikace má starší nebo novější verzi. Aby nevznikly chybné tahy, hra se nespustí. Aktualizujte prosím oba aplikaci a připojte se znovu.';
+
+  @override
+  String get onlineDesync =>
+      'Obě šachovnice se už neshodují. Partie byla ukončena, aby nevznikly chybné tahy.';
+
+  @override
+  String get onlineMoreActions => 'Další akce';
+
+  @override
+  String get onlineOfferDraw => 'Nabídnout remízu';
+
+  @override
+  String get onlineDrawOfferPending => 'Remíza nabídnuta – čekám na odpověď…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Nabídka remízy';
+
+  @override
+  String get onlineDrawOfferBody => 'Soupeř nabízí remízu. Přijmout?';
+
+  @override
+  String get onlineAccept => 'Přijmout';
+
+  @override
+  String get onlineDecline => 'Odmítnout';
+
+  @override
+  String get onlineDrawAgreed => 'Remíza dohodnuta.';
+
+  @override
+  String get onlineDrawDeclined => 'Tvoje nabídka remízy byla odmítnuta.';
+
+  @override
+  String get onlineRequestUndo => 'Požádat o vrácení tahu';
+
+  @override
+  String get onlineUndoPending => 'Žádost odeslána – čekám na odpověď…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Vrácení tahu';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Soupeř chce vrátit svůj poslední tah. Souhlasíš?';
+
+  @override
+  String get onlineUndoDone => 'Tah byl vrácen.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Tvoje žádost o vrácení tahu byla odmítnuta.';
+
+  @override
+  String get onlineOfferExpired => 'Nabídka už neplatí.';
+
+  @override
+  String get promotionTitle => 'Proměnit v…';
+
+  @override
+  String get aiColorChoice => 'Vybrat barvu';
+
+  @override
+  String get aiColorWhite => 'Hrát za bílé';
+
+  @override
+  String get aiColorBlack => 'Hrát za černé';
+
+  @override
+  String get aiColorRandom => 'Náhodná barva';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Hraješ za černé (dole) · Úroveň: $level';
+  }
+
+  @override
+  String get shareCode => 'Sdílet kód';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece na $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece bere na $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: malá rošáda';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: velká rošáda';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, proměna: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Šach!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remíza.';
+  }
+
+  @override
+  String get connHelpTitle => 'Jak se připojit';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Jeden hráč pozve a pošle svůj kód pozvánky druhému, třeba přes sdílení nebo kopírování.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Druhý hráč se připojí, vloží kód a pošle zpět kód odpovědi.';
+
+  @override
+  String get connHelpStep3 => '3. Zvoucí hráč vloží kód odpovědi a připojí se.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Oba porovnejte bezpečnostní kód, nejlépe po telefonu nebo osobně. Potvrďte jen tehdy, když je stejný.';
+
+  @override
+  String get connHelpNetwork =>
+      'Dobré vědět: K navázání spojení používá aplikace službu STUN od Googlu. Ta přitom vidí vaše IP adresy, ale ne tahy ani zprávy. V některých sítích (např. firemních nebo mobilních) se spojení nenaváže; pak často pomůže jiná síť, třeba Wi-Fi místo mobilních dat.';
+
+  @override
+  String get close => 'Zavřít';
 }

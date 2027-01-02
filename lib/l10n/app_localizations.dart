@@ -1661,6 +1661,264 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Später'**
   String get updateSpaeter;
+
+  /// Statuszeile über dem Brett, solange die beiden Apps ihre Protokollversion abgleichen (wenige Sekunden). Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Warte auf die App deines Gegenübers …'**
+  String get onlineWaitingPeer;
+
+  /// Statuszeile über dem Brett, wenn die andere App eine ältere oder neuere Version hat. Aufforderung an beide Spieler. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Bitte beide die App aktualisieren'**
+  String get onlineStatusUpdateBoth;
+
+  /// Dialogtitel: die beiden Apps haben verschiedene Versionen. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Verschiedene App-Versionen'**
+  String get onlineUpdateBothTitle;
+
+  /// Dialogtext bei verschiedenen App-Versionen. Sachlich, ohne Schuldzuweisung.
+  ///
+  /// In de, this message translates to:
+  /// **'Die andere App hat eine ältere oder neuere Version. Damit keine falschen Züge entstehen, wird nicht gespielt. Bitte beide die App aktualisieren und neu verbinden.'**
+  String get onlineUpdateBothBody;
+
+  /// Meldung am Partieende, wenn der Stellungsabgleich zwischen beiden Geräten fehlschlägt.
+  ///
+  /// In de, this message translates to:
+  /// **'Die beiden Bretter stimmen nicht mehr überein. Die Partie wurde beendet, damit keine falschen Züge entstehen.'**
+  String get onlineDesync;
+
+  /// Tooltip des Menüknopfs (drei Punkte) in der Online-Partie. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Weitere Aktionen'**
+  String get onlineMoreActions;
+
+  /// Menüeintrag: dem Gegner ein Unentschieden (Remis) anbieten. Schach-Fachbegriff. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Remis anbieten'**
+  String get onlineOfferDraw;
+
+  /// Statuszeile, nachdem man Remis angeboten hat. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Remis angeboten – warte auf Antwort …'**
+  String get onlineDrawOfferPending;
+
+  /// Dialogtitel: der Gegner bietet Remis an. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Remis-Angebot'**
+  String get onlineDrawOfferTitle;
+
+  /// Dialogtext: der Gegner bietet ein Unentschieden an.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Gegenüber bietet Remis an. Annehmen?'**
+  String get onlineDrawOfferBody;
+
+  /// Knopf im Dialog: Angebot oder Bitte annehmen. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Annehmen'**
+  String get onlineAccept;
+
+  /// Knopf im Dialog: Angebot oder Bitte ablehnen. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Ablehnen'**
+  String get onlineDecline;
+
+  /// Meldung am Partieende: beide haben sich auf Remis geeinigt.
+  ///
+  /// In de, this message translates to:
+  /// **'Remis vereinbart.'**
+  String get onlineDrawAgreed;
+
+  /// Kurze Meldung (Snackbar).
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Remis-Angebot wurde abgelehnt.'**
+  String get onlineDrawDeclined;
+
+  /// Menüeintrag: den Gegner bitten, den eigenen letzten Zug zurücknehmen zu dürfen. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugrücknahme erbitten'**
+  String get onlineRequestUndo;
+
+  /// Statuszeile, nachdem man um Zugrücknahme gebeten hat. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugrücknahme erbeten – warte auf Antwort …'**
+  String get onlineUndoPending;
+
+  /// Dialogtitel: der Gegner bittet um Zugrücknahme. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Zugrücknahme'**
+  String get onlineUndoRequestTitle;
+
+  /// Dialogtext: der Gegner bittet, seinen letzten Zug zurückzunehmen.
+  ///
+  /// In de, this message translates to:
+  /// **'Dein Gegenüber möchte seinen letzten Zug zurücknehmen. Einverstanden?'**
+  String get onlineUndoRequestBody;
+
+  /// Kurze Meldung (Snackbar) nach einer vereinbarten Zugrücknahme.
+  ///
+  /// In de, this message translates to:
+  /// **'Zug zurückgenommen.'**
+  String get onlineUndoDone;
+
+  /// Kurze Meldung (Snackbar).
+  ///
+  /// In de, this message translates to:
+  /// **'Deine Bitte um Zugrücknahme wurde abgelehnt.'**
+  String get onlineUndoDeclined;
+
+  /// Kurze Meldung (Snackbar), wenn ein Angebot inzwischen durch einen Zug ungültig wurde.
+  ///
+  /// In de, this message translates to:
+  /// **'Das Angebot gilt nicht mehr.'**
+  String get onlineOfferExpired;
+
+  /// Dialogtitel bei der Bauernumwandlung: Auswahl Dame, Turm, Läufer oder Springer. Schach-Fachbegriff (promotion). Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Umwandeln in …'**
+  String get promotionTitle;
+
+  /// Tooltip des Menüs gegen den Computer: mit welcher Farbe man spielt. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe wählen'**
+  String get aiColorChoice;
+
+  /// Menüeintrag: neue Partie, man spielt Weiß. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Weiß spielen'**
+  String get aiColorWhite;
+
+  /// Menüeintrag: neue Partie, man spielt Schwarz. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Mit Schwarz spielen'**
+  String get aiColorBlack;
+
+  /// Menüeintrag: neue Partie, die Farbe wird ausgelost. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Farbe zufällig'**
+  String get aiColorRandom;
+
+  /// Fußzeile unter dem Brett gegen den Computer. {level} = Leicht/Mittel/Schwer.
+  ///
+  /// In de, this message translates to:
+  /// **'Du spielst Schwarz (unten) · Stufe: {level}'**
+  String gameYouPlayBlack(String level);
+
+  /// Knopf: den Einladungs- oder Antwort-Code über das Teilen-Menü des Geräts verschicken. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Code teilen'**
+  String get shareCode;
+
+  /// Bildschirmleser-Ansage eines Zuges. {piece} = z. B. „weißer Springer“ (aus pieceWhite/pieceBlack), {square} = Feld wie f3.
+  ///
+  /// In de, this message translates to:
+  /// **'{piece} nach {square}'**
+  String announceMove(String piece, String square);
+
+  /// Bildschirmleser-Ansage eines Schlagzuges. {piece} = z. B. „schwarze Dame“, {square} = Feld wie e4.
+  ///
+  /// In de, this message translates to:
+  /// **'{piece} schlägt auf {square}'**
+  String announceCapture(String piece, String square);
+
+  /// Bildschirmleser-Ansage. {side} = Weiß/Schwarz. Schach-Fachbegriff (kingside castling).
+  ///
+  /// In de, this message translates to:
+  /// **'{side}: kurze Rochade'**
+  String announceCastleShort(String side);
+
+  /// Bildschirmleser-Ansage. {side} = Weiß/Schwarz. Schach-Fachbegriff (queenside castling).
+  ///
+  /// In de, this message translates to:
+  /// **'{side}: lange Rochade'**
+  String announceCastleLong(String side);
+
+  /// Bildschirmleser-Ansage: Zug mit Bauernumwandlung. {move} = Zugansage, {piece} = z. B. „weißer Springer“.
+  ///
+  /// In de, this message translates to:
+  /// **'{move}, Umwandlung in {piece}'**
+  String announcePromotion(String move, String piece);
+
+  /// Bildschirmleser-Ansage: der Zug gibt Schach. {move} = Zugansage.
+  ///
+  /// In de, this message translates to:
+  /// **'{move}. Schach!'**
+  String announceCheck(String move);
+
+  /// Bildschirmleser-Ansage: der Zug setzt matt. {move} = Zugansage.
+  ///
+  /// In de, this message translates to:
+  /// **'{move}. Schachmatt.'**
+  String announceCheckmate(String move);
+
+  /// Bildschirmleser-Ansage: nach dem Zug ist Patt (unentschieden). {move} = Zugansage.
+  ///
+  /// In de, this message translates to:
+  /// **'{move}. Patt – Remis.'**
+  String announceStalemate(String move);
+
+  /// Titel der Kurz-Hilfe zum Online-Verbinden und Tooltip des Hilfe-Knopfs. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'So verbindest du dich'**
+  String get connHelpTitle;
+
+  /// Kurz-Hilfe, Schritt 1 von 4. Nummer am Anfang behalten.
+  ///
+  /// In de, this message translates to:
+  /// **'1. Eine Person lädt ein und schickt ihren Einladungscode an die andere, zum Beispiel über Teilen oder Kopieren.'**
+  String get connHelpStep1;
+
+  /// Kurz-Hilfe, Schritt 2 von 4. Nummer am Anfang behalten.
+  ///
+  /// In de, this message translates to:
+  /// **'2. Die andere Person tritt bei, fügt den Code ein und schickt den Antwort-Code zurück.'**
+  String get connHelpStep2;
+
+  /// Kurz-Hilfe, Schritt 3 von 4. Nummer am Anfang behalten.
+  ///
+  /// In de, this message translates to:
+  /// **'3. Die einladende Person fügt den Antwort-Code ein und verbindet.'**
+  String get connHelpStep3;
+
+  /// Kurz-Hilfe, Schritt 4 von 4. Nummer am Anfang behalten.
+  ///
+  /// In de, this message translates to:
+  /// **'4. Beide vergleichen den Sicherheitscode, am besten am Telefon oder persönlich. Nur wenn er gleich ist, bestätigen.'**
+  String get connHelpStep4;
+
+  /// Ehrlicher Hinweis in der Kurz-Hilfe. „STUN“ nicht übersetzen. Keine Versprechen wie „immer“ oder „100 %“ hinzufügen.
+  ///
+  /// In de, this message translates to:
+  /// **'Gut zu wissen: Für den Verbindungsaufbau nutzt die App den STUN-Dienst von Google. Er sieht dabei eure IP-Adressen, aber nicht die Züge oder Nachrichten. In manchen Netzen (z. B. Firmen- oder Mobilfunknetzen) kommt keine Verbindung zustande; dann hilft oft ein anderes Netz, etwa WLAN statt Mobilfunk.'**
+  String get connHelpNetwork;
+
+  /// Knopf in Dialogen: schließen. Kurz.
+  ///
+  /// In de, this message translates to:
+  /// **'Schließen'**
+  String get close;
 }
 
 class _AppLocalizationsDelegate

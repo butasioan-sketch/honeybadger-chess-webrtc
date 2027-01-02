@@ -876,4 +876,160 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Vėliau';
+
+  @override
+  String get onlineWaitingPeer => 'Laukiama varžovo programėlės …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Abu atnaujinkite programėlę';
+
+  @override
+  String get onlineUpdateBothTitle => 'Skirtingos programėlės versijos';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Kita programėlė turi senesnę arba naujesnę versiją. Kad neatsirastų klaidingų ėjimų, partija nežaidžiama. Abu atnaujinkite programėlę ir prisijunkite iš naujo.';
+
+  @override
+  String get onlineDesync =>
+      'Abi lentos nebesutampa. Partija baigta, kad neatsirastų klaidingų ėjimų.';
+
+  @override
+  String get onlineMoreActions => 'Daugiau veiksmų';
+
+  @override
+  String get onlineOfferDraw => 'Siūlyti lygiąsias';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Pasiūlytos lygiosios – laukiama atsakymo …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Lygiųjų pasiūlymas';
+
+  @override
+  String get onlineDrawOfferBody => 'Varžovas siūlo lygiąsias. Sutinkate?';
+
+  @override
+  String get onlineAccept => 'Priimti';
+
+  @override
+  String get onlineDecline => 'Atmesti';
+
+  @override
+  String get onlineDrawAgreed => 'Sutartos lygiosios.';
+
+  @override
+  String get onlineDrawDeclined => 'Jūsų lygiųjų pasiūlymas atmestas.';
+
+  @override
+  String get onlineRequestUndo => 'Prašyti atšaukti ėjimą';
+
+  @override
+  String get onlineUndoPending => 'Prašymas išsiųstas – laukiama atsakymo …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Ėjimo atšaukimas';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Varžovas nori atšaukti savo paskutinį ėjimą. Sutinkate?';
+
+  @override
+  String get onlineUndoDone => 'Ėjimas atšauktas.';
+
+  @override
+  String get onlineUndoDeclined => 'Jūsų prašymas atšaukti ėjimą atmestas.';
+
+  @override
+  String get onlineOfferExpired => 'Pasiūlymas nebegalioja.';
+
+  @override
+  String get promotionTitle => 'Pėstininko virtimas …';
+
+  @override
+  String get aiColorChoice => 'Pasirinkti spalvą';
+
+  @override
+  String get aiColorWhite => 'Žaisti baltaisiais';
+
+  @override
+  String get aiColorBlack => 'Žaisti juodaisiais';
+
+  @override
+  String get aiColorRandom => 'Atsitiktinė spalva';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Žaidžiate juodaisiais (apačioje) · Lygis: $level';
+  }
+
+  @override
+  String get shareCode => 'Bendrinti kodą';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece į $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece kerta langelyje $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: trumpoji rokiruotė';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: ilgoji rokiruotė';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, virtimas: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Šachas!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Matas.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Patas – lygiosios.';
+  }
+
+  @override
+  String get connHelpTitle => 'Kaip prisijungti';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Vienas asmuo pakviečia ir nusiunčia savo kvietimo kodą kitam, pavyzdžiui, per Bendrinti arba Kopijuoti.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Kitas asmuo prisijungia, įklijuoja kodą ir nusiunčia atgal atsakymo kodą.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Pakvietęs asmuo įklijuoja atsakymo kodą ir prisijungia.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Abu palyginkite saugos kodą, geriausia telefonu arba asmeniškai. Patvirtinkite tik tada, jei jis sutampa.';
+
+  @override
+  String get connHelpNetwork =>
+      'Verta žinoti: ryšiui užmegzti programėlė naudoja Google STUN paslaugą. Ji mato jūsų IP adresus, bet ne ėjimus ar žinutes. Kai kuriuose tinkluose (pvz., įmonių ar mobiliuosiuose) ryšys neužmezgamas; tada dažnai padeda kitas tinklas, pavyzdžiui, Wi-Fi vietoj mobiliojo ryšio.';
+
+  @override
+  String get close => 'Uždaryti';
 }

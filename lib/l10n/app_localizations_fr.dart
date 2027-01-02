@@ -873,4 +873,161 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Plus tard';
+
+  @override
+  String get onlineWaitingPeer => 'En attente de l\'app de ton adversaire…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Mettez tous les deux l\'app à jour';
+
+  @override
+  String get onlineUpdateBothTitle => 'Versions de l\'app différentes';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'L\'autre app a une version plus ancienne ou plus récente. Pour éviter des coups erronés, la partie n\'est pas lancée. Mettez tous les deux l\'app à jour, puis reconnectez-vous.';
+
+  @override
+  String get onlineDesync =>
+      'Les deux échiquiers ne concordent plus. La partie a été arrêtée pour éviter des coups erronés.';
+
+  @override
+  String get onlineMoreActions => 'Plus d\'actions';
+
+  @override
+  String get onlineOfferDraw => 'Proposer la nulle';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Nulle proposée – en attente de réponse…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Proposition de nulle';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Ton adversaire propose la nulle. Accepter ?';
+
+  @override
+  String get onlineAccept => 'Accepter';
+
+  @override
+  String get onlineDecline => 'Refuser';
+
+  @override
+  String get onlineDrawAgreed => 'Nulle par accord mutuel.';
+
+  @override
+  String get onlineDrawDeclined => 'Ta proposition de nulle a été refusée.';
+
+  @override
+  String get onlineRequestUndo => 'Demander à reprendre';
+
+  @override
+  String get onlineUndoPending => 'Reprise demandée – en attente de réponse…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Reprise de coup';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Ton adversaire veut reprendre son dernier coup. D\'accord ?';
+
+  @override
+  String get onlineUndoDone => 'Coup repris.';
+
+  @override
+  String get onlineUndoDeclined => 'Ta demande de reprise a été refusée.';
+
+  @override
+  String get onlineOfferExpired => 'L\'offre n\'est plus valable.';
+
+  @override
+  String get promotionTitle => 'Promouvoir en…';
+
+  @override
+  String get aiColorChoice => 'Choisir la couleur';
+
+  @override
+  String get aiColorWhite => 'Jouer les Blancs';
+
+  @override
+  String get aiColorBlack => 'Jouer les Noirs';
+
+  @override
+  String get aiColorRandom => 'Couleur au hasard';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Tu joues les Noirs (en bas) · Niveau : $level';
+  }
+
+  @override
+  String get shareCode => 'Partager le code';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece en $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece prend en $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side : petit roque';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side : grand roque';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promotion : $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Échec !';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Échec et mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – nulle.';
+  }
+
+  @override
+  String get connHelpTitle => 'Comment se connecter';
+
+  @override
+  String get connHelpStep1 =>
+      '1. L\'un invite et envoie son code d\'invitation à l\'autre, par exemple en le partageant ou en le copiant.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. L\'autre rejoint, colle le code et renvoie le code de réponse.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Celui qui a invité colle le code de réponse et se connecte.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Comparez tous les deux le code de sécurité, idéalement au téléphone ou en personne. Ne confirmez que s\'il est identique.';
+
+  @override
+  String get connHelpNetwork =>
+      'Bon à savoir : pour établir la connexion, l\'app utilise le service STUN de Google. Celui-ci voit vos adresses IP, mais pas les coups ni les messages. Sur certains réseaux (p. ex. d\'entreprise ou mobiles), la connexion ne s\'établit pas ; un autre réseau aide alors souvent, par exemple le Wi-Fi au lieu des données mobiles.';
+
+  @override
+  String get close => 'Fermer';
 }

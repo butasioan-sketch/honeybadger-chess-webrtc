@@ -870,4 +870,161 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Vēlāk';
+
+  @override
+  String get onlineWaitingPeer => 'Gaida pretinieka lietotni …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Abiem jāatjaunina lietotne';
+
+  @override
+  String get onlineUpdateBothTitle => 'Dažādas lietotnes versijas';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Otrai lietotnei ir vecāka vai jaunāka versija. Lai nerastos nepareizi gājieni, partija netiek spēlēta. Abiem jāatjaunina lietotne un jāizveido savienojums no jauna.';
+
+  @override
+  String get onlineDesync =>
+      'Abi galdiņi vairs nesakrīt. Partija tika beigta, lai nerastos nepareizi gājieni.';
+
+  @override
+  String get onlineMoreActions => 'Citas darbības';
+
+  @override
+  String get onlineOfferDraw => 'Piedāvāt neizšķirtu';
+
+  @override
+  String get onlineDrawOfferPending => 'Piedāvāts neizšķirts – gaida atbildi …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Neizšķirta piedāvājums';
+
+  @override
+  String get onlineDrawOfferBody => 'Pretinieks piedāvā neizšķirtu. Pieņemt?';
+
+  @override
+  String get onlineAccept => 'Pieņemt';
+
+  @override
+  String get onlineDecline => 'Noraidīt';
+
+  @override
+  String get onlineDrawAgreed => 'Vienojāties par neizšķirtu.';
+
+  @override
+  String get onlineDrawDeclined =>
+      'Jūsu neizšķirta piedāvājums tika noraidīts.';
+
+  @override
+  String get onlineRequestUndo => 'Lūgt atsaukt gājienu';
+
+  @override
+  String get onlineUndoPending => 'Lūgums nosūtīts – gaida atbildi …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Gājiena atsaukšana';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Pretinieks vēlas atsaukt savu pēdējo gājienu. Piekrītat?';
+
+  @override
+  String get onlineUndoDone => 'Gājiens atsaukts.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Jūsu lūgums atsaukt gājienu tika noraidīts.';
+
+  @override
+  String get onlineOfferExpired => 'Piedāvājums vairs nav spēkā.';
+
+  @override
+  String get promotionTitle => 'Bandinieka pārvēršana …';
+
+  @override
+  String get aiColorChoice => 'Izvēlēties krāsu';
+
+  @override
+  String get aiColorWhite => 'Spēlēt ar baltajiem';
+
+  @override
+  String get aiColorBlack => 'Spēlēt ar melnajiem';
+
+  @override
+  String get aiColorRandom => 'Nejauša krāsa';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Jūs spēlējat ar melnajiem (apakšā) · Līmenis: $level';
+  }
+
+  @override
+  String get shareCode => 'Kopīgot kodu';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece uz $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece ņem lauciņā $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: īsā rokāde';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: garā rokāde';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, pārvēršana: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Šahs!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Mats.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pats – neizšķirts.';
+  }
+
+  @override
+  String get connHelpTitle => 'Kā izveidot savienojumu';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Viena persona uzaicina un nosūta savu uzaicinājuma kodu otrai, piemēram, ar Kopīgot vai Kopēt.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Otra persona pievienojas, ielīmē kodu un nosūta atpakaļ atbildes kodu.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Uzaicinātājs ielīmē atbildes kodu un izveido savienojumu.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Abi salīdziniet drošības kodu, vislabāk pa tālruni vai klātienē. Apstipriniet tikai tad, ja tas sakrīt.';
+
+  @override
+  String get connHelpNetwork =>
+      'Der zināt: savienojuma izveidei lietotne izmanto Google STUN pakalpojumu. Tas redz jūsu IP adreses, bet ne gājienus vai ziņas. Dažos tīklos (piem., uzņēmumu vai mobilajos tīklos) savienojums neizdodas; tad bieži palīdz cits tīkls, piemēram, Wi-Fi mobilo datu vietā.';
+
+  @override
+  String get close => 'Aizvērt';
 }

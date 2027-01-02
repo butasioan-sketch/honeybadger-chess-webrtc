@@ -866,4 +866,163 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'পরে';
+
+  @override
+  String get onlineWaitingPeer => 'প্রতিপক্ষের অ্যাপের জন্য অপেক্ষা…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'দুজনেই অনুগ্রহ করে অ্যাপ আপডেট করুন';
+
+  @override
+  String get onlineUpdateBothTitle => 'অ্যাপের ভিন্ন সংস্করণ';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'অন্য অ্যাপটির সংস্করণ পুরোনো বা নতুন। ভুল চাল এড়াতে খেলা শুরু হবে না। অনুগ্রহ করে দুজনেই অ্যাপ আপডেট করে আবার সংযোগ করুন।';
+
+  @override
+  String get onlineDesync =>
+      'দুটি বোর্ড আর মিলছে না। ভুল চাল এড়াতে খেলাটি শেষ করা হয়েছে।';
+
+  @override
+  String get onlineMoreActions => 'আরও বিকল্প';
+
+  @override
+  String get onlineOfferDraw => 'ড্রয়ের প্রস্তাব দিন';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'ড্রয়ের প্রস্তাব দেওয়া হয়েছে – উত্তরের অপেক্ষা…';
+
+  @override
+  String get onlineDrawOfferTitle => 'ড্রয়ের প্রস্তাব';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'আপনার প্রতিপক্ষ ড্রয়ের প্রস্তাব দিচ্ছেন। গ্রহণ করবেন?';
+
+  @override
+  String get onlineAccept => 'গ্রহণ করুন';
+
+  @override
+  String get onlineDecline => 'প্রত্যাখ্যান';
+
+  @override
+  String get onlineDrawAgreed => 'ড্রয়ে সম্মতি হয়েছে।';
+
+  @override
+  String get onlineDrawDeclined =>
+      'আপনার ড্রয়ের প্রস্তাব প্রত্যাখ্যাত হয়েছে।';
+
+  @override
+  String get onlineRequestUndo => 'চাল ফেরতের অনুরোধ';
+
+  @override
+  String get onlineUndoPending => 'চাল ফেরতের অনুরোধ গেছে – উত্তরের অপেক্ষা…';
+
+  @override
+  String get onlineUndoRequestTitle => 'চাল ফেরত';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'আপনার প্রতিপক্ষ তাঁর শেষ চাল ফেরত নিতে চান। আপনি রাজি?';
+
+  @override
+  String get onlineUndoDone => 'চাল ফেরত নেওয়া হয়েছে।';
+
+  @override
+  String get onlineUndoDeclined =>
+      'আপনার চাল ফেরতের অনুরোধ প্রত্যাখ্যাত হয়েছে।';
+
+  @override
+  String get onlineOfferExpired => 'প্রস্তাবটি আর বৈধ নয়।';
+
+  @override
+  String get promotionTitle => 'পদোন্নতি: …';
+
+  @override
+  String get aiColorChoice => 'রং বাছুন';
+
+  @override
+  String get aiColorWhite => 'সাদা নিয়ে খেলুন';
+
+  @override
+  String get aiColorBlack => 'কালো নিয়ে খেলুন';
+
+  @override
+  String get aiColorRandom => 'এলোমেলো রং';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'আপনি কালো নিয়ে খেলছেন (নিচে) · স্তর: $level';
+  }
+
+  @override
+  String get shareCode => 'কোড শেয়ার করুন';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece যায় $square-এ';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece $square-এ কাটে';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: ছোট ক্যাসলিং';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: বড় ক্যাসলিং';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, পদোন্নতি: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move। কিস্তি!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move। কিস্তিমাত।';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move। স্টেলমেট – ড্র।';
+  }
+
+  @override
+  String get connHelpTitle => 'কীভাবে সংযোগ করবেন';
+
+  @override
+  String get connHelpStep1 =>
+      '1. একজন আমন্ত্রণ জানিয়ে নিজের আমন্ত্রণ কোড অন্যজনকে পাঠান, যেমন শেয়ার বা কপি করে।';
+
+  @override
+  String get connHelpStep2 =>
+      '2. অন্যজন যোগ দিয়ে কোডটি পেস্ট করেন এবং উত্তর কোড ফেরত পাঠান।';
+
+  @override
+  String get connHelpStep3 =>
+      '3. আমন্ত্রণকারী উত্তর কোডটি পেস্ট করে সংযোগ করেন।';
+
+  @override
+  String get connHelpStep4 =>
+      '4. দুজনেই নিরাপত্তা কোড মিলিয়ে দেখুন, সবচেয়ে ভালো ফোনে বা সামনাসামনি। কোড একই হলেই কেবল নিশ্চিত করুন।';
+
+  @override
+  String get connHelpNetwork =>
+      'জেনে রাখুন: সংযোগ স্থাপনের জন্য অ্যাপটি Google-এর STUN পরিষেবা ব্যবহার করে। এটি আপনাদের IP ঠিকানা দেখতে পায়, কিন্তু চাল বা বার্তা দেখতে পায় না। কিছু নেটওয়ার্কে (যেমন অফিস বা মোবাইল নেটওয়ার্কে) সংযোগ হয় না; তখন প্রায়ই অন্য নেটওয়ার্ক কাজে দেয়, যেমন মোবাইল ডেটার বদলে Wi-Fi।';
+
+  @override
+  String get close => 'বন্ধ করুন';
 }

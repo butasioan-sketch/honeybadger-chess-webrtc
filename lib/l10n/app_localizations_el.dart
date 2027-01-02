@@ -882,4 +882,161 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Αργότερα';
+
+  @override
+  String get onlineWaitingPeer => 'Αναμονή για την εφαρμογή του αντιπάλου…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Ενημερώστε και οι δύο την εφαρμογή';
+
+  @override
+  String get onlineUpdateBothTitle => 'Διαφορετικές εκδόσεις εφαρμογής';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Η άλλη εφαρμογή έχει παλαιότερη ή νεότερη έκδοση. Για να μη γίνουν λάθος κινήσεις, η παρτίδα δεν ξεκινά. Ενημερώστε και οι δύο την εφαρμογή και συνδεθείτε ξανά.';
+
+  @override
+  String get onlineDesync =>
+      'Οι δύο σκακιέρες δεν ταιριάζουν πια. Η παρτίδα τερματίστηκε, για να μη γίνουν λάθος κινήσεις.';
+
+  @override
+  String get onlineMoreActions => 'Περισσότερες ενέργειες';
+
+  @override
+  String get onlineOfferDraw => 'Πρότεινε ισοπαλία';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Προτάθηκε ισοπαλία – αναμονή απάντησης…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Πρόταση ισοπαλίας';
+
+  @override
+  String get onlineDrawOfferBody => 'Ο αντίπαλος προτείνει ισοπαλία. Δέχεσαι;';
+
+  @override
+  String get onlineAccept => 'Αποδοχή';
+
+  @override
+  String get onlineDecline => 'Απόρριψη';
+
+  @override
+  String get onlineDrawAgreed => 'Συμφωνήθηκε ισοπαλία.';
+
+  @override
+  String get onlineDrawDeclined => 'Η πρότασή σου για ισοπαλία απορρίφθηκε.';
+
+  @override
+  String get onlineRequestUndo => 'Ζήτα αναίρεση κίνησης';
+
+  @override
+  String get onlineUndoPending => 'Ζητήθηκε αναίρεση – αναμονή απάντησης…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Αναίρεση κίνησης';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Ο αντίπαλος θέλει να πάρει πίσω την τελευταία του κίνηση. Συμφωνείς;';
+
+  @override
+  String get onlineUndoDone => 'Η κίνηση αναιρέθηκε.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Το αίτημά σου για αναίρεση κίνησης απορρίφθηκε.';
+
+  @override
+  String get onlineOfferExpired => 'Η πρόταση δεν ισχύει πια.';
+
+  @override
+  String get promotionTitle => 'Προαγωγή σε…';
+
+  @override
+  String get aiColorChoice => 'Επιλογή χρώματος';
+
+  @override
+  String get aiColorWhite => 'Παίξε με τα Λευκά';
+
+  @override
+  String get aiColorBlack => 'Παίξε με τα Μαύρα';
+
+  @override
+  String get aiColorRandom => 'Τυχαίο χρώμα';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Παίζεις με τα Μαύρα (κάτω) · Επίπεδο: $level';
+  }
+
+  @override
+  String get shareCode => 'Κοινοποίηση κωδικού';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece στο $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece παίρνει στο $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: μικρό ροκέ';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: μεγάλο ροκέ';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, προαγωγή: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Σαχ!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Ματ.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Πατ – ισοπαλία.';
+  }
+
+  @override
+  String get connHelpTitle => 'Πώς να συνδεθείς';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Ο ένας στέλνει πρόσκληση και δίνει τον κωδικό πρόσκλησής του στον άλλον, π.χ. με κοινοποίηση ή αντιγραφή.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Ο άλλος συμμετέχει, επικολλά τον κωδικό και στέλνει πίσω τον κωδικό απάντησης.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Αυτός που έστειλε την πρόσκληση επικολλά τον κωδικό απάντησης και συνδέεται.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Συγκρίνετε και οι δύο τον κωδικό ασφαλείας, ιδανικά στο τηλέφωνο ή από κοντά. Επιβεβαιώστε μόνο αν είναι ίδιος.';
+
+  @override
+  String get connHelpNetwork =>
+      'Καλό να ξέρεις: Για τη δημιουργία της σύνδεσης η εφαρμογή χρησιμοποιεί την υπηρεσία STUN της Google. Αυτή βλέπει τις διευθύνσεις IP σας, αλλά όχι τις κινήσεις ή τα μηνύματα. Σε ορισμένα δίκτυα (π.χ. εταιρικά ή δίκτυα κινητής) η σύνδεση δεν γίνεται· τότε συχνά βοηθά ένα άλλο δίκτυο, π.χ. Wi-Fi αντί για δεδομένα κινητής.';
+
+  @override
+  String get close => 'Κλείσιμο';
 }

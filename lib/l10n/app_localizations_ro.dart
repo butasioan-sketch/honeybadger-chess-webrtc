@@ -876,4 +876,161 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Mai târziu';
+
+  @override
+  String get onlineWaitingPeer => 'Se așteaptă aplicația partenerului …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Actualizați amândoi aplicația';
+
+  @override
+  String get onlineUpdateBothTitle => 'Versiuni diferite ale aplicației';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Cealaltă aplicație are o versiune mai veche sau mai nouă. Ca să nu apară mutări greșite, partida nu se joacă. Actualizați amândoi aplicația și reconectați-vă.';
+
+  @override
+  String get onlineDesync =>
+      'Cele două table nu mai coincid. Partida a fost încheiată ca să nu apară mutări greșite.';
+
+  @override
+  String get onlineMoreActions => 'Mai multe acțiuni';
+
+  @override
+  String get onlineOfferDraw => 'Propune remiză';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Remiză propusă – se așteaptă răspunsul …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Propunere de remiză';
+
+  @override
+  String get onlineDrawOfferBody => 'Partenerul tău propune remiză. Accepți?';
+
+  @override
+  String get onlineAccept => 'Acceptă';
+
+  @override
+  String get onlineDecline => 'Refuză';
+
+  @override
+  String get onlineDrawAgreed => 'Remiză convenită.';
+
+  @override
+  String get onlineDrawDeclined => 'Propunerea ta de remiză a fost refuzată.';
+
+  @override
+  String get onlineRequestUndo => 'Cere anularea mutării';
+
+  @override
+  String get onlineUndoPending => 'Anulare cerută – se așteaptă răspunsul …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Anularea mutării';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Partenerul tău vrea să-și retragă ultima mutare. Ești de acord?';
+
+  @override
+  String get onlineUndoDone => 'Mutare anulată.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Cererea ta de anulare a mutării a fost refuzată.';
+
+  @override
+  String get onlineOfferExpired => 'Oferta nu mai este valabilă.';
+
+  @override
+  String get promotionTitle => 'Transformă în …';
+
+  @override
+  String get aiColorChoice => 'Alege culoarea';
+
+  @override
+  String get aiColorWhite => 'Joacă cu albele';
+
+  @override
+  String get aiColorBlack => 'Joacă cu negrele';
+
+  @override
+  String get aiColorRandom => 'Culoare aleatorie';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Joci cu negrele (jos) · Nivel: $level';
+  }
+
+  @override
+  String get shareCode => 'Distribuie codul';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece mută la $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece capturează la $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: rocadă mică';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: rocadă mare';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, transformare în $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Șah!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Șah mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remiză.';
+  }
+
+  @override
+  String get connHelpTitle => 'Cum te conectezi';
+
+  @override
+  String get connHelpStep1 =>
+      '1. O persoană invită și îi trimite celeilalte codul de invitație, de exemplu prin Distribuie sau Copiază.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Cealaltă persoană se alătură, lipește codul și trimite înapoi codul de răspuns.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Persoana care a invitat lipește codul de răspuns și se conectează.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Comparați amândoi codul de securitate, ideal la telefon sau în persoană. Confirmați doar dacă este identic.';
+
+  @override
+  String get connHelpNetwork =>
+      'Bine de știut: pentru stabilirea conexiunii, aplicația folosește serviciul STUN de la Google. Acesta vede adresele voastre IP, dar nu și mutările sau mesajele. În unele rețele (de ex. rețele de firmă sau mobile) conexiunea nu se realizează; atunci ajută adesea o altă rețea, de exemplu Wi-Fi în loc de date mobile.';
+
+  @override
+  String get close => 'Închide';
 }

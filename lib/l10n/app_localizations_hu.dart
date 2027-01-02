@@ -873,4 +873,162 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Később';
+
+  @override
+  String get onlineWaitingPeer => 'Várakozás az ellenfeled alkalmazására …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Frissítsétek mindketten az alkalmazást';
+
+  @override
+  String get onlineUpdateBothTitle => 'Eltérő alkalmazásverziók';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'A másik alkalmazás régebbi vagy újabb verziójú. A hibás lépések elkerülése érdekében nem indul a játszma. Frissítsétek mindketten az alkalmazást, és csatlakozzatok újra.';
+
+  @override
+  String get onlineDesync =>
+      'A két tábla már nem egyezik. A játszma véget ért, hogy ne jöjjenek létre hibás lépések.';
+
+  @override
+  String get onlineMoreActions => 'További műveletek';
+
+  @override
+  String get onlineOfferDraw => 'Döntetlen felajánlása';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Döntetlent ajánlottál – várakozás a válaszra …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Döntetlenajánlat';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Az ellenfeled döntetlent ajánl. Elfogadod?';
+
+  @override
+  String get onlineAccept => 'Elfogadás';
+
+  @override
+  String get onlineDecline => 'Elutasítás';
+
+  @override
+  String get onlineDrawAgreed => 'Megegyezéses döntetlen.';
+
+  @override
+  String get onlineDrawDeclined => 'A döntetlenajánlatodat elutasították.';
+
+  @override
+  String get onlineRequestUndo => 'Visszalépés kérése';
+
+  @override
+  String get onlineUndoPending =>
+      'Visszalépést kértél – várakozás a válaszra …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Visszalépés';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Az ellenfeled vissza szeretné venni az utolsó lépését. Beleegyezel?';
+
+  @override
+  String get onlineUndoDone => 'Lépés visszavonva.';
+
+  @override
+  String get onlineUndoDeclined => 'A visszalépési kérésedet elutasították.';
+
+  @override
+  String get onlineOfferExpired => 'Az ajánlat már nem érvényes.';
+
+  @override
+  String get promotionTitle => 'Átváltozás erre: …';
+
+  @override
+  String get aiColorChoice => 'Színválasztás';
+
+  @override
+  String get aiColorWhite => 'Játék világossal';
+
+  @override
+  String get aiColorBlack => 'Játék sötéttel';
+
+  @override
+  String get aiColorRandom => 'Véletlen szín';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Sötéttel játszol (lent) · Szint: $level';
+  }
+
+  @override
+  String get shareCode => 'Kód megosztása';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece lép: $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece üt: $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: rövid sáncolás';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: hosszú sáncolás';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, átváltozás: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Sakk!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Matt.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Patt – döntetlen.';
+  }
+
+  @override
+  String get connHelpTitle => 'Így csatlakozhatsz';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Az egyik fél meghívja a másikat, és elküldi neki a meghívókódját, például Megosztás vagy Másolás segítségével.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. A másik fél csatlakozik, beilleszti a kódot, és visszaküldi a válaszkódot.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. A meghívó fél beilleszti a válaszkódot, és csatlakozik.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Mindketten vessétek össze a biztonsági kódot, legjobb telefonon vagy személyesen. Csak akkor erősítsétek meg, ha egyezik.';
+
+  @override
+  String get connHelpNetwork =>
+      'Jó tudni: a kapcsolat felépítéséhez az alkalmazás a Google STUN szolgáltatását használja. Ez látja az IP-címeiteket, de a lépéseket és az üzeneteket nem. Egyes hálózatokban (pl. céges vagy mobilhálózatokban) nem jön létre kapcsolat; ilyenkor gyakran segít egy másik hálózat, például Wi-Fi a mobilhálózat helyett.';
+
+  @override
+  String get close => 'Bezárás';
 }

@@ -874,4 +874,163 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Mamaya';
+
+  @override
+  String get onlineWaitingPeer => 'Hinihintay ang app ng kalaban mo…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Paki-update ninyong dalawa ang app';
+
+  @override
+  String get onlineUpdateBothTitle => 'Magkaibang bersyon ng app';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Mas luma o mas bago ang bersyon ng kabilang app. Para walang maling tira, hindi itutuloy ang laro. Paki-update ninyong dalawa ang app at kumonekta ulit.';
+
+  @override
+  String get onlineDesync =>
+      'Hindi na magkatugma ang dalawang board. Tinapos ang laro para walang maling tira.';
+
+  @override
+  String get onlineMoreActions => 'Iba pang aksyon';
+
+  @override
+  String get onlineOfferDraw => 'Mag-alok ng tabla';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Inalok ang tabla – hinihintay ang sagot…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Alok na tabla';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Nag-aalok ng tabla ang kalaban mo. Tanggapin?';
+
+  @override
+  String get onlineAccept => 'Tanggapin';
+
+  @override
+  String get onlineDecline => 'Tanggihan';
+
+  @override
+  String get onlineDrawAgreed => 'Napagkasunduan ang tabla.';
+
+  @override
+  String get onlineDrawDeclined => 'Tinanggihan ang alok mong tabla.';
+
+  @override
+  String get onlineRequestUndo => 'Hilinging bawiin ang tira';
+
+  @override
+  String get onlineUndoPending =>
+      'Hiniling ang pagbawi – hinihintay ang sagot…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Pagbawi ng tira';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Gusto ng kalaban mo na bawiin ang huli niyang tira. Pumapayag ka ba?';
+
+  @override
+  String get onlineUndoDone => 'Nabawi ang tira.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Tinanggihan ang hiling mong bawiin ang tira.';
+
+  @override
+  String get onlineOfferExpired => 'Hindi na valid ang alok.';
+
+  @override
+  String get promotionTitle => 'I-promote bilang…';
+
+  @override
+  String get aiColorChoice => 'Pumili ng kulay';
+
+  @override
+  String get aiColorWhite => 'Maglaro bilang Puti';
+
+  @override
+  String get aiColorBlack => 'Maglaro bilang Itim';
+
+  @override
+  String get aiColorRandom => 'Random na kulay';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Ikaw ang Itim (ibaba) · Antas: $level';
+  }
+
+  @override
+  String get shareCode => 'Ibahagi ang code';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece sa $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece kumain sa $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: maikling castling';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: mahabang castling';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promosyon: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Check sa hari!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Checkmate na.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Stalemate – tabla.';
+  }
+
+  @override
+  String get connHelpTitle => 'Paano kumonekta';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Mag-iimbita ang isa at ipapadala ang invitation code niya sa isa pa, halimbawa sa pag-share o pagkopya.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Sasali ang isa pa, ipe-paste ang code, at ibabalik ang reply code.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Ipe-paste ng nag-imbita ang reply code at kokonekta.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Ihambing ninyong dalawa ang security code, mas mainam sa telepono o nang personal. Kumpirmahin lang kung pareho ito.';
+
+  @override
+  String get connHelpNetwork =>
+      'Mabuting malaman: Para buuin ang koneksyon, ginagamit ng app ang STUN service ng Google. Nakikita nito ang mga IP address ninyo, pero hindi ang mga tira o mensahe. Sa ilang network (hal. network ng kompanya o mobile network), hindi nabubuo ang koneksyon; madalas makatulong ang ibang network, halimbawa Wi-Fi sa halip na mobile data.';
+
+  @override
+  String get close => 'Isara';
 }

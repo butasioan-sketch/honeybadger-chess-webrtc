@@ -866,4 +866,159 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Hiljem';
+
+  @override
+  String get onlineWaitingPeer => 'Ootan vastase rakendust…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Palun uuendage mõlemad rakendust';
+
+  @override
+  String get onlineUpdateBothTitle => 'Erinevad rakenduse versioonid';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Teisel rakendusel on vanem või uuem versioon. Et valesid käike ei tekiks, mängu ei alustata. Palun uuendage mõlemad rakendust ja looge uuesti ühendus.';
+
+  @override
+  String get onlineDesync =>
+      'Kaks lauda ei ühti enam. Partii lõpetati, et valesid käike ei tekiks.';
+
+  @override
+  String get onlineMoreActions => 'Veel toiminguid';
+
+  @override
+  String get onlineOfferDraw => 'Paku viiki';
+
+  @override
+  String get onlineDrawOfferPending => 'Viiki pakutud – ootan vastust…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Viigipakkumine';
+
+  @override
+  String get onlineDrawOfferBody => 'Vastane pakub viiki. Kas nõustud?';
+
+  @override
+  String get onlineAccept => 'Nõustu';
+
+  @override
+  String get onlineDecline => 'Keeldu';
+
+  @override
+  String get onlineDrawAgreed => 'Viik kokku lepitud.';
+
+  @override
+  String get onlineDrawDeclined => 'Sinu viigipakkumisest keelduti.';
+
+  @override
+  String get onlineRequestUndo => 'Palu käik tagasi võtta';
+
+  @override
+  String get onlineUndoPending => 'Tagasivõtmist palutud – ootan vastust…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Käigu tagasivõtmine';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Vastane soovib oma viimase käigu tagasi võtta. Kas nõustud?';
+
+  @override
+  String get onlineUndoDone => 'Käik võeti tagasi.';
+
+  @override
+  String get onlineUndoDeclined => 'Sinu palvest käik tagasi võtta keelduti.';
+
+  @override
+  String get onlineOfferExpired => 'Pakkumine ei kehti enam.';
+
+  @override
+  String get promotionTitle => 'Muundamine: …';
+
+  @override
+  String get aiColorChoice => 'Vali värv';
+
+  @override
+  String get aiColorWhite => 'Mängi valgetega';
+
+  @override
+  String get aiColorBlack => 'Mängi mustadega';
+
+  @override
+  String get aiColorRandom => 'Juhuslik värv';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Mängid mustadega (all) · Tase: $level';
+  }
+
+  @override
+  String get shareCode => 'Jaga koodi';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece väljale $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece lööb väljal $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: lühike vangerdus';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: pikk vangerdus';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, muundamine: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Tuli!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Matt.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Patt – viik.';
+  }
+
+  @override
+  String get connHelpTitle => 'Kuidas ühendust luua';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Üks kutsub ja saadab oma kutsekoodi teisele, näiteks jagamise või kopeerimise kaudu.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Teine liitub, kleebib koodi ja saadab vastuskoodi tagasi.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Kutsuja kleebib vastuskoodi ja loob ühenduse.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Võrrelge mõlemad turvakoodi, kõige parem telefonis või silmast silma. Kinnitage ainult siis, kui see on sama.';
+
+  @override
+  String get connHelpNetwork =>
+      'Hea teada: ühenduse loomiseks kasutab rakendus Google\'i STUN-teenust. See näeb teie IP-aadresse, kuid mitte käike ega sõnumeid. Mõnes võrgus (nt ettevõtte- või mobiilivõrgus) ühendust ei teki; siis aitab sageli teine võrk, näiteks Wi-Fi mobiilse andmeside asemel.';
+
+  @override
+  String get close => 'Sulge';
 }

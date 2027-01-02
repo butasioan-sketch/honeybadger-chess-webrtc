@@ -849,4 +849,154 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get updateSpaeter => '後で';
+
+  @override
+  String get onlineWaitingPeer => '相手のアプリを待っています…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'お互いにアプリを更新してください';
+
+  @override
+  String get onlineUpdateBothTitle => 'アプリのバージョンが異なります';
+
+  @override
+  String get onlineUpdateBothBody =>
+      '相手のアプリのバージョンが古いか新しいです。誤った手が生じないよう、対局は行いません。お互いにアプリを更新して、再接続してください。';
+
+  @override
+  String get onlineDesync => '両方の盤面が一致しなくなりました。誤った手が生じないよう、対局を終了しました。';
+
+  @override
+  String get onlineMoreActions => 'その他の操作';
+
+  @override
+  String get onlineOfferDraw => '引き分けを提案';
+
+  @override
+  String get onlineDrawOfferPending => '引き分けを提案しました – 返答を待っています…';
+
+  @override
+  String get onlineDrawOfferTitle => '引き分けの提案';
+
+  @override
+  String get onlineDrawOfferBody => '相手が引き分けを提案しています。受けますか？';
+
+  @override
+  String get onlineAccept => '承諾';
+
+  @override
+  String get onlineDecline => '拒否';
+
+  @override
+  String get onlineDrawAgreed => '合意により引き分けです。';
+
+  @override
+  String get onlineDrawDeclined => '引き分けの提案は断られました。';
+
+  @override
+  String get onlineRequestUndo => '一手戻しを依頼';
+
+  @override
+  String get onlineUndoPending => '一手戻しを依頼しました – 返答を待っています…';
+
+  @override
+  String get onlineUndoRequestTitle => '一手戻しの依頼';
+
+  @override
+  String get onlineUndoRequestBody => '相手が最後の一手を戻したいと言っています。よろしいですか？';
+
+  @override
+  String get onlineUndoDone => '一手戻しました。';
+
+  @override
+  String get onlineUndoDeclined => '一手戻しの依頼は断られました。';
+
+  @override
+  String get onlineOfferExpired => 'この提案は無効になりました。';
+
+  @override
+  String get promotionTitle => '昇格する駒を選択…';
+
+  @override
+  String get aiColorChoice => '色を選ぶ';
+
+  @override
+  String get aiColorWhite => '白でプレイ';
+
+  @override
+  String get aiColorBlack => '黒でプレイ';
+
+  @override
+  String get aiColorRandom => 'ランダムな色';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'あなたは黒（下側）· レベル：$level';
+  }
+
+  @override
+  String get shareCode => 'コードを共有';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$pieceが$squareへ';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$pieceが$squareで取る';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side：キングサイドキャスリング';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side：クイーンサイドキャスリング';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move、$pieceにプロモーション';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move。チェック！';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move。チェックメイト。';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move。ステイルメイト – 引き分け。';
+  }
+
+  @override
+  String get connHelpTitle => '接続のしかた';
+
+  @override
+  String get connHelpStep1 => '1. 一人が招待し、共有やコピーなどで招待コードを相手に送ります。';
+
+  @override
+  String get connHelpStep2 => '2. もう一人が参加し、コードを貼り付けて返信コードを送り返します。';
+
+  @override
+  String get connHelpStep3 => '3. 招待した人が返信コードを貼り付けて接続します。';
+
+  @override
+  String get connHelpStep4 =>
+      '4. 二人でセキュリティコードを確認します。電話か直接会って確認するのがおすすめです。同じ場合にのみ承認してください。';
+
+  @override
+  String get connHelpNetwork =>
+      '知っておくと便利：接続を確立するため、アプリはGoogleのSTUNサービスを使います。このサービスにはお互いのIPアドレスが見えますが、指し手やメッセージは見えません。一部のネットワーク（会社のネットワークやモバイル回線など）では接続できないことがあります。その場合は、モバイル回線の代わりにWi-Fiなど、別のネットワークを使うとうまくいくことがよくあります。';
+
+  @override
+  String get close => '閉じる';
 }

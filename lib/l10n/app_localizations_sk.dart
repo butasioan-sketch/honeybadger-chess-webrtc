@@ -871,4 +871,162 @@ class AppLocalizationsSk extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Neskôr';
+
+  @override
+  String get onlineWaitingPeer => 'Čaká sa na aplikáciu súpera …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Aktualizujte obaja aplikáciu';
+
+  @override
+  String get onlineUpdateBothTitle => 'Rôzne verzie aplikácie';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Druhá aplikácia má staršiu alebo novšiu verziu. Aby nevznikli chybné ťahy, nehrá sa. Aktualizujte obaja aplikáciu a znova sa pripojte.';
+
+  @override
+  String get onlineDesync =>
+      'Obe šachovnice sa už nezhodujú. Partia bola ukončená, aby nevznikli chybné ťahy.';
+
+  @override
+  String get onlineMoreActions => 'Ďalšie akcie';
+
+  @override
+  String get onlineOfferDraw => 'Ponúknuť remízu';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Remíza ponúknutá – čaká sa na odpoveď …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Ponuka remízy';
+
+  @override
+  String get onlineDrawOfferBody => 'Súper ti ponúka remízu. Prijať?';
+
+  @override
+  String get onlineAccept => 'Prijať';
+
+  @override
+  String get onlineDecline => 'Odmietnuť';
+
+  @override
+  String get onlineDrawAgreed => 'Remíza dohodnutá.';
+
+  @override
+  String get onlineDrawDeclined => 'Tvoja ponuka remízy bola odmietnutá.';
+
+  @override
+  String get onlineRequestUndo => 'Požiadať o vrátenie ťahu';
+
+  @override
+  String get onlineUndoPending =>
+      'Žiadosť o vrátenie ťahu – čaká sa na odpoveď …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Vrátenie ťahu';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Súper chce vrátiť svoj posledný ťah. Súhlasíš?';
+
+  @override
+  String get onlineUndoDone => 'Ťah vrátený.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Tvoja žiadosť o vrátenie ťahu bola odmietnutá.';
+
+  @override
+  String get onlineOfferExpired => 'Ponuka už neplatí.';
+
+  @override
+  String get promotionTitle => 'Premeniť na …';
+
+  @override
+  String get aiColorChoice => 'Vybrať farbu';
+
+  @override
+  String get aiColorWhite => 'Hrať za bielych';
+
+  @override
+  String get aiColorBlack => 'Hrať za čiernych';
+
+  @override
+  String get aiColorRandom => 'Náhodná farba';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Hráš za čiernych (dole) · Úroveň: $level';
+  }
+
+  @override
+  String get shareCode => 'Zdieľať kód';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece na $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece berie na $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: malá rošáda';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: veľká rošáda';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, premena na figúru: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Šach!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Šach mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remíza.';
+  }
+
+  @override
+  String get connHelpTitle => 'Ako sa pripojiť';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Jedna osoba pozve a pošle druhej svoj kód pozvánky, napríklad cez Zdieľať alebo Kopírovať.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Druhá osoba sa pripojí, vloží kód a pošle späť kód odpovede.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Pozývajúca osoba vloží kód odpovede a pripojí sa.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Obaja porovnajte bezpečnostný kód, najlepšie telefonicky alebo osobne. Potvrďte len vtedy, ak je rovnaký.';
+
+  @override
+  String get connHelpNetwork =>
+      'Dobré vedieť: Na nadviazanie spojenia používa aplikácia službu STUN spoločnosti Google. Tá pritom vidí vaše IP adresy, ale nie ťahy ani správy. V niektorých sieťach (napr. firemných alebo mobilných) sa spojenie nenadviaže; vtedy často pomôže iná sieť, napríklad Wi-Fi namiesto mobilných dát.';
+
+  @override
+  String get close => 'Zavrieť';
 }

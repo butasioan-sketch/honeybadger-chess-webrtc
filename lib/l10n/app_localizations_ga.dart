@@ -882,4 +882,161 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Níos déanaí';
+
+  @override
+  String get onlineWaitingPeer => 'Ag fanacht le haip do chéile comhraic…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Nuashonraígí an aip, sibh beirt';
+
+  @override
+  String get onlineUpdateBothTitle => 'Leaganacha difriúla den aip';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Tá leagan níos sine nó níos nuaí ag an aip eile. Ní imreofar, ionas nach ndéanfar bearta míchearta. Nuashonraígí an aip, sibh beirt, agus ceanglaígí arís.';
+
+  @override
+  String get onlineDesync =>
+      'Níl an dá chlár ag teacht le chéile a thuilleadh. Cuireadh deireadh leis an gcluiche ionas nach ndéanfar bearta míchearta.';
+
+  @override
+  String get onlineMoreActions => 'Tuilleadh gníomhartha';
+
+  @override
+  String get onlineOfferDraw => 'Tairg comhscór';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Comhscór tairgthe – ag fanacht le freagra…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Tairiscint comhscóir';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Tá do chéile comhraic ag tairiscint comhscóir. Glacadh leis?';
+
+  @override
+  String get onlineAccept => 'Glac leis';
+
+  @override
+  String get onlineDecline => 'Diúltaigh';
+
+  @override
+  String get onlineDrawAgreed => 'Comhscór comhaontaithe.';
+
+  @override
+  String get onlineDrawDeclined => 'Diúltaíodh do do thairiscint comhscóir.';
+
+  @override
+  String get onlineRequestUndo => 'Iarr beart a chealú';
+
+  @override
+  String get onlineUndoPending => 'Cealú iarrtha – ag fanacht le freagra…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Beart a chealú';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Ba mhaith le do chéile comhraic a bheart deireanach a chealú. An aontaíonn tú?';
+
+  @override
+  String get onlineUndoDone => 'Cealaíodh an beart.';
+
+  @override
+  String get onlineUndoDeclined => 'Diúltaíodh do d\'iarratas beart a chealú.';
+
+  @override
+  String get onlineOfferExpired => 'Níl an tairiscint bailí a thuilleadh.';
+
+  @override
+  String get promotionTitle => 'Ardú céime go…';
+
+  @override
+  String get aiColorChoice => 'Roghnaigh dath';
+
+  @override
+  String get aiColorWhite => 'Imir le Bán';
+
+  @override
+  String get aiColorBlack => 'Imir le Dubh';
+
+  @override
+  String get aiColorRandom => 'Dath randamach';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Tá tú ag imirt le Dubh (thíos) · Leibhéal: $level';
+  }
+
+  @override
+  String get shareCode => 'Roinn an cód';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece go $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return 'Gabhann $piece ar $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: caisleáil ghearr';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: caisleáil fhada';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, ardú céime: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Sáinn!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Marbhsháinn.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Leamhsháinn – comhscór.';
+  }
+
+  @override
+  String get connHelpTitle => 'Conas ceangal';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Tugann duine amháin cuireadh agus seolann sé a chód cuiridh chuig an duine eile, mar shampla trína roinnt nó trína chóipeáil.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Glacann an duine eile páirt, greamaíonn sé an cód agus seolann sé an cód freagra ar ais.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Greamaíonn an duine a thug an cuireadh an cód freagra agus ceanglaíonn sé.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Cuireann an bheirt an cód slándála i gcomparáid, ar an bhfón nó duine le duine más féidir. Ná deimhnigh ach amháin má tá sé mar an gcéanna.';
+
+  @override
+  String get connHelpNetwork =>
+      'Is maith an rud é a fhios a bheith agat: chun an ceangal a bhunú, úsáideann an aip seirbhís STUN Google. Feiceann sí bhur seoltaí IP, ach ní fheiceann sí na bearta ná na teachtaireachtaí. I roinnt líonraí (m.sh. líonraí comhlachta nó líonraí soghluaiste) ní bhunaítear ceangal; ansin is minic a chabhraíonn líonra eile, mar shampla Wi-Fi in ionad sonraí soghluaiste.';
+
+  @override
+  String get close => 'Dún';
 }

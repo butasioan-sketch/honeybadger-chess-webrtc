@@ -1,3 +1,5 @@
+import 'dart:math';
+
 // Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
 // material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
 // qr_flutter) noch flutter/material nutzen.
@@ -9,14 +11,23 @@ import 'board_mode_prefs.dart';
 import 'chess_ai.dart';
 import 'hbc_feedback.dart';
 import 'l10n/l10n.dart';
+import 'move_codec.dart';
 import 'ui/hbc_theme.dart';
 import 'widgets/board_surface.dart';
+import 'widgets/umwandlung_dialog.dart';
+import 'zugansage.dart';
 
 const _aiDepthPrefsKey = 'ai_depth';
 
+/// Gespeicherte Farbwahl gegen den Computer: 'w', 'b' oder 'r' (zufällig).
+const aiFarbePrefsKey = 'ai_farbe';
+
 class GameScreen extends StatefulWidget {
   final bool vsComputer;
-  const GameScreen({super.key, required this.vsComputer});
+
+  /// Startstellung als FEN (nur für Tests, z. B. kurz vor einer Umwandlung).
+  final String? startFen;
+  const GameScreen({super.key, required this.vsComputer, this.startFen});
 
   @override
   State<GameScreen> createState() => _GameScreenState();
@@ -32,10 +43,21 @@ class _GameScreenState extends State<GameScreen> {
   String? _lastTo;
   bool _use3D = false;
 
+  /// Farbwahl gegen den Computer ('w', 'b', 'r') und die daraus für diese
+  /// Partie gezogene Farbe des Menschen.
+  String _farbWahl = 'w';
+  bool _menschWeiss = true;
+
+  /// Zählt die Partien hoch, damit ein noch laufender KI-Zug einer alten
+  /// Partie nicht in die neue gerät.
+  int _partieNr = 0;
+
   @override
   void initState() {
     super.initState();
-    _game = ch.Chess();
+    _game = widget.startFen == null
+        ? ch.Chess()
+        : ch.Chess.fromFEN(widget.startFen!);
     _loadDifficulty();
     _loadBoardMode();
   }
@@ -43,9 +65,25 @@ class _GameScreenState extends State<GameScreen> {
   Future<void> _loadDifficulty() async {
     final prefs = await SharedPreferences.getInstance();
     final saved = prefs.getInt(_aiDepthPrefsKey);
-    if (saved == null || !mounted) return;
-    setState(() => _aiDepth = saved);
+    final farbe = prefs.getString(aiFarbePrefsKey);
+    if (!mounted) return;
+    setState(() {
+      if (saved != null) _aiDepth = saved;
+      if (farbe == 'w' || farbe == 'b' || farbe == 'r') _farbWahl = farbe!;
+    });
+    if (widget.vsComputer && _game.history.isEmpty && _farbWahl != 'w') {
+      _newGame();
+    }
   }
+
+  Future<void> _setFarbe(String wahl) async {
+    setState(() => _farbWahl = wahl);
+    _newGame();
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString(aiFarbePrefsKey, wahl);
+  }
+
+  ch.Color get _menschFarbe => _menschWeiss ? ch.Chess.WHITE : ch.Chess.BLACK;
 
   Future<void> _loadBoardMode() async {
     final use3D = await loadUse3DBoard();
@@ -66,7 +104,7 @@ class _GameScreenState extends State<GameScreen> {
 
   bool get _isHumanTurn {
     if (!widget.vsComputer) return true;
-    return _game.turn == ch.Chess.WHITE;
+    return _game.turn == _menschFarbe;
   }
 
   void _onSquareTap(String square) {
@@ -92,18 +130,24 @@ class _GameScreenState extends State<GameScreen> {
     }
   }
 
-  void _applyHumanMove(String from, String to) {
-    final moves = _game.generate_moves({'square': from});
-    ch.Move? chosen;
-    for (final m in moves) {
-      if (m.toAlgebraic == to) {
-        if (m.promotion == null || m.promotion == ch.Chess.QUEEN) {
-          chosen = m;
-          break;
-        }
-        chosen ??= m;
+  Future<void> _applyHumanMove(String from, String to) async {
+    String? promo;
+    if (istUmwandlung(_game, from, to)) {
+      final nr = _partieNr;
+      promo = await zeigeUmwandlungsDialog(
+        context,
+        weiss: _game.turn == ch.Chess.WHITE,
+      );
+      if (!mounted || nr != _partieNr) return;
+      if (promo == null) {
+        setState(() {
+          _selected = null;
+          _targets = {};
+        });
+        return;
       }
     }
+    final chosen = resolveMove(_game, from, to, promotion: promo);
     if (chosen == null) return;
     final captured = chosen.captured != null;
     _game.move(chosen);
@@ -115,6 +159,7 @@ class _GameScreenState extends State<GameScreen> {
       _selected = null;
       _targets = {};
     });
+    sageZugAn(context, chosen, _game);
     _afterMove();
   }
 
@@ -123,22 +168,22 @@ class _GameScreenState extends State<GameScreen> {
       _showResult();
       return;
     }
-    if (widget.vsComputer && _game.turn == ch.Chess.BLACK) {
+    if (widget.vsComputer && _game.turn != _menschFarbe) {
       _makeAiMove();
     }
   }
 
   Future<void> _makeAiMove() async {
+    final nr = _partieNr;
     setState(() => _aiThinking = true);
     await Future.delayed(const Duration(milliseconds: 50));
+    if (!mounted || nr != _partieNr) return;
     final move = ChessAI(depth: _aiDepth).findBestMove(_game);
     if (move != null) {
       final captured = move.captured != null;
-      _game.move({
-        'from': move.fromAlgebraic,
-        'to': move.toAlgebraic,
-        if (move.promotion != null) 'promotion': 'q',
-      });
+      // Der Zug stammt aus der Zugliste und enthält die Umwandlungsfigur,
+      // die die Suche gewählt hat.
+      _game.move(move);
       captured ? HbcFeedback.capture() : HbcFeedback.move();
       if (_game.in_check) HbcFeedback.check();
       _lastFrom = move.fromAlgebraic;
@@ -146,25 +191,33 @@ class _GameScreenState extends State<GameScreen> {
     }
     if (!mounted) return;
     setState(() => _aiThinking = false);
+    if (move != null) sageZugAn(context, move, _game);
     if (_game.game_over) _showResult();
   }
 
   void _newGame() {
     setState(() {
+      _partieNr++;
       _game = ch.Chess();
       _selected = null;
       _targets = {};
       _aiThinking = false;
       _lastFrom = null;
       _lastTo = null;
+      _menschWeiss = switch (_farbWahl) {
+        'b' => false,
+        'r' => Random().nextBool(),
+        _ => true,
+      };
     });
+    if (widget.vsComputer && !_menschWeiss) _makeAiMove();
   }
 
   void _undo() {
     if (_aiThinking) return;
     final undone = _game.undo();
     if (undone == null) return;
-    if (widget.vsComputer && _game.turn == ch.Chess.BLACK) {
+    if (widget.vsComputer && _game.turn != _menschFarbe) {
       _game.undo();
     }
     setState(() {
@@ -173,6 +226,9 @@ class _GameScreenState extends State<GameScreen> {
       _lastFrom = null;
       _lastTo = null;
     });
+    // Mensch spielt Schwarz und alles wurde zurückgenommen: der Dachs
+    // eröffnet neu.
+    if (widget.vsComputer && _game.turn != _menschFarbe) _makeAiMove();
   }
 
   void _showResult() {
@@ -246,6 +302,31 @@ class _GameScreenState extends State<GameScreen> {
             onPressed: _toggleBoardMode,
           ),
           if (widget.vsComputer)
+            PopupMenuButton<String>(
+              key: const ValueKey('farbwahl'),
+              tooltip: l.aiColorChoice,
+              initialValue: _farbWahl,
+              icon: const Icon(Icons.contrast),
+              onSelected: _setFarbe,
+              itemBuilder: (_) => [
+                PopupMenuItem(
+                  key: const ValueKey('farbe_w'),
+                  value: 'w',
+                  child: Text(l.aiColorWhite),
+                ),
+                PopupMenuItem(
+                  key: const ValueKey('farbe_b'),
+                  value: 'b',
+                  child: Text(l.aiColorBlack),
+                ),
+                PopupMenuItem(
+                  key: const ValueKey('farbe_r'),
+                  value: 'r',
+                  child: Text(l.aiColorRandom),
+                ),
+              ],
+            ),
+          if (widget.vsComputer)
             PopupMenuButton<int>(
               tooltip: l.difficulty,
               initialValue: _aiDepth,
@@ -300,6 +381,7 @@ class _GameScreenState extends State<GameScreen> {
                     targets: _targets,
                     lastFrom: _lastFrom,
                     lastTo: _lastTo,
+                    flipped: widget.vsComputer && !_menschWeiss,
                     onSquareTap: _onSquareTap,
                   ),
                 ),
@@ -309,9 +391,11 @@ class _GameScreenState extends State<GameScreen> {
           Padding(
             padding: const EdgeInsets.all(16),
             child: Text(
-              widget.vsComputer
+              !widget.vsComputer
+                  ? l.gameLocalTwoPlayer
+                  : _menschWeiss
                   ? l.gameYouPlayWhite(_difficultyLabel(l))
-                  : l.gameLocalTwoPlayer,
+                  : l.gameYouPlayBlack(_difficultyLabel(l)),
               style: TextStyle(color: HbcColors.inkMuted),
             ),
           ),

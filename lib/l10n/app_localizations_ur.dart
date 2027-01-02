@@ -867,4 +867,162 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'بعد میں';
+
+  @override
+  String get onlineWaitingPeer => 'حریف کی ایپ کا انتظار ہے …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'براہ کرم دونوں ایپ اپ ڈیٹ کریں';
+
+  @override
+  String get onlineUpdateBothTitle => 'ایپ کے مختلف ورژن';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'دوسری ایپ کا ورژن پرانا یا نیا ہے۔ غلط چالوں سے بچنے کے لیے کھیل شروع نہیں ہوگا۔ براہ کرم دونوں ایپ اپ ڈیٹ کریں اور دوبارہ جڑیں۔';
+
+  @override
+  String get onlineDesync =>
+      'دونوں بساطیں اب ایک جیسی نہیں رہیں۔ غلط چالوں سے بچنے کے لیے بازی ختم کر دی گئی۔';
+
+  @override
+  String get onlineMoreActions => 'مزید اقدامات';
+
+  @override
+  String get onlineOfferDraw => 'برابری کی پیشکش کریں';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'برابری کی پیشکش کی گئی – جواب کا انتظار …';
+
+  @override
+  String get onlineDrawOfferTitle => 'برابری کی پیشکش';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'آپ کا حریف برابری کی پیشکش کر رہا ہے۔ قبول کریں؟';
+
+  @override
+  String get onlineAccept => 'قبول کریں';
+
+  @override
+  String get onlineDecline => 'مسترد کریں';
+
+  @override
+  String get onlineDrawAgreed => 'باہمی رضامندی سے بازی برابر۔';
+
+  @override
+  String get onlineDrawDeclined => 'آپ کی برابری کی پیشکش مسترد کر دی گئی۔';
+
+  @override
+  String get onlineRequestUndo => 'چال واپس لینے کی درخواست کریں';
+
+  @override
+  String get onlineUndoPending => 'درخواست بھیج دی گئی – جواب کا انتظار …';
+
+  @override
+  String get onlineUndoRequestTitle => 'چال کی واپسی';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'آپ کا حریف اپنی آخری چال واپس لینا چاہتا ہے۔ کیا آپ متفق ہیں؟';
+
+  @override
+  String get onlineUndoDone => 'چال واپس لے لی گئی۔';
+
+  @override
+  String get onlineUndoDeclined =>
+      'چال واپس لینے کی آپ کی درخواست مسترد کر دی گئی۔';
+
+  @override
+  String get onlineOfferExpired => 'یہ پیشکش اب لاگو نہیں۔';
+
+  @override
+  String get promotionTitle => 'اس مہرے میں تبدیل کریں …';
+
+  @override
+  String get aiColorChoice => 'رنگ منتخب کریں';
+
+  @override
+  String get aiColorWhite => 'سفید سے کھیلیں';
+
+  @override
+  String get aiColorBlack => 'سیاہ سے کھیلیں';
+
+  @override
+  String get aiColorRandom => 'بے ترتیب رنگ';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'آپ سیاہ سے کھیل رہے ہیں (نیچے) · سطح: $level';
+  }
+
+  @override
+  String get shareCode => 'کوڈ شیئر کریں';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece: $square پر';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece: $square پر مہرہ لیا';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: چھوٹی کاسلنگ';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: لمبی کاسلنگ';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move، ترقی: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move۔ شہ!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move۔ شہ مات۔';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move۔ اسٹیل میٹ – بازی برابر۔';
+  }
+
+  @override
+  String get connHelpTitle => 'کنکشن کیسے بنائیں';
+
+  @override
+  String get connHelpStep1 =>
+      '1. ایک شخص دعوت دیتا ہے اور اپنا دعوتی کوڈ دوسرے کو بھیجتا ہے، مثلاً شیئر یا کاپی کے ذریعے۔';
+
+  @override
+  String get connHelpStep2 =>
+      '2. دوسرا شخص شامل ہوتا ہے، کوڈ پیسٹ کرتا ہے اور جوابی کوڈ واپس بھیجتا ہے۔';
+
+  @override
+  String get connHelpStep3 =>
+      '3. دعوت دینے والا شخص جوابی کوڈ پیسٹ کرتا ہے اور کنیکٹ کرتا ہے۔';
+
+  @override
+  String get connHelpStep4 =>
+      '4. دونوں سیکیورٹی کوڈ کا موازنہ کریں، بہتر ہے فون پر یا بالمشافہ۔ صرف اسی صورت میں تصدیق کریں جب وہ ایک جیسا ہو۔';
+
+  @override
+  String get connHelpNetwork =>
+      'جاننا مفید ہے: کنکشن قائم کرنے کے لیے ایپ Google کی STUN سروس استعمال کرتی ہے۔ یہ سروس آپ کے IP ایڈریس دیکھتی ہے، لیکن چالیں یا پیغامات نہیں۔ کچھ نیٹ ورکس (مثلاً دفتری یا موبائل نیٹ ورکس) میں کنکشن نہیں بنتا؛ ایسے میں اکثر کوئی دوسرا نیٹ ورک مدد کرتا ہے، مثلاً موبائل ڈیٹا کے بجائے Wi-Fi۔';
+
+  @override
+  String get close => 'بند کریں';
 }

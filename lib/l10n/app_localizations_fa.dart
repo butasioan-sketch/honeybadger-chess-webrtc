@@ -866,4 +866,159 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'بعداً';
+
+  @override
+  String get onlineWaitingPeer => 'در انتظار برنامهٔ حریف…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'لطفاً هر دو برنامه را به‌روز کنید';
+
+  @override
+  String get onlineUpdateBothTitle => 'نسخه‌های متفاوت برنامه';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'برنامهٔ طرف مقابل نسخهٔ قدیمی‌تر یا جدیدتری دارد. برای جلوگیری از حرکت‌های نادرست، بازی انجام نمی‌شود. لطفاً هر دو برنامه را به‌روز کنید و دوباره وصل شوید.';
+
+  @override
+  String get onlineDesync =>
+      'دو صفحه دیگر با هم یکسان نیستند. بازی برای جلوگیری از حرکت‌های نادرست پایان یافت.';
+
+  @override
+  String get onlineMoreActions => 'گزینه‌های بیشتر';
+
+  @override
+  String get onlineOfferDraw => 'پیشنهاد مساوی';
+
+  @override
+  String get onlineDrawOfferPending => 'مساوی پیشنهاد شد – در انتظار پاسخ…';
+
+  @override
+  String get onlineDrawOfferTitle => 'پیشنهاد تساوی';
+
+  @override
+  String get onlineDrawOfferBody => 'حریف شما پیشنهاد مساوی می‌دهد. می‌پذیرید؟';
+
+  @override
+  String get onlineAccept => 'پذیرفتن';
+
+  @override
+  String get onlineDecline => 'رد کردن';
+
+  @override
+  String get onlineDrawAgreed => 'مساوی با توافق.';
+
+  @override
+  String get onlineDrawDeclined => 'پیشنهاد مساوی شما رد شد.';
+
+  @override
+  String get onlineRequestUndo => 'درخواست برگرداندن حرکت';
+
+  @override
+  String get onlineUndoPending => 'درخواست فرستاده شد – در انتظار پاسخ…';
+
+  @override
+  String get onlineUndoRequestTitle => 'برگرداندن حرکت';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'حریف شما می‌خواهد آخرین حرکتش را برگرداند. موافقید؟';
+
+  @override
+  String get onlineUndoDone => 'حرکت برگردانده شد.';
+
+  @override
+  String get onlineUndoDeclined => 'درخواست شما برای برگرداندن حرکت رد شد.';
+
+  @override
+  String get onlineOfferExpired => 'این پیشنهاد دیگر معتبر نیست.';
+
+  @override
+  String get promotionTitle => 'ارتقا به…';
+
+  @override
+  String get aiColorChoice => 'انتخاب رنگ';
+
+  @override
+  String get aiColorWhite => 'بازی با سفید';
+
+  @override
+  String get aiColorBlack => 'بازی با سیاه';
+
+  @override
+  String get aiColorRandom => 'رنگ تصادفی';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'شما با سیاه بازی می‌کنید (پایین) · سطح: $level';
+  }
+
+  @override
+  String get shareCode => 'هم‌رسانی کد';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece به $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece در $square می‌زند';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: قلعهٔ کوتاه';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: قلعهٔ بلند';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move، ارتقا به $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. کیش!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. کیش و مات.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. پات – مساوی.';
+  }
+
+  @override
+  String get connHelpTitle => 'روش اتصال';
+
+  @override
+  String get connHelpStep1 =>
+      '1. یک نفر دعوت می‌کند و کد دعوتش را برای دیگری می‌فرستد، مثلاً با هم‌رسانی یا کپی.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. نفر دوم می‌پیوندد، کد را جای‌گذاری می‌کند و کد پاسخ را برمی‌گرداند.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. دعوت‌کننده کد پاسخ را جای‌گذاری می‌کند و وصل می‌شود.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. هر دو کد امنیتی را مقایسه کنید، بهتر است تلفنی یا حضوری. فقط اگر یکسان بود، تأیید کنید.';
+
+  @override
+  String get connHelpNetwork =>
+      'خوب است بدانید: برنامه برای برقراری اتصال از سرویس STUN شرکت Google استفاده می‌کند. این سرویس نشانی‌های IP شما را می‌بیند، اما حرکت‌ها یا پیام‌ها را نه. در برخی شبکه‌ها (مثلاً شبکه‌های شرکتی یا اینترنت همراه) اتصال برقرار نمی‌شود؛ در این صورت اغلب یک شبکهٔ دیگر کمک می‌کند، مثلاً Wi-Fi به‌جای اینترنت همراه.';
+
+  @override
+  String get close => 'بستن';
 }
