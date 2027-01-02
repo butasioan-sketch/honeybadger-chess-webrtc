@@ -872,4 +872,160 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Senare';
+
+  @override
+  String get onlineWaitingPeer => 'Väntar på motspelarens app …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Båda behöver uppdatera appen';
+
+  @override
+  String get onlineUpdateBothTitle => 'Olika appversioner';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Den andra appen har en äldre eller nyare version. För att inga felaktiga drag ska uppstå spelas inget parti. Båda behöver uppdatera appen och ansluta igen.';
+
+  @override
+  String get onlineDesync =>
+      'De två brädena stämmer inte längre överens. Partiet avslutades för att inga felaktiga drag ska uppstå.';
+
+  @override
+  String get onlineMoreActions => 'Fler åtgärder';
+
+  @override
+  String get onlineOfferDraw => 'Erbjud remi';
+
+  @override
+  String get onlineDrawOfferPending => 'Remi erbjuden – väntar på svar …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Remierbjudande';
+
+  @override
+  String get onlineDrawOfferBody => 'Din motspelare erbjuder remi. Acceptera?';
+
+  @override
+  String get onlineAccept => 'Acceptera';
+
+  @override
+  String get onlineDecline => 'Avböj';
+
+  @override
+  String get onlineDrawAgreed => 'Remi överenskommen.';
+
+  @override
+  String get onlineDrawDeclined => 'Ditt remierbjudande avböjdes.';
+
+  @override
+  String get onlineRequestUndo => 'Be att få ta tillbaka drag';
+
+  @override
+  String get onlineUndoPending => 'Begäran skickad – väntar på svar …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Ta tillbaka drag';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Din motspelare vill ta tillbaka sitt senaste drag. Okej?';
+
+  @override
+  String get onlineUndoDone => 'Draget togs tillbaka.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Din begäran om att ta tillbaka draget avböjdes.';
+
+  @override
+  String get onlineOfferExpired => 'Erbjudandet gäller inte längre.';
+
+  @override
+  String get promotionTitle => 'Förvandla till …';
+
+  @override
+  String get aiColorChoice => 'Välj färg';
+
+  @override
+  String get aiColorWhite => 'Spela som vit';
+
+  @override
+  String get aiColorBlack => 'Spela som svart';
+
+  @override
+  String get aiColorRandom => 'Slumpad färg';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Du spelar svart (nederst) · Nivå: $level';
+  }
+
+  @override
+  String get shareCode => 'Dela kod';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece till $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece slår på $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: kort rockad';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: lång rockad';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, förvandling till $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Schack!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Schackmatt.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Patt – remi.';
+  }
+
+  @override
+  String get connHelpTitle => 'Så ansluter du';
+
+  @override
+  String get connHelpStep1 =>
+      '1. En person bjuder in och skickar sin inbjudningskod till den andra, till exempel via Dela eller Kopiera.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Den andra personen går med, klistrar in koden och skickar tillbaka svarskoden.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Personen som bjöd in klistrar in svarskoden och ansluter.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Båda jämför säkerhetskoden, helst i telefon eller personligen. Bekräfta bara om den är likadan.';
+
+  @override
+  String get connHelpNetwork =>
+      'Bra att veta: För att upprätta anslutningen använder appen STUN-tjänsten från Google. Den ser era IP-adresser, men inte dragen eller meddelandena. I vissa nät (t.ex. företags- eller mobilnät) går det inte att ansluta; då hjälper ofta ett annat nät, till exempel Wi-Fi i stället för mobildata.';
+
+  @override
+  String get close => 'Stäng';
 }

@@ -873,4 +873,161 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Pozneje';
+
+  @override
+  String get onlineWaitingPeer => 'Čakanje na aplikacijo nasprotnika …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Oba morata posodobiti aplikacijo';
+
+  @override
+  String get onlineUpdateBothTitle => 'Različne različice aplikacije';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Druga aplikacija ima starejšo ali novejšo različico. Da ne bi prišlo do napačnih potez, se ne igra. Oba morata posodobiti aplikacijo in se znova povezati.';
+
+  @override
+  String get onlineDesync =>
+      'Šahovnici se ne ujemata več. Partija je bila končana, da ne bi prišlo do napačnih potez.';
+
+  @override
+  String get onlineMoreActions => 'Več dejanj';
+
+  @override
+  String get onlineOfferDraw => 'Ponudi remi';
+
+  @override
+  String get onlineDrawOfferPending => 'Remi ponujen – čakanje na odgovor …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Ponudba remija';
+
+  @override
+  String get onlineDrawOfferBody => 'Nasprotnik ponuja remi. Sprejmete?';
+
+  @override
+  String get onlineAccept => 'Sprejmi';
+
+  @override
+  String get onlineDecline => 'Zavrni';
+
+  @override
+  String get onlineDrawAgreed => 'Remi dogovorjen.';
+
+  @override
+  String get onlineDrawDeclined => 'Vaša ponudba remija je bila zavrnjena.';
+
+  @override
+  String get onlineRequestUndo => 'Prosi za vrnitev poteze';
+
+  @override
+  String get onlineUndoPending =>
+      'Prošnja za vrnitev poteze – čakanje na odgovor …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Vrnitev poteze';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Nasprotnik želi vrniti svojo zadnjo potezo. Se strinjate?';
+
+  @override
+  String get onlineUndoDone => 'Poteza vrnjena.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Vaša prošnja za vrnitev poteze je bila zavrnjena.';
+
+  @override
+  String get onlineOfferExpired => 'Ponudba ne velja več.';
+
+  @override
+  String get promotionTitle => 'Promoviraj v …';
+
+  @override
+  String get aiColorChoice => 'Izberite barvo';
+
+  @override
+  String get aiColorWhite => 'Igraj z belimi';
+
+  @override
+  String get aiColorBlack => 'Igraj s črnimi';
+
+  @override
+  String get aiColorRandom => 'Naključna barva';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Igrate s črnimi (spodaj) · Stopnja: $level';
+  }
+
+  @override
+  String get shareCode => 'Deli kodo';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece na $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece jemlje na $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: kratka rokada';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: dolga rokada';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promocija v figuro: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Šah!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Šah mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remi.';
+  }
+
+  @override
+  String get connHelpTitle => 'Kako se povežete';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Ena oseba povabi in drugi pošlje svojo kodo povabila, na primer z Deli ali Kopiraj.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Druga oseba se pridruži, prilepi kodo in pošlje nazaj kodo odgovora.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Oseba, ki je povabila, prilepi kodo odgovora in se poveže.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Oba primerjata varnostno kodo, najbolje po telefonu ali osebno. Potrdite samo, če je enaka.';
+
+  @override
+  String get connHelpNetwork =>
+      'Dobro je vedeti: za vzpostavitev povezave aplikacija uporablja storitev STUN podjetja Google. Ta pri tem vidi vaše naslove IP, ne pa potez ali sporočil. V nekaterih omrežjih (npr. podjetniških ali mobilnih) povezava ne uspe; takrat pogosto pomaga drugo omrežje, na primer Wi-Fi namesto mobilnega omrežja.';
+
+  @override
+  String get close => 'Zapri';
 }

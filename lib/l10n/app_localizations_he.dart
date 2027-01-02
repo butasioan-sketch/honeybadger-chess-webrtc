@@ -861,4 +861,158 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'אחר כך';
+
+  @override
+  String get onlineWaitingPeer => 'ממתינים לאפליקציה של היריב/ה…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'שני הצדדים צריכים לעדכן את האפליקציה';
+
+  @override
+  String get onlineUpdateBothTitle => 'גרסאות אפליקציה שונות';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'לאפליקציה השנייה יש גרסה ישנה או חדשה יותר. כדי למנוע מסעים שגויים, המשחק לא יתחיל. על שני הצדדים לעדכן את האפליקציה ולהתחבר מחדש.';
+
+  @override
+  String get onlineDesync =>
+      'שני הלוחות כבר אינם תואמים. המשחק הסתיים כדי למנוע מסעים שגויים.';
+
+  @override
+  String get onlineMoreActions => 'פעולות נוספות';
+
+  @override
+  String get onlineOfferDraw => 'הצעת תיקו';
+
+  @override
+  String get onlineDrawOfferPending => 'הוצע תיקו – ממתינים לתשובה…';
+
+  @override
+  String get onlineDrawOfferTitle => 'הצעת תיקו מהיריב/ה';
+
+  @override
+  String get onlineDrawOfferBody => 'היריב/ה מציע/ה תיקו. לקבל?';
+
+  @override
+  String get onlineAccept => 'קבלה';
+
+  @override
+  String get onlineDecline => 'דחייה';
+
+  @override
+  String get onlineDrawAgreed => 'תיקו בהסכמה.';
+
+  @override
+  String get onlineDrawDeclined => 'הצעת התיקו שלך נדחתה.';
+
+  @override
+  String get onlineRequestUndo => 'בקשה לביטול מסע';
+
+  @override
+  String get onlineUndoPending => 'נשלחה בקשה לביטול – ממתינים לתשובה…';
+
+  @override
+  String get onlineUndoRequestTitle => 'ביטול מסע';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'היריב/ה רוצה לבטל את המסע האחרון. להסכים?';
+
+  @override
+  String get onlineUndoDone => 'המסע בוטל.';
+
+  @override
+  String get onlineUndoDeclined => 'הבקשה שלך לביטול מסע נדחתה.';
+
+  @override
+  String get onlineOfferExpired => 'ההצעה כבר אינה בתוקף.';
+
+  @override
+  String get promotionTitle => 'הכתרה ל…';
+
+  @override
+  String get aiColorChoice => 'בחירת צבע';
+
+  @override
+  String get aiColorWhite => 'לשחק בלבן';
+
+  @override
+  String get aiColorBlack => 'לשחק בשחור';
+
+  @override
+  String get aiColorRandom => 'צבע אקראי';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'את/ה משחק/ת בשחור (למטה) · רמה: $level';
+  }
+
+  @override
+  String get shareCode => 'שיתוף הקוד';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece אל $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece מכה ב-$square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: הצרחה קצרה';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: הצרחה ארוכה';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, הכתרה: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. שח!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. מט.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. פט – תיקו.';
+  }
+
+  @override
+  String get connHelpTitle => 'איך מתחברים';
+
+  @override
+  String get connHelpStep1 =>
+      '1. צד אחד מזמין ושולח את קוד ההזמנה שלו לצד השני, למשל בשיתוף או בהעתקה.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. הצד השני מצטרף, מדביק את הקוד ושולח בחזרה את קוד התשובה.';
+
+  @override
+  String get connHelpStep3 => '3. הצד המזמין מדביק את קוד התשובה ומתחבר.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. שני הצדדים משווים את קוד האבטחה, עדיף בטלפון או פנים אל פנים. יש לאשר רק אם הוא זהה.';
+
+  @override
+  String get connHelpNetwork =>
+      'טוב לדעת: להקמת החיבור האפליקציה משתמשת בשירות ה-STUN של Google. השירות רואה את כתובות ה-IP שלכם, אבל לא את המסעים או ההודעות. ברשתות מסוימות (למשל רשתות של חברות או רשתות סלולריות) החיבור לא מצליח; אז לרוב עוזר לעבור לרשת אחרת, למשל Wi-Fi במקום סלולר.';
+
+  @override
+  String get close => 'סגירה';
 }

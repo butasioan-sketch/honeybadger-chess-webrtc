@@ -874,4 +874,159 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Myöhemmin';
+
+  @override
+  String get onlineWaitingPeer => 'Odotetaan vastustajan sovellusta…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Päivittäkää molemmat sovellus';
+
+  @override
+  String get onlineUpdateBothTitle => 'Eri sovellusversiot';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Toisessa sovelluksessa on vanhempi tai uudempi versio. Peliä ei pelata, jotta vääriä siirtoja ei synny. Päivittäkää molemmat sovellus ja yhdistäkää uudelleen.';
+
+  @override
+  String get onlineDesync =>
+      'Laudat eivät enää täsmää. Peli lopetettiin, jotta vääriä siirtoja ei synny.';
+
+  @override
+  String get onlineMoreActions => 'Lisää toimintoja';
+
+  @override
+  String get onlineOfferDraw => 'Tarjoa tasapeliä';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Tasapeliä tarjottu – odotetaan vastausta…';
+
+  @override
+  String get onlineDrawOfferTitle => 'Tasapelitarjous';
+
+  @override
+  String get onlineDrawOfferBody => 'Vastustaja tarjoaa tasapeliä. Hyväksytkö?';
+
+  @override
+  String get onlineAccept => 'Hyväksy';
+
+  @override
+  String get onlineDecline => 'Hylkää';
+
+  @override
+  String get onlineDrawAgreed => 'Tasapeli sovittu.';
+
+  @override
+  String get onlineDrawDeclined => 'Tasapelitarjouksesi hylättiin.';
+
+  @override
+  String get onlineRequestUndo => 'Pyydä siirron perumista';
+
+  @override
+  String get onlineUndoPending => 'Perumista pyydetty – odotetaan vastausta…';
+
+  @override
+  String get onlineUndoRequestTitle => 'Siirron peruminen';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Vastustaja haluaa perua viimeisen siirtonsa. Suostutko?';
+
+  @override
+  String get onlineUndoDone => 'Siirto peruttu.';
+
+  @override
+  String get onlineUndoDeclined => 'Pyyntösi siirron perumisesta hylättiin.';
+
+  @override
+  String get onlineOfferExpired => 'Tarjous ei ole enää voimassa.';
+
+  @override
+  String get promotionTitle => 'Korotus: …';
+
+  @override
+  String get aiColorChoice => 'Valitse väri';
+
+  @override
+  String get aiColorWhite => 'Pelaa valkeilla';
+
+  @override
+  String get aiColorBlack => 'Pelaa mustilla';
+
+  @override
+  String get aiColorRandom => 'Satunnainen väri';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Pelaat mustilla (alhaalla) · Taso: $level';
+  }
+
+  @override
+  String get shareCode => 'Jaa koodi';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece ruutuun $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece lyö ruudussa $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: lyhyt linnoitus';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: pitkä linnoitus';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, korotus: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Shakki!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Shakkimatti.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Patti – tasapeli.';
+  }
+
+  @override
+  String get connHelpTitle => 'Näin yhdistät';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Yksi kutsuu ja lähettää kutsukoodinsa toiselle, esimerkiksi jakamalla tai kopioimalla sen.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Toinen liittyy, liittää koodin ja lähettää vastauskoodin takaisin.';
+
+  @override
+  String get connHelpStep3 => '3. Kutsuja liittää vastauskoodin ja yhdistää.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Verratkaa molemmat turvakoodia, mieluiten puhelimessa tai kasvokkain. Vahvistakaa vain, jos se on sama.';
+
+  @override
+  String get connHelpNetwork =>
+      'Hyvä tietää: yhteyden muodostamiseen sovellus käyttää Googlen STUN-palvelua. Se näkee IP-osoitteenne, mutta ei siirtoja eikä viestejä. Joissakin verkoissa (esim. yritys- tai mobiiliverkoissa) yhteyttä ei synny; silloin auttaa usein toinen verkko, esimerkiksi Wi-Fi mobiilidatan sijaan.';
+
+  @override
+  String get close => 'Sulje';
 }

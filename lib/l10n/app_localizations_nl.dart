@@ -875,4 +875,162 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Later';
+
+  @override
+  String get onlineWaitingPeer => 'Wachten op de app van je tegenspeler …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Werk allebei de app bij';
+
+  @override
+  String get onlineUpdateBothTitle => 'Verschillende app-versies';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'De andere app heeft een oudere of nieuwere versie. Om foute zetten te voorkomen, wordt er niet gespeeld. Werk allebei de app bij en maak opnieuw verbinding.';
+
+  @override
+  String get onlineDesync =>
+      'De twee borden komen niet meer overeen. De partij is beëindigd om foute zetten te voorkomen.';
+
+  @override
+  String get onlineMoreActions => 'Meer acties';
+
+  @override
+  String get onlineOfferDraw => 'Remise aanbieden';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Remise aangeboden – wachten op antwoord …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Remiseaanbod';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Je tegenspeler biedt remise aan. Aannemen?';
+
+  @override
+  String get onlineAccept => 'Aannemen';
+
+  @override
+  String get onlineDecline => 'Weigeren';
+
+  @override
+  String get onlineDrawAgreed => 'Remise overeengekomen.';
+
+  @override
+  String get onlineDrawDeclined => 'Je remiseaanbod is geweigerd.';
+
+  @override
+  String get onlineRequestUndo => 'Zet terugnemen vragen';
+
+  @override
+  String get onlineUndoPending => 'Terugnemen gevraagd – wachten op antwoord …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Verzoek tot terugnemen';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Je tegenspeler wil zijn laatste zet terugnemen. Akkoord?';
+
+  @override
+  String get onlineUndoDone => 'Zet teruggenomen.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Je verzoek om de zet terug te nemen is geweigerd.';
+
+  @override
+  String get onlineOfferExpired => 'Het aanbod geldt niet meer.';
+
+  @override
+  String get promotionTitle => 'Promoveren tot …';
+
+  @override
+  String get aiColorChoice => 'Kleur kiezen';
+
+  @override
+  String get aiColorWhite => 'Met wit spelen';
+
+  @override
+  String get aiColorBlack => 'Met zwart spelen';
+
+  @override
+  String get aiColorRandom => 'Willekeurige kleur';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Je speelt met zwart (onder) · Niveau: $level';
+  }
+
+  @override
+  String get shareCode => 'Code delen';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece naar $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece slaat op $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: korte rokade';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: lange rokade';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promotie tot $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Schaak!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Schaakmat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remise.';
+  }
+
+  @override
+  String get connHelpTitle => 'Zo maak je verbinding';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Eén persoon nodigt uit en stuurt de uitnodigingscode naar de ander, bijvoorbeeld via Delen of Kopiëren.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. De ander doet mee, plakt de code en stuurt de antwoordcode terug.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. De persoon die uitnodigde, plakt de antwoordcode en maakt verbinding.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Vergelijk samen de beveiligingscode, het liefst telefonisch of persoonlijk. Bevestig alleen als die gelijk is.';
+
+  @override
+  String get connHelpNetwork =>
+      'Goed om te weten: voor het opzetten van de verbinding gebruikt de app de STUN-dienst van Google. Die ziet daarbij jullie IP-adressen, maar niet de zetten of berichten. In sommige netwerken (bijv. bedrijfs- of mobiele netwerken) komt geen verbinding tot stand; dan helpt vaak een ander netwerk, zoals wifi in plaats van mobiel internet.';
+
+  @override
+  String get close => 'Sluiten';
 }

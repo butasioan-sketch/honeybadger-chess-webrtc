@@ -863,4 +863,158 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'ไว้ทีหลัง';
+
+  @override
+  String get onlineWaitingPeer => 'กำลังรอแอปของอีกฝ่าย …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'กรุณาอัปเดตแอปทั้งสองฝ่าย';
+
+  @override
+  String get onlineUpdateBothTitle => 'เวอร์ชันแอปไม่ตรงกัน';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'แอปของอีกฝ่ายเป็นเวอร์ชันที่เก่ากว่าหรือใหม่กว่า เพื่อไม่ให้เกิดการเดินที่ผิดพลาด จึงจะไม่เริ่มเล่น กรุณาอัปเดตแอปทั้งสองฝ่ายแล้วเชื่อมต่อใหม่';
+
+  @override
+  String get onlineDesync =>
+      'กระดานของทั้งสองเครื่องไม่ตรงกันแล้ว เกมจึงถูกยุติเพื่อไม่ให้เกิดการเดินที่ผิดพลาด';
+
+  @override
+  String get onlineMoreActions => 'การทำงานเพิ่มเติม';
+
+  @override
+  String get onlineOfferDraw => 'ขอเสมอ';
+
+  @override
+  String get onlineDrawOfferPending => 'ขอเสมอแล้ว – กำลังรอคำตอบ …';
+
+  @override
+  String get onlineDrawOfferTitle => 'ข้อเสนอขอเสมอ';
+
+  @override
+  String get onlineDrawOfferBody => 'อีกฝ่ายขอเสมอ ยอมรับไหม?';
+
+  @override
+  String get onlineAccept => 'ยอมรับ';
+
+  @override
+  String get onlineDecline => 'ปฏิเสธ';
+
+  @override
+  String get onlineDrawAgreed => 'ตกลงเสมอกัน';
+
+  @override
+  String get onlineDrawDeclined => 'ข้อเสนอขอเสมอของคุณถูกปฏิเสธ';
+
+  @override
+  String get onlineRequestUndo => 'ขอย้อนตาเดิน';
+
+  @override
+  String get onlineUndoPending => 'ขอย้อนตาเดินแล้ว – กำลังรอคำตอบ …';
+
+  @override
+  String get onlineUndoRequestTitle => 'การย้อนตาเดิน';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'อีกฝ่ายต้องการย้อนตาเดินล่าสุดของตน ตกลงไหม?';
+
+  @override
+  String get onlineUndoDone => 'ย้อนตาเดินแล้ว';
+
+  @override
+  String get onlineUndoDeclined => 'คำขอย้อนตาเดินของคุณถูกปฏิเสธ';
+
+  @override
+  String get onlineOfferExpired => 'ข้อเสนอนี้ใช้ไม่ได้แล้ว';
+
+  @override
+  String get promotionTitle => 'เลื่อนขั้นเป็น …';
+
+  @override
+  String get aiColorChoice => 'เลือกสี';
+
+  @override
+  String get aiColorWhite => 'เล่นฝ่ายขาว';
+
+  @override
+  String get aiColorBlack => 'เล่นฝ่ายดำ';
+
+  @override
+  String get aiColorRandom => 'สุ่มสี';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'คุณเล่นฝ่ายดำ (ด้านล่าง) · ระดับ: $level';
+  }
+
+  @override
+  String get shareCode => 'แชร์รหัส';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece ไปที่ $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece กินที่ $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: เข้าป้อมฝั่งสั้น';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: เข้าป้อมฝั่งยาว';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move เลื่อนขั้นเป็น $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move รุก!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move รุกฆาต';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move อับ – เสมอ';
+  }
+
+  @override
+  String get connHelpTitle => 'วิธีเชื่อมต่อ';
+
+  @override
+  String get connHelpStep1 =>
+      '1. คนหนึ่งเชิญและส่งรหัสเชิญของตนให้อีกคน เช่น ผ่านการแชร์หรือคัดลอก';
+
+  @override
+  String get connHelpStep2 =>
+      '2. อีกคนเข้าร่วม วางรหัส แล้วส่งรหัสตอบกลับกลับไป';
+
+  @override
+  String get connHelpStep3 => '3. คนที่เชิญวางรหัสตอบกลับแล้วเชื่อมต่อ';
+
+  @override
+  String get connHelpStep4 =>
+      '4. ทั้งสองฝ่ายเปรียบเทียบรหัสความปลอดภัย ดีที่สุดคือทางโทรศัพท์หรือเจอกันตัวต่อตัว ยืนยันเฉพาะเมื่อรหัสตรงกันเท่านั้น';
+
+  @override
+  String get connHelpNetwork =>
+      'ควรรู้: แอปใช้บริการ STUN ของ Google ในการสร้างการเชื่อมต่อ บริการนี้จะเห็นที่อยู่ IP ของพวกคุณ แต่ไม่เห็นการเดินหรือข้อความ ในบางเครือข่าย (เช่น เครือข่ายบริษัทหรือเครือข่ายมือถือ) จะเชื่อมต่อไม่ได้ ซึ่งมักแก้ได้ด้วยการใช้เครือข่ายอื่น เช่น Wi-Fi แทนเน็ตมือถือ';
+
+  @override
+  String get close => 'ปิด';
 }

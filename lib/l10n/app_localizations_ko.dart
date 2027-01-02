@@ -849,4 +849,154 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get updateSpaeter => '나중에';
+
+  @override
+  String get onlineWaitingPeer => '상대 앱을 기다리는 중…';
+
+  @override
+  String get onlineStatusUpdateBoth => '두 사람 모두 앱을 업데이트해 주세요';
+
+  @override
+  String get onlineUpdateBothTitle => '앱 버전이 달라요';
+
+  @override
+  String get onlineUpdateBothBody =>
+      '상대 앱의 버전이 더 낮거나 높아요. 잘못된 수가 생기지 않도록 대국을 진행하지 않아요. 두 사람 모두 앱을 업데이트하고 다시 연결해 주세요.';
+
+  @override
+  String get onlineDesync => '두 보드가 더 이상 일치하지 않아요. 잘못된 수가 생기지 않도록 대국을 종료했어요.';
+
+  @override
+  String get onlineMoreActions => '기타 작업';
+
+  @override
+  String get onlineOfferDraw => '무승부 제안';
+
+  @override
+  String get onlineDrawOfferPending => '무승부를 제안했어요 – 응답 기다리는 중…';
+
+  @override
+  String get onlineDrawOfferTitle => '무승부 제안이 왔어요';
+
+  @override
+  String get onlineDrawOfferBody => '상대가 무승부를 제안했어요. 수락할까요?';
+
+  @override
+  String get onlineAccept => '수락';
+
+  @override
+  String get onlineDecline => '거절';
+
+  @override
+  String get onlineDrawAgreed => '합의 무승부예요.';
+
+  @override
+  String get onlineDrawDeclined => '무승부 제안이 거절됐어요.';
+
+  @override
+  String get onlineRequestUndo => '무르기 요청';
+
+  @override
+  String get onlineUndoPending => '무르기를 요청했어요 – 응답 기다리는 중…';
+
+  @override
+  String get onlineUndoRequestTitle => '무르기 요청이 왔어요';
+
+  @override
+  String get onlineUndoRequestBody => '상대가 마지막 수를 무르고 싶어 해요. 동의할까요?';
+
+  @override
+  String get onlineUndoDone => '수를 물렀어요.';
+
+  @override
+  String get onlineUndoDeclined => '무르기 요청이 거절됐어요.';
+
+  @override
+  String get onlineOfferExpired => '이 제안은 더 이상 유효하지 않아요.';
+
+  @override
+  String get promotionTitle => '프로모션 기물 선택…';
+
+  @override
+  String get aiColorChoice => '색 선택';
+
+  @override
+  String get aiColorWhite => '백으로 두기';
+
+  @override
+  String get aiColorBlack => '흑으로 두기';
+
+  @override
+  String get aiColorRandom => '무작위 색';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return '나는 흑(아래) · 난이도: $level';
+  }
+
+  @override
+  String get shareCode => '코드 공유';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece 이동: $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece 잡기: $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: 킹사이드 캐슬링';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: 퀸사이드 캐슬링';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, 프로모션: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. 체크!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. 체크메이트.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. 스테일메이트 – 무승부.';
+  }
+
+  @override
+  String get connHelpTitle => '연결하는 방법';
+
+  @override
+  String get connHelpStep1 => '1. 한 사람이 초대하고 공유나 복사 등으로 초대 코드를 상대에게 보내요.';
+
+  @override
+  String get connHelpStep2 => '2. 다른 사람이 참여해서 코드를 붙여넣고 응답 코드를 다시 보내요.';
+
+  @override
+  String get connHelpStep3 => '3. 초대한 사람이 응답 코드를 붙여넣고 연결해요.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. 두 사람이 보안 코드를 비교해요. 전화나 직접 만나서 하는 게 가장 좋아요. 코드가 같을 때만 승인해 주세요.';
+
+  @override
+  String get connHelpNetwork =>
+      '알아 두세요: 연결을 만들 때 앱은 Google의 STUN 서비스를 사용해요. 이 서비스는 두 사람의 IP 주소를 볼 수 있지만 수나 메시지는 볼 수 없어요. 일부 네트워크(예: 회사나 모바일 네트워크)에서는 연결이 안 될 수 있어요. 그럴 때는 모바일 데이터 대신 Wi-Fi처럼 다른 네트워크를 쓰면 도움이 되는 경우가 많아요.';
+
+  @override
+  String get close => '닫기';
 }

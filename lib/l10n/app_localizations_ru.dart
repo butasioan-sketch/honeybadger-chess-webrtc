@@ -871,4 +871,159 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Позже';
+
+  @override
+  String get onlineWaitingPeer => 'Ожидание приложения соперника …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Обоим нужно обновить приложение';
+
+  @override
+  String get onlineUpdateBothTitle => 'Разные версии приложения';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'У другого приложения более старая или более новая версия. Чтобы не возникло неверных ходов, партия не начинается. Обоим нужно обновить приложение и подключиться заново.';
+
+  @override
+  String get onlineDesync =>
+      'Доски на двух устройствах больше не совпадают. Партия завершена, чтобы не возникло неверных ходов.';
+
+  @override
+  String get onlineMoreActions => 'Другие действия';
+
+  @override
+  String get onlineOfferDraw => 'Предложить ничью';
+
+  @override
+  String get onlineDrawOfferPending => 'Ничья предложена – ждём ответа …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Предложение ничьей';
+
+  @override
+  String get onlineDrawOfferBody => 'Соперник предлагает ничью. Принять?';
+
+  @override
+  String get onlineAccept => 'Принять';
+
+  @override
+  String get onlineDecline => 'Отклонить';
+
+  @override
+  String get onlineDrawAgreed => 'Ничья по соглашению.';
+
+  @override
+  String get onlineDrawDeclined => 'Ваше предложение ничьей отклонено.';
+
+  @override
+  String get onlineRequestUndo => 'Попросить вернуть ход';
+
+  @override
+  String get onlineUndoPending => 'Запрошен возврат хода – ждём ответа …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Возврат хода';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Соперник хочет вернуть свой последний ход. Согласны?';
+
+  @override
+  String get onlineUndoDone => 'Ход отменён.';
+
+  @override
+  String get onlineUndoDeclined => 'Ваша просьба вернуть ход отклонена.';
+
+  @override
+  String get onlineOfferExpired => 'Предложение больше не действует.';
+
+  @override
+  String get promotionTitle => 'Превратить в …';
+
+  @override
+  String get aiColorChoice => 'Выбрать цвет';
+
+  @override
+  String get aiColorWhite => 'Играть белыми';
+
+  @override
+  String get aiColorBlack => 'Играть чёрными';
+
+  @override
+  String get aiColorRandom => 'Случайный цвет';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Вы играете чёрными (внизу) · Уровень: $level';
+  }
+
+  @override
+  String get shareCode => 'Поделиться кодом';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece на $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece берёт на $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: короткая рокировка';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: длинная рокировка';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, превращение в фигуру: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Шах!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Мат.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Пат – ничья.';
+  }
+
+  @override
+  String get connHelpTitle => 'Как подключиться';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Один человек приглашает и отправляет другому свой код приглашения, например через «Поделиться» или копирование.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Второй человек присоединяется, вставляет код и отправляет обратно код ответа.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Пригласивший вставляет код ответа и подключается.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Оба сравнивают код безопасности, лучше всего по телефону или лично. Подтверждайте, только если он совпадает.';
+
+  @override
+  String get connHelpNetwork =>
+      'Полезно знать: для установки соединения приложение использует сервис STUN от Google. Он видит ваши IP-адреса, но не ходы и не сообщения. В некоторых сетях (например, корпоративных или мобильных) соединение не устанавливается; тогда часто помогает другая сеть, например Wi-Fi вместо мобильного интернета.';
+
+  @override
+  String get close => 'Закрыть';
 }

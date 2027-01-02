@@ -842,4 +842,153 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get updateSpaeter => '稍后';
+
+  @override
+  String get onlineWaitingPeer => '正在等待对方的应用…';
+
+  @override
+  String get onlineStatusUpdateBoth => '请双方都更新应用';
+
+  @override
+  String get onlineUpdateBothTitle => '应用版本不一致';
+
+  @override
+  String get onlineUpdateBothBody =>
+      '对方应用的版本较旧或较新。为避免出现错误的走法，对局不会开始。请双方都更新应用后重新连接。';
+
+  @override
+  String get onlineDesync => '双方棋盘已不一致。为避免出现错误的走法，对局已结束。';
+
+  @override
+  String get onlineMoreActions => '更多操作';
+
+  @override
+  String get onlineOfferDraw => '提和';
+
+  @override
+  String get onlineDrawOfferPending => '已提和——等待回复…';
+
+  @override
+  String get onlineDrawOfferTitle => '和棋提议';
+
+  @override
+  String get onlineDrawOfferBody => '对方提议和棋。接受吗？';
+
+  @override
+  String get onlineAccept => '接受';
+
+  @override
+  String get onlineDecline => '拒绝';
+
+  @override
+  String get onlineDrawAgreed => '双方同意和棋。';
+
+  @override
+  String get onlineDrawDeclined => '你的和棋提议被拒绝了。';
+
+  @override
+  String get onlineRequestUndo => '请求悔棋';
+
+  @override
+  String get onlineUndoPending => '已请求悔棋——等待回复…';
+
+  @override
+  String get onlineUndoRequestTitle => '悔棋请求';
+
+  @override
+  String get onlineUndoRequestBody => '对方想撤回上一步棋。同意吗？';
+
+  @override
+  String get onlineUndoDone => '已悔棋。';
+
+  @override
+  String get onlineUndoDeclined => '你的悔棋请求被拒绝了。';
+
+  @override
+  String get onlineOfferExpired => '该提议已失效。';
+
+  @override
+  String get promotionTitle => '升变为…';
+
+  @override
+  String get aiColorChoice => '选择颜色';
+
+  @override
+  String get aiColorWhite => '执白';
+
+  @override
+  String get aiColorBlack => '执黑';
+
+  @override
+  String get aiColorRandom => '随机颜色';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return '你执黑（下方）· 难度：$level';
+  }
+
+  @override
+  String get shareCode => '分享代码';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece走到$square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece在$square吃子';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side：短易位';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side：长易位';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move，升变为$piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move。将军！';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move。将死。';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move。逼和——和棋。';
+  }
+
+  @override
+  String get connHelpTitle => '如何连接';
+
+  @override
+  String get connHelpStep1 => '1. 一方发起邀请，并把邀请码发给另一方，例如通过分享或复制。';
+
+  @override
+  String get connHelpStep2 => '2. 另一方加入，粘贴代码，并把回复码发回。';
+
+  @override
+  String get connHelpStep3 => '3. 邀请方粘贴回复码并连接。';
+
+  @override
+  String get connHelpStep4 => '4. 双方核对安全码，最好通过电话或当面进行。只有一致时才确认。';
+
+  @override
+  String get connHelpNetwork =>
+      '须知：应用使用 Google 的 STUN 服务来建立连接。该服务会看到你们的 IP 地址，但看不到走法或消息。在某些网络（例如公司网络或移动网络）中无法建立连接；这时换一个网络往往有帮助，例如用 Wi-Fi 代替移动数据。';
+
+  @override
+  String get close => '关闭';
 }

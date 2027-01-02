@@ -871,4 +871,161 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'बाद में';
+
+  @override
+  String get onlineWaitingPeer => 'प्रतिद्वंद्वी के ऐप का इंतज़ार …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'कृपया दोनों ऐप अपडेट करें';
+
+  @override
+  String get onlineUpdateBothTitle => 'अलग-अलग ऐप संस्करण';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'दूसरे ऐप का संस्करण पुराना या नया है। गलत चालें न हों, इसलिए बाज़ी नहीं खेली जाएगी। कृपया दोनों खिलाड़ी ऐप अपडेट करें और फिर से कनेक्ट करें।';
+
+  @override
+  String get onlineDesync =>
+      'दोनों बोर्ड अब मेल नहीं खाते। गलत चालें न हों, इसलिए बाज़ी समाप्त कर दी गई।';
+
+  @override
+  String get onlineMoreActions => 'और विकल्प';
+
+  @override
+  String get onlineOfferDraw => 'ड्रॉ की पेशकश करें';
+
+  @override
+  String get onlineDrawOfferPending => 'ड्रॉ की पेशकश की – जवाब का इंतज़ार …';
+
+  @override
+  String get onlineDrawOfferTitle => 'ड्रॉ की पेशकश';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'आपके प्रतिद्वंद्वी ड्रॉ की पेशकश कर रहे हैं। स्वीकार करें?';
+
+  @override
+  String get onlineAccept => 'स्वीकार करें';
+
+  @override
+  String get onlineDecline => 'अस्वीकार करें';
+
+  @override
+  String get onlineDrawAgreed => 'ड्रॉ पर सहमति हुई।';
+
+  @override
+  String get onlineDrawDeclined => 'आपकी ड्रॉ की पेशकश अस्वीकार कर दी गई।';
+
+  @override
+  String get onlineRequestUndo => 'चाल वापसी का अनुरोध करें';
+
+  @override
+  String get onlineUndoPending => 'अनुरोध भेजा – जवाब का इंतज़ार …';
+
+  @override
+  String get onlineUndoRequestTitle => 'चाल वापसी का अनुरोध';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'आपके प्रतिद्वंद्वी अपनी पिछली चाल वापस लेना चाहते हैं। क्या आप सहमत हैं?';
+
+  @override
+  String get onlineUndoDone => 'चाल वापस ली गई।';
+
+  @override
+  String get onlineUndoDeclined =>
+      'चाल वापस लेने का आपका अनुरोध अस्वीकार कर दिया गया।';
+
+  @override
+  String get onlineOfferExpired => 'यह पेशकश अब मान्य नहीं है।';
+
+  @override
+  String get promotionTitle => 'प्यादे को बदलें …';
+
+  @override
+  String get aiColorChoice => 'रंग चुनें';
+
+  @override
+  String get aiColorWhite => 'सफ़ेद से खेलें';
+
+  @override
+  String get aiColorBlack => 'काले से खेलें';
+
+  @override
+  String get aiColorRandom => 'यादृच्छिक रंग';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'आप काले से खेल रहे हैं (नीचे) · स्तर: $level';
+  }
+
+  @override
+  String get shareCode => 'कोड शेयर करें';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece $square पर';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece $square पर मारता है';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: छोटी कैसलिंग';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: लंबी कैसलिंग';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, प्रमोशन: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move। शह!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move। शहमात।';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move। स्टेलमेट – ड्रॉ।';
+  }
+
+  @override
+  String get connHelpTitle => 'कनेक्ट कैसे करें';
+
+  @override
+  String get connHelpStep1 =>
+      '1. एक व्यक्ति आमंत्रित करता है और अपना आमंत्रण कोड दूसरे को भेजता है, जैसे शेयर या कॉपी करके।';
+
+  @override
+  String get connHelpStep2 =>
+      '2. दूसरा व्यक्ति जुड़ता है, कोड पेस्ट करता है और जवाब कोड वापस भेजता है।';
+
+  @override
+  String get connHelpStep3 =>
+      '3. आमंत्रित करने वाला व्यक्ति जवाब कोड पेस्ट करता है और कनेक्ट करता है।';
+
+  @override
+  String get connHelpStep4 =>
+      '4. दोनों सुरक्षा कोड की तुलना करें, बेहतर है फ़ोन पर या आमने-सामने। केवल तभी पुष्टि करें जब वह एक जैसा हो।';
+
+  @override
+  String get connHelpNetwork =>
+      'जानना अच्छा है: कनेक्शन बनाने के लिए ऐप Google की STUN सेवा का उपयोग करता है। यह आपके IP पते देखती है, लेकिन चालें या संदेश नहीं। कुछ नेटवर्क (जैसे कंपनी या मोबाइल नेटवर्क) में कनेक्शन नहीं बन पाता; तब अक्सर कोई दूसरा नेटवर्क मदद करता है, जैसे मोबाइल डेटा के बजाय वाई-फ़ाई।';
+
+  @override
+  String get close => 'बंद करें';
 }

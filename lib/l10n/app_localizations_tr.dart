@@ -867,4 +867,162 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Daha sonra';
+
+  @override
+  String get onlineWaitingPeer => 'Karşı tarafın uygulaması bekleniyor …';
+
+  @override
+  String get onlineStatusUpdateBoth =>
+      'Lütfen ikiniz de uygulamayı güncelleyin';
+
+  @override
+  String get onlineUpdateBothTitle => 'Farklı uygulama sürümleri';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Diğer uygulamanın sürümü daha eski veya daha yeni. Hatalı hamleler oluşmaması için oyun oynanmıyor. Lütfen ikiniz de uygulamayı güncelleyip yeniden bağlanın.';
+
+  @override
+  String get onlineDesync =>
+      'İki tahta artık birbiriyle uyuşmuyor. Hatalı hamleler oluşmaması için oyun sonlandırıldı.';
+
+  @override
+  String get onlineMoreActions => 'Diğer işlemler';
+
+  @override
+  String get onlineOfferDraw => 'Beraberlik teklif et';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Beraberlik teklif edildi – yanıt bekleniyor …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Beraberlik teklifi';
+
+  @override
+  String get onlineDrawOfferBody =>
+      'Rakibiniz beraberlik teklif ediyor. Kabul ediyor musunuz?';
+
+  @override
+  String get onlineAccept => 'Kabul et';
+
+  @override
+  String get onlineDecline => 'Reddet';
+
+  @override
+  String get onlineDrawAgreed => 'Beraberlikte anlaşıldı.';
+
+  @override
+  String get onlineDrawDeclined => 'Beraberlik teklifiniz reddedildi.';
+
+  @override
+  String get onlineRequestUndo => 'Hamleyi geri almayı iste';
+
+  @override
+  String get onlineUndoPending => 'Geri alma istendi – yanıt bekleniyor …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Hamle geri alma';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Rakibiniz son hamlesini geri almak istiyor. Kabul ediyor musunuz?';
+
+  @override
+  String get onlineUndoDone => 'Hamle geri alındı.';
+
+  @override
+  String get onlineUndoDeclined => 'Hamle geri alma isteğiniz reddedildi.';
+
+  @override
+  String get onlineOfferExpired => 'Teklif artık geçerli değil.';
+
+  @override
+  String get promotionTitle => 'Terfi ettir: …';
+
+  @override
+  String get aiColorChoice => 'Renk seçin';
+
+  @override
+  String get aiColorWhite => 'Beyazla oyna';
+
+  @override
+  String get aiColorBlack => 'Siyahla oyna';
+
+  @override
+  String get aiColorRandom => 'Rastgele renk';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Siyahla oynuyorsunuz (altta) · Seviye: $level';
+  }
+
+  @override
+  String get shareCode => 'Kodu paylaş';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece $square karesine';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece $square karesinde taş alıyor';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: kısa rok';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: uzun rok';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, terfi: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Şah!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Şah mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – berabere.';
+  }
+
+  @override
+  String get connHelpTitle => 'Nasıl bağlanılır';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Bir kişi davet eder ve davet kodunu diğerine gönderir, örneğin Paylaş veya Kopyala ile.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Diğer kişi katılır, kodu yapıştırır ve yanıt kodunu geri gönderir.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Davet eden kişi yanıt kodunu yapıştırır ve bağlanır.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. İkiniz de güvenlik kodunu karşılaştırın; en iyisi telefonda veya yüz yüze. Yalnızca aynıysa onaylayın.';
+
+  @override
+  String get connHelpNetwork =>
+      'Bilmekte fayda var: Uygulama, bağlantıyı kurmak için Google\'ın STUN hizmetini kullanır. Bu hizmet IP adreslerinizi görür, ancak hamleleri veya mesajları görmez. Bazı ağlarda (ör. şirket veya mobil ağlarda) bağlantı kurulamaz; bu durumda genellikle başka bir ağ, örneğin mobil veri yerine Wi-Fi yardımcı olur.';
+
+  @override
+  String get close => 'Kapat';
 }

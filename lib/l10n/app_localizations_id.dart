@@ -866,4 +866,161 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Nanti';
+
+  @override
+  String get onlineWaitingPeer => 'Menunggu aplikasi lawanmu …';
+
+  @override
+  String get onlineStatusUpdateBoth =>
+      'Kalian berdua perlu memperbarui aplikasi';
+
+  @override
+  String get onlineUpdateBothTitle => 'Versi aplikasi berbeda';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Aplikasi lawan memiliki versi yang lebih lama atau lebih baru. Agar tidak terjadi langkah yang salah, permainan tidak dimulai. Kalian berdua perlu memperbarui aplikasi dan menyambung ulang.';
+
+  @override
+  String get onlineDesync =>
+      'Kedua papan tidak lagi sama. Permainan dihentikan agar tidak terjadi langkah yang salah.';
+
+  @override
+  String get onlineMoreActions => 'Tindakan lain';
+
+  @override
+  String get onlineOfferDraw => 'Tawarkan remis';
+
+  @override
+  String get onlineDrawOfferPending => 'Remis ditawarkan – menunggu jawaban …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Tawaran remis';
+
+  @override
+  String get onlineDrawOfferBody => 'Lawanmu menawarkan remis. Terima?';
+
+  @override
+  String get onlineAccept => 'Terima';
+
+  @override
+  String get onlineDecline => 'Tolak';
+
+  @override
+  String get onlineDrawAgreed => 'Remis disepakati.';
+
+  @override
+  String get onlineDrawDeclined => 'Tawaran remismu ditolak.';
+
+  @override
+  String get onlineRequestUndo => 'Minta batalkan langkah';
+
+  @override
+  String get onlineUndoPending => 'Permintaan terkirim – menunggu jawaban …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Permintaan pembatalan';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Lawanmu ingin membatalkan langkah terakhirnya. Setuju?';
+
+  @override
+  String get onlineUndoDone => 'Langkah dibatalkan.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Permintaanmu untuk membatalkan langkah ditolak.';
+
+  @override
+  String get onlineOfferExpired => 'Tawaran sudah tidak berlaku.';
+
+  @override
+  String get promotionTitle => 'Promosikan menjadi …';
+
+  @override
+  String get aiColorChoice => 'Pilih warna';
+
+  @override
+  String get aiColorWhite => 'Main sebagai Putih';
+
+  @override
+  String get aiColorBlack => 'Main sebagai Hitam';
+
+  @override
+  String get aiColorRandom => 'Warna acak';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Kamu bermain Hitam (bawah) · Level: $level';
+  }
+
+  @override
+  String get shareCode => 'Bagikan kode';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece ke $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece memakan di $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: rokade pendek';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: rokade panjang';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promosi menjadi $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Skak!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Skakmat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remis.';
+  }
+
+  @override
+  String get connHelpTitle => 'Cara menyambung';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Satu orang mengundang dan mengirim kode undangannya ke orang lain, misalnya lewat Bagikan atau Salin.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Orang lain itu bergabung, menempelkan kode, lalu mengirim balik kode balasan.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Orang yang mengundang menempelkan kode balasan dan menyambung.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Kalian berdua membandingkan kode keamanan, sebaiknya lewat telepon atau secara langsung. Konfirmasi hanya jika kodenya sama.';
+
+  @override
+  String get connHelpNetwork =>
+      'Perlu diketahui: untuk membangun koneksi, aplikasi memakai layanan STUN dari Google. Layanan ini melihat alamat IP kalian, tetapi tidak melihat langkah atau pesan. Di beberapa jaringan (misalnya jaringan kantor atau seluler) koneksi tidak terbentuk; dalam hal ini jaringan lain sering membantu, misalnya Wi-Fi alih-alih data seluler.';
+
+  @override
+  String get close => 'Tutup';
 }

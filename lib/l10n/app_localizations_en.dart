@@ -866,4 +866,160 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Later';
+
+  @override
+  String get onlineWaitingPeer => 'Waiting for your opponent\'s app …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Please both update the app';
+
+  @override
+  String get onlineUpdateBothTitle => 'Different app versions';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'The other app is an older or newer version. To prevent wrong moves, the game will not start. Please both update the app and reconnect.';
+
+  @override
+  String get onlineDesync =>
+      'The two boards no longer match. The game was ended to prevent wrong moves.';
+
+  @override
+  String get onlineMoreActions => 'More actions';
+
+  @override
+  String get onlineOfferDraw => 'Offer a draw';
+
+  @override
+  String get onlineDrawOfferPending => 'Draw offered – waiting for an answer …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Draw offer';
+
+  @override
+  String get onlineDrawOfferBody => 'Your opponent offers a draw. Accept?';
+
+  @override
+  String get onlineAccept => 'Accept';
+
+  @override
+  String get onlineDecline => 'Decline';
+
+  @override
+  String get onlineDrawAgreed => 'Draw agreed.';
+
+  @override
+  String get onlineDrawDeclined => 'Your draw offer was declined.';
+
+  @override
+  String get onlineRequestUndo => 'Ask to take back';
+
+  @override
+  String get onlineUndoPending =>
+      'Takeback requested – waiting for an answer …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Takeback';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Your opponent would like to take back their last move. Agree?';
+
+  @override
+  String get onlineUndoDone => 'Move taken back.';
+
+  @override
+  String get onlineUndoDeclined => 'Your takeback request was declined.';
+
+  @override
+  String get onlineOfferExpired => 'This offer is no longer valid.';
+
+  @override
+  String get promotionTitle => 'Promote to …';
+
+  @override
+  String get aiColorChoice => 'Choose color';
+
+  @override
+  String get aiColorWhite => 'Play as White';
+
+  @override
+  String get aiColorBlack => 'Play as Black';
+
+  @override
+  String get aiColorRandom => 'Random color';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'You play Black (bottom) · Level: $level';
+  }
+
+  @override
+  String get shareCode => 'Share code';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece to $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece captures on $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: castles kingside';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: castles queenside';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promotes to $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Check!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Checkmate.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Stalemate – draw.';
+  }
+
+  @override
+  String get connHelpTitle => 'How to connect';
+
+  @override
+  String get connHelpStep1 =>
+      '1. One person invites and sends their invitation code to the other, for example by sharing or copying it.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. The other person joins, pastes the code and sends the answer code back.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. The inviting person pastes the answer code and connects.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Both compare the security code, ideally by phone or in person. Only confirm if it matches.';
+
+  @override
+  String get connHelpNetwork =>
+      'Good to know: to set up the connection, the app uses Google\'s STUN service. It sees your IP addresses, but not your moves or messages. In some networks (e.g. company or mobile networks) no connection can be made; another network, such as Wi-Fi instead of mobile data, often helps.';
+
+  @override
+  String get close => 'Close';
 }

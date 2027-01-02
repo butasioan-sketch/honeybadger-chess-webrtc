@@ -871,4 +871,161 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Później';
+
+  @override
+  String get onlineWaitingPeer => 'Oczekiwanie na aplikację przeciwnika …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Oboje zaktualizujcie aplikację';
+
+  @override
+  String get onlineUpdateBothTitle => 'Różne wersje aplikacji';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Druga aplikacja ma starszą lub nowszą wersję. Aby nie doszło do błędnych ruchów, partia nie jest rozgrywana. Oboje zaktualizujcie aplikację i połączcie się ponownie.';
+
+  @override
+  String get onlineDesync =>
+      'Obie szachownice przestały się zgadzać. Partię zakończono, aby nie doszło do błędnych ruchów.';
+
+  @override
+  String get onlineMoreActions => 'Więcej działań';
+
+  @override
+  String get onlineOfferDraw => 'Zaproponuj remis';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Remis zaproponowany – oczekiwanie na odpowiedź …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Propozycja remisu';
+
+  @override
+  String get onlineDrawOfferBody => 'Przeciwnik proponuje remis. Przyjąć?';
+
+  @override
+  String get onlineAccept => 'Przyjmij';
+
+  @override
+  String get onlineDecline => 'Odrzuć';
+
+  @override
+  String get onlineDrawAgreed => 'Uzgodniono remis.';
+
+  @override
+  String get onlineDrawDeclined => 'Twoja propozycja remisu została odrzucona.';
+
+  @override
+  String get onlineRequestUndo => 'Poproś o cofnięcie ruchu';
+
+  @override
+  String get onlineUndoPending => 'Prośba wysłana – oczekiwanie na odpowiedź …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Cofnięcie ruchu';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Przeciwnik chce cofnąć swój ostatni ruch. Zgadzasz się?';
+
+  @override
+  String get onlineUndoDone => 'Ruch cofnięty.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Twoja prośba o cofnięcie ruchu została odrzucona.';
+
+  @override
+  String get onlineOfferExpired => 'Propozycja jest już nieaktualna.';
+
+  @override
+  String get promotionTitle => 'Promocja na …';
+
+  @override
+  String get aiColorChoice => 'Wybierz kolor';
+
+  @override
+  String get aiColorWhite => 'Graj białymi';
+
+  @override
+  String get aiColorBlack => 'Graj czarnymi';
+
+  @override
+  String get aiColorRandom => 'Losowy kolor';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Grasz czarnymi (na dole) · Poziom: $level';
+  }
+
+  @override
+  String get shareCode => 'Udostępnij kod';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece na $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece bije na $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: krótka roszada';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: długa roszada';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promocja: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Szach!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Szach mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remis.';
+  }
+
+  @override
+  String get connHelpTitle => 'Jak się połączyć';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Jedna osoba zaprasza i wysyła swój kod zaproszenia drugiej, na przykład przez Udostępnij lub Kopiuj.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Druga osoba dołącza, wkleja kod i odsyła kod odpowiedzi.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Osoba zapraszająca wkleja kod odpowiedzi i łączy się.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Oboje porównajcie kod bezpieczeństwa, najlepiej przez telefon lub osobiście. Potwierdźcie tylko wtedy, gdy jest taki sam.';
+
+  @override
+  String get connHelpNetwork =>
+      'Dobrze wiedzieć: do nawiązania połączenia aplikacja używa usługi STUN firmy Google. Widzi ona wasze adresy IP, ale nie ruchy ani wiadomości. W niektórych sieciach (np. firmowych lub komórkowych) połączenie nie dochodzi do skutku; wtedy często pomaga inna sieć, na przykład Wi-Fi zamiast sieci komórkowej.';
+
+  @override
+  String get close => 'Zamknij';
 }

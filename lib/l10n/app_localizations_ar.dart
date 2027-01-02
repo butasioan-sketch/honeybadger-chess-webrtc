@@ -867,4 +867,158 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'لاحقًا';
+
+  @override
+  String get onlineWaitingPeer => 'في انتظار تطبيق الطرف الآخر…';
+
+  @override
+  String get onlineStatusUpdateBoth => 'يُرجى من كليكما تحديث التطبيق';
+
+  @override
+  String get onlineUpdateBothTitle => 'إصدارات مختلفة من التطبيق';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'لدى التطبيق الآخر إصدار أقدم أو أحدث. لن تبدأ المباراة حتى لا تحدث نقلات خاطئة. يُرجى من كليكما تحديث التطبيق ثم الاتصال من جديد.';
+
+  @override
+  String get onlineDesync =>
+      'لم تعد الرقعتان متطابقتين. أُنهيت المباراة حتى لا تحدث نقلات خاطئة.';
+
+  @override
+  String get onlineMoreActions => 'إجراءات أخرى';
+
+  @override
+  String get onlineOfferDraw => 'عرض التعادل';
+
+  @override
+  String get onlineDrawOfferPending => 'عُرض التعادل – في انتظار الرد…';
+
+  @override
+  String get onlineDrawOfferTitle => 'عرض تعادل';
+
+  @override
+  String get onlineDrawOfferBody => 'يعرض عليك خصمك التعادل. هل تقبل؟';
+
+  @override
+  String get onlineAccept => 'قبول';
+
+  @override
+  String get onlineDecline => 'رفض';
+
+  @override
+  String get onlineDrawAgreed => 'تم الاتفاق على التعادل.';
+
+  @override
+  String get onlineDrawDeclined => 'رُفض عرضك للتعادل.';
+
+  @override
+  String get onlineRequestUndo => 'طلب التراجع عن النقلة';
+
+  @override
+  String get onlineUndoPending => 'طُلب التراجع – في انتظار الرد…';
+
+  @override
+  String get onlineUndoRequestTitle => 'التراجع عن نقلة';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'يريد خصمك التراجع عن نقلته الأخيرة. هل توافق؟';
+
+  @override
+  String get onlineUndoDone => 'تم التراجع عن النقلة.';
+
+  @override
+  String get onlineUndoDeclined => 'رُفض طلبك للتراجع عن النقلة.';
+
+  @override
+  String get onlineOfferExpired => 'لم يعد العرض ساريًا.';
+
+  @override
+  String get promotionTitle => 'ترقية إلى…';
+
+  @override
+  String get aiColorChoice => 'اختيار اللون';
+
+  @override
+  String get aiColorWhite => 'العب بالأبيض';
+
+  @override
+  String get aiColorBlack => 'العب بالأسود';
+
+  @override
+  String get aiColorRandom => 'لون عشوائي';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'أنت تلعب بالأسود (في الأسفل) · المستوى: $level';
+  }
+
+  @override
+  String get shareCode => 'مشاركة الرمز';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece إلى $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece يأسر في $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: تبييت قصير';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: تبييت طويل';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move، ترقية إلى $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. كش!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. كش مات.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. جمود – تعادل.';
+  }
+
+  @override
+  String get connHelpTitle => 'طريقة الاتصال';
+
+  @override
+  String get connHelpStep1 =>
+      '1. يرسل أحد الطرفين دعوة ويبعث رمز الدعوة إلى الآخر، مثلًا عبر المشاركة أو النسخ.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. ينضم الطرف الآخر ويلصق الرمز ثم يعيد إرسال رمز الرد.';
+
+  @override
+  String get connHelpStep3 => '3. يلصق الطرف الداعي رمز الرد ثم يتصل.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. يقارن الطرفان رمز الأمان، ويُفضَّل عبر الهاتف أو وجهًا لوجه. لا تؤكِّد إلا إذا كان متطابقًا.';
+
+  @override
+  String get connHelpNetwork =>
+      'معلومة مفيدة: يستخدم التطبيق خدمة STUN من Google لإنشاء الاتصال. ترى هذه الخدمة عناوين IP الخاصة بكما، لكنها لا ترى النقلات ولا الرسائل. في بعض الشبكات (مثل شبكات الشركات أو شبكات الهاتف المحمول) لا يتم الاتصال؛ وعندها يفيد غالبًا استخدام شبكة أخرى، مثل Wi-Fi بدلًا من بيانات الجوال.';
+
+  @override
+  String get close => 'إغلاق';
 }

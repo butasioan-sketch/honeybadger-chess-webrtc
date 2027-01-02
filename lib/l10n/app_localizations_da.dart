@@ -867,4 +867,160 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Senere';
+
+  @override
+  String get onlineWaitingPeer => 'Venter på modstanderens app …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Opdatér begge appen';
+
+  @override
+  String get onlineUpdateBothTitle => 'Forskellige appversioner';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Den anden app har en ældre eller nyere version. For at undgå forkerte træk spilles der ikke. Opdatér begge appen, og forbind igen.';
+
+  @override
+  String get onlineDesync =>
+      'De to brætter stemmer ikke længere overens. Partiet er afsluttet, så der ikke opstår forkerte træk.';
+
+  @override
+  String get onlineMoreActions => 'Flere handlinger';
+
+  @override
+  String get onlineOfferDraw => 'Tilbyd remis';
+
+  @override
+  String get onlineDrawOfferPending => 'Remis tilbudt – venter på svar …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Remistilbud';
+
+  @override
+  String get onlineDrawOfferBody => 'Din modstander tilbyder remis. Acceptér?';
+
+  @override
+  String get onlineAccept => 'Acceptér';
+
+  @override
+  String get onlineDecline => 'Afvis';
+
+  @override
+  String get onlineDrawAgreed => 'Remis aftalt.';
+
+  @override
+  String get onlineDrawDeclined => 'Dit remistilbud blev afvist.';
+
+  @override
+  String get onlineRequestUndo => 'Bed om at fortryde';
+
+  @override
+  String get onlineUndoPending => 'Fortrydelse ønsket – venter på svar …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Fortryd træk';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Din modstander vil gerne fortryde sit sidste træk. Er du indforstået?';
+
+  @override
+  String get onlineUndoDone => 'Trækket er fortrudt.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Din anmodning om at fortryde trækket blev afvist.';
+
+  @override
+  String get onlineOfferExpired => 'Tilbuddet gælder ikke længere.';
+
+  @override
+  String get promotionTitle => 'Forvandl til …';
+
+  @override
+  String get aiColorChoice => 'Vælg farve';
+
+  @override
+  String get aiColorWhite => 'Spil som hvid';
+
+  @override
+  String get aiColorBlack => 'Spil som sort';
+
+  @override
+  String get aiColorRandom => 'Tilfældig farve';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Du spiller sort (nederst) · Niveau: $level';
+  }
+
+  @override
+  String get shareCode => 'Del kode';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece til $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece slår på $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: kort rokade';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: lang rokade';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, forvandling til $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Skak!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Skakmat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remis.';
+  }
+
+  @override
+  String get connHelpTitle => 'Sådan forbinder du';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Den ene inviterer og sender sin invitationskode til den anden, fx ved at dele eller kopiere den.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Den anden deltager, indsætter koden og sender svarkoden tilbage.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Den, der inviterede, indsætter svarkoden og forbinder.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Sammenlign begge sikkerhedskoden, helst i telefonen eller ansigt til ansigt. Bekræft kun, hvis den er ens.';
+
+  @override
+  String get connHelpNetwork =>
+      'Godt at vide: Til at oprette forbindelsen bruger appen Googles STUN-tjeneste. Den ser jeres IP-adresser, men ikke trækkene eller beskederne. I nogle netværk (fx firma- eller mobilnetværk) kan der ikke oprettes forbindelse; så hjælper et andet netværk ofte, fx Wi-Fi i stedet for mobildata.';
+
+  @override
+  String get close => 'Luk';
 }

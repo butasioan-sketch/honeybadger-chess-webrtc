@@ -1,5 +1,6 @@
 // Zwei Browserfenster spielen HoneyBadger Chess online gegeneinander (echtes
-// WebRTC, lokal): Einladung, Antwort, Sicherheitscode, 10 Züge inkl. Rochade.
+// WebRTC, lokal): Einladung, Antwort, Sicherheitscode, 10 Züge inkl. Rochade,
+// Unterverwandlung zum Springer (Protokoll v2), privater Raum, Remis-Angebot.
 // Aufruf: flutter build web …; python3 -m http.server 18420 -d build/web &
 //   PLAYWRIGHT_PFAD=…/node_modules/playwright node tool/online_duell.cjs http://127.0.0.1:18420
 const { chromium } = require(process.env.PLAYWRIGHT_PFAD || 'playwright');
@@ -90,21 +91,29 @@ async function bereit(page, name) {
   log('A e2:', await label(a, 'e2'), '| B e7:', await label(b, 'e7'));
   // Wer ist Weiß? Der mit dem aktiven Zug-Hinweis - wir probieren A zuerst.
   let weiss = a, schwarz = b;
-  const zuege = [['e2','e4'],['e7','e5'],['g1','f3'],['b8','c6'],['f1','c4'],['g8','f6'],['d2','d3'],['f8','c5'],['e1','g1'],['d7','d6']];
+  const zuege = [['e2','e4'],['e7','e5'],['g1','f3'],['b8','c6'],['f1','c4'],['g8','f6'],['d2','d3'],['f8','c5'],['e1','g1'],['d7','d6'],
+    // Weiß läuft mit dem a-Bauern durch und schlägt auf a8 – Umwandlung in einen Springer.
+    ['a2','a4'],['h7','h6'],['a4','a5'],['h6','h5'],['a5','a6'],['g7','g6'],['a6','b7'],['g6','g5'],['b7','a8','weißer Springer']];
   let ok = 0, getauscht = false;
   for (let i = 0; i < zuege.length; i++) {
-    const [von, nach] = zuege[i];
+    const [von, nach, umwandlung] = zuege[i];
     const spieler = i % 2 === 0 ? weiss : schwarz;
     const gegner = i % 2 === 0 ? schwarz : weiss;
     await spieler.bringToFront();
     await feld(spieler, von).click({ timeout: 10000 });
     await spieler.waitForTimeout(300);
     await feld(spieler, nach).click({ timeout: 10000 });
+    if (umwandlung) {
+      await spieler.getByRole('button', { name: umwandlung, exact: true }).click({ timeout: 10000 });
+    }
     await gegner.waitForTimeout(1500);
     const lSp = await label(spieler, nach), lGe = await label(gegner, nach);
     const gut = lSp && lGe && !lSp.includes('leer') && lSp.split(',')[1] === lGe.split(',')[1];
     log(`Zug ${i + 1} ${von}-${nach}:`, gut ? 'OK' : 'FEHLT', '|', lSp, '|', lGe);
     if (!gut && i === 0 && !getauscht) { getauscht = true; [weiss, schwarz] = [b, a]; i = -1; log('tausche Farben'); continue; }
+    if (gut && umwandlung && !(lGe.includes(umwandlung) && lSp.includes(umwandlung))) {
+      log('Umwandlung FEHLT beim Gegner:', lGe); break;
+    }
     if (gut) ok++; else break;
   }
   log(`Züge über die Leitung angekommen: ${ok}/${zuege.length}`);
@@ -152,9 +161,36 @@ async function bereit(page, name) {
     await a.screenshot({ path: require('os').tmpdir() + '/hbc-raum-a.png' }).catch(() => {});
     await b.screenshot({ path: require('os').tmpdir() + '/hbc-raum-b.png' }).catch(() => {});
   }
+  // Remis-Angebot: Schwarz bietet an, Weiß nimmt an – beide sehen „Remis vereinbart.“
+  let remisOk = false;
+  // Flutter-Web legt Texte meist als aria-label ab, nicht als DOM-Text.
+  const sicht = (p, t) => p.locator(`[aria-label*="${t}"]`).or(p.getByText(t, { exact: true })).first();
+  try {
+    for (const p of [a, b]) {
+      await p.bringToFront();
+      const zurueck = p.getByRole('button', { name: /^Zurück$/ });
+      if (await zurueck.count()) await zurueck.first().click({ timeout: 10000 });
+      await p.waitForTimeout(800);
+    }
+    await schwarz.bringToFront();
+    await schwarz.getByRole('button', { name: 'Weitere Aktionen' }).click({ timeout: 10000 });
+    await schwarz.getByRole('menuitem', { name: 'Remis anbieten' })
+      .or(schwarz.getByRole('button', { name: 'Remis anbieten' })).first().click({ timeout: 10000 });
+    await weiss.bringToFront();
+    await sicht(weiss, 'Remis-Angebot').waitFor({ state: 'attached', timeout: 15000 });
+    await weiss.getByRole('button', { name: 'Annehmen' }).click({ timeout: 10000 });
+    for (const p of [weiss, schwarz]) {
+      await p.bringToFront();
+      await sicht(p, 'Remis vereinbart.').waitFor({ state: 'attached', timeout: 15000 });
+    }
+    log('Remis: angeboten (Schwarz), angenommen (Weiß), beide „Remis vereinbart.“');
+    remisOk = true;
+  } catch (e) {
+    log('Remis FEHLER', e.message.split('\n')[0]);
+  }
   await a.screenshot({ path: require('os').tmpdir() + '/hbc-duell-a.png' });
   await b.screenshot({ path: require('os').tmpdir() + '/hbc-duell-b.png' });
   log('Konsolenfehler:', fehler.length ? fehler.slice(0, 10) : 'keine');
-  if (ok !== zuege.length || fehler.length || !raumOk) process.exitCode = 1;
+  if (ok !== zuege.length || fehler.length || !raumOk || !remisOk) process.exitCode = 1;
   await browser.close();
 })().catch((e) => { console.error('ABBRUCH', e.message); process.exit(1); });

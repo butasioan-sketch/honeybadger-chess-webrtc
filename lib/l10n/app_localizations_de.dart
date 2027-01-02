@@ -873,4 +873,160 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Später';
+
+  @override
+  String get onlineWaitingPeer => 'Warte auf die App deines Gegenübers …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Bitte beide die App aktualisieren';
+
+  @override
+  String get onlineUpdateBothTitle => 'Verschiedene App-Versionen';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Die andere App hat eine ältere oder neuere Version. Damit keine falschen Züge entstehen, wird nicht gespielt. Bitte beide die App aktualisieren und neu verbinden.';
+
+  @override
+  String get onlineDesync =>
+      'Die beiden Bretter stimmen nicht mehr überein. Die Partie wurde beendet, damit keine falschen Züge entstehen.';
+
+  @override
+  String get onlineMoreActions => 'Weitere Aktionen';
+
+  @override
+  String get onlineOfferDraw => 'Remis anbieten';
+
+  @override
+  String get onlineDrawOfferPending => 'Remis angeboten – warte auf Antwort …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Remis-Angebot';
+
+  @override
+  String get onlineDrawOfferBody => 'Dein Gegenüber bietet Remis an. Annehmen?';
+
+  @override
+  String get onlineAccept => 'Annehmen';
+
+  @override
+  String get onlineDecline => 'Ablehnen';
+
+  @override
+  String get onlineDrawAgreed => 'Remis vereinbart.';
+
+  @override
+  String get onlineDrawDeclined => 'Dein Remis-Angebot wurde abgelehnt.';
+
+  @override
+  String get onlineRequestUndo => 'Zugrücknahme erbitten';
+
+  @override
+  String get onlineUndoPending => 'Zugrücknahme erbeten – warte auf Antwort …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Zugrücknahme';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Dein Gegenüber möchte seinen letzten Zug zurücknehmen. Einverstanden?';
+
+  @override
+  String get onlineUndoDone => 'Zug zurückgenommen.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Deine Bitte um Zugrücknahme wurde abgelehnt.';
+
+  @override
+  String get onlineOfferExpired => 'Das Angebot gilt nicht mehr.';
+
+  @override
+  String get promotionTitle => 'Umwandeln in …';
+
+  @override
+  String get aiColorChoice => 'Farbe wählen';
+
+  @override
+  String get aiColorWhite => 'Mit Weiß spielen';
+
+  @override
+  String get aiColorBlack => 'Mit Schwarz spielen';
+
+  @override
+  String get aiColorRandom => 'Farbe zufällig';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Du spielst Schwarz (unten) · Stufe: $level';
+  }
+
+  @override
+  String get shareCode => 'Code teilen';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece nach $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece schlägt auf $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: kurze Rochade';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: lange Rochade';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, Umwandlung in $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Schach!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Schachmatt.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Patt – Remis.';
+  }
+
+  @override
+  String get connHelpTitle => 'So verbindest du dich';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Eine Person lädt ein und schickt ihren Einladungscode an die andere, zum Beispiel über Teilen oder Kopieren.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Die andere Person tritt bei, fügt den Code ein und schickt den Antwort-Code zurück.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Die einladende Person fügt den Antwort-Code ein und verbindet.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Beide vergleichen den Sicherheitscode, am besten am Telefon oder persönlich. Nur wenn er gleich ist, bestätigen.';
+
+  @override
+  String get connHelpNetwork =>
+      'Gut zu wissen: Für den Verbindungsaufbau nutzt die App den STUN-Dienst von Google. Er sieht dabei eure IP-Adressen, aber nicht die Züge oder Nachrichten. In manchen Netzen (z. B. Firmen- oder Mobilfunknetzen) kommt keine Verbindung zustande; dann hilft oft ein anderes Netz, etwa WLAN statt Mobilfunk.';
+
+  @override
+  String get close => 'Schließen';
 }

@@ -874,4 +874,160 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Kasnije';
+
+  @override
+  String get onlineWaitingPeer => 'Čeka se aplikacija protivnika …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Oboje ažurirajte aplikaciju';
+
+  @override
+  String get onlineUpdateBothTitle => 'Različite verzije aplikacije';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Druga aplikacija ima stariju ili noviju verziju. Da ne bi došlo do pogrešnih poteza, partija se ne igra. Oboje ažurirajte aplikaciju i ponovno se povežite.';
+
+  @override
+  String get onlineDesync =>
+      'Dvije se ploče više ne podudaraju. Partija je prekinuta kako ne bi došlo do pogrešnih poteza.';
+
+  @override
+  String get onlineMoreActions => 'Više radnji';
+
+  @override
+  String get onlineOfferDraw => 'Ponudi remi';
+
+  @override
+  String get onlineDrawOfferPending => 'Remi ponuđen – čeka se odgovor …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Ponuda remija';
+
+  @override
+  String get onlineDrawOfferBody => 'Protivnik nudi remi. Prihvaćaš?';
+
+  @override
+  String get onlineAccept => 'Prihvati';
+
+  @override
+  String get onlineDecline => 'Odbij';
+
+  @override
+  String get onlineDrawAgreed => 'Dogovoren remi.';
+
+  @override
+  String get onlineDrawDeclined => 'Tvoja ponuda remija je odbijena.';
+
+  @override
+  String get onlineRequestUndo => 'Zatraži vraćanje poteza';
+
+  @override
+  String get onlineUndoPending => 'Zahtjev poslan – čeka se odgovor …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Vraćanje poteza';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Protivnik želi vratiti svoj posljednji potez. Slažeš li se?';
+
+  @override
+  String get onlineUndoDone => 'Potez je vraćen.';
+
+  @override
+  String get onlineUndoDeclined =>
+      'Tvoj zahtjev za vraćanje poteza je odbijen.';
+
+  @override
+  String get onlineOfferExpired => 'Ponuda više ne vrijedi.';
+
+  @override
+  String get promotionTitle => 'Promocija u …';
+
+  @override
+  String get aiColorChoice => 'Odaberi boju';
+
+  @override
+  String get aiColorWhite => 'Igraj bijelima';
+
+  @override
+  String get aiColorBlack => 'Igraj crnima';
+
+  @override
+  String get aiColorRandom => 'Nasumična boja';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Igraš crnima (dolje) · Razina: $level';
+  }
+
+  @override
+  String get shareCode => 'Podijeli kod';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece na $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece uzima na $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: mala rokada';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: velika rokada';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, promocija: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Šah!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Šah-mat.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Pat – remi.';
+  }
+
+  @override
+  String get connHelpTitle => 'Kako se povezati';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Jedna osoba poziva i šalje svoj kod pozivnice drugoj, na primjer putem Dijeli ili Kopiraj.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Druga osoba se pridružuje, lijepi kod i šalje natrag kod odgovora.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Osoba koja je pozvala lijepi kod odgovora i povezuje se.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Oboje usporedite sigurnosni kod, najbolje telefonom ili uživo. Potvrdite samo ako je isti.';
+
+  @override
+  String get connHelpNetwork =>
+      'Dobro je znati: za uspostavu veze aplikacija koristi uslugu STUN tvrtke Google. Ona pritom vidi vaše IP adrese, ali ne i poteze ni poruke. U nekim mrežama (npr. poslovnim ili mobilnim) veza se ne uspostavi; tada često pomaže druga mreža, primjerice Wi-Fi umjesto mobilne mreže.';
+
+  @override
+  String get close => 'Zatvori';
 }

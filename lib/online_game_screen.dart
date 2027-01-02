@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:convert';
 // Flutter 3.50 markiert flutter/material als veraltet (Nachfolger: Paket
 // material_ui). Umstieg erst als eigener PR, weil Plugins (flutter_webrtc,
 // qr_flutter) noch flutter/material nutzen.
@@ -12,11 +11,14 @@ import 'crypto_service.dart';
 import 'hbc_feedback.dart';
 import 'l10n/l10n.dart';
 import 'move_codec.dart';
+import 'online_protokoll.dart';
 import 'raum/raum_dienst.dart';
 import 'raum/raum_screen.dart';
 import 'raum/sichere_leitung.dart';
 import 'ui/hbc_theme.dart';
 import 'widgets/board_surface.dart';
+import 'widgets/umwandlung_dialog.dart';
+import 'zugansage.dart';
 
 /// Schach ueber die bereits verbundene, verschluesselte WebRTC-Leitung.
 /// Der Host spielt Weiss, der Gast Schwarz. Jeder Zug wird verschluesselt
@@ -44,7 +46,12 @@ class OnlineGameScreen extends StatefulWidget {
 }
 
 class _OnlineGameScreenState extends State<OnlineGameScreen> {
-  late ch.Chess _game;
+  /// Protokoll-Zustand (Version, Nummern, Angebote) samt Brett.
+  late final OnlinePartie _partie;
+  ch.Chess get _game => _partie.game;
+  Timer? _halloWecker;
+  DateTime _halloStart = DateTime.now();
+  bool _veraltetGezeigt = false;
   String? _selected;
   Set<String> _targets = {};
   String? _lastFrom;
@@ -56,7 +63,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
   @override
   void initState() {
     super.initState();
-    _game = ch.Chess();
+    _partie = OnlinePartie(amWhite: widget.amWhite);
     _loadBoardMode();
     // Ab hier läuft alles über die gesicherte Leitung (Warteschlange für
     // Ver-/Entschlüsseln): Schachzüge hier, Nachrichten/Dateien im Raum.
@@ -70,6 +77,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
       _raum.trennen();
       _endGame(tr.onlineDisconnectedReason(grund));
     };
+    _halloSenden();
     widget.channel.onDataChannelState = (state) {
       if (state == RTCDataChannelState.RTCDataChannelClosed ||
           state == RTCDataChannelState.RTCDataChannelClosing) {
@@ -93,17 +101,181 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     if (mounted) setState(() {});
   }
 
-  void _spielNachricht(Map<String, dynamic> m) {
-    final clear = jsonEncode(m);
-    if (isResignPayload(clear)) {
-      // Eine Aufgabe nach Spielende ist kein gueltiges Ereignis mehr
-      // (z.B. eine verspaetete/wiederholte Nachricht) - ignorieren.
-      if (_gameEnded || _game.game_over) return;
-      _endGame(tr.onlineOpponentResigned);
-      return;
+  /// Schickt `hallo` und wiederholt es alle 2 s, bis die Gegenseite
+  /// geantwortet hat; nach [halloFrist] gilt sie als alte App-Version.
+  void _halloSenden() {
+    _halloStart = DateTime.now();
+    _sendeSicher(_partie.hallo());
+    _halloWecker = Timer.periodic(const Duration(seconds: 2), (t) {
+      if (!mounted || _partie.status != PeerStatus.unbekannt) {
+        t.cancel();
+        return;
+      }
+      if (DateTime.now().difference(_halloStart) >= halloFrist) {
+        t.cancel();
+        _partie.fristAbgelaufen();
+        _zeigeVeraltet();
+        return;
+      }
+      _sendeSicher(_partie.hallo());
+    });
+  }
+
+  Future<void> _sendeSicher(Map<String, dynamic>? m) async {
+    if (m == null || !_peerConnected) return;
+    try {
+      await _leitung.sende(m);
+    } catch (_) {
+      _handleDisconnect();
     }
-    final move = decodeMovePayload(clear);
-    if (move != null) _applyRemoteMove(move.from, move.to, move.ply);
+  }
+
+  void _zeigeVeraltet() {
+    if (!mounted) return;
+    setState(() {});
+    if (_veraltetGezeigt || _gameEnded) return;
+    _veraltetGezeigt = true;
+    showDialog<void>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: Text(ctx.l10n.onlineUpdateBothTitle),
+        content: Text(ctx.l10n.onlineUpdateBothBody),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: Text(ctx.l10n.close),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _meldung(String text) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context)
+      ..hideCurrentSnackBar()
+      ..showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  void _spielNachricht(Map<String, dynamic> m) {
+    if (_gameEnded) return;
+    final e = _partie.empfange(m);
+    _sendeSicher(e.antwort);
+    switch (e.ereignis) {
+      case Ereignis.nichts:
+        return;
+      case Ereignis.peerBereit:
+        _halloWecker?.cancel();
+        if (mounted) setState(() {});
+      case Ereignis.peerVeraltet:
+        _zeigeVeraltet();
+      case Ereignis.abweichung:
+        _endGame(tr.onlineDesync);
+      case Ereignis.zugAngewendet:
+        _remoteZugAngewendet(e.zug!);
+      case Ereignis.gegnerAufgegeben:
+        _endGame(tr.onlineOpponentResigned);
+      case Ereignis.remisAngeboten:
+        setState(() {});
+        _frageGegenueber(
+          titel: tr.onlineDrawOfferTitle,
+          text: tr.onlineDrawOfferBody,
+          antworten: (ja) {
+            final antwort = _partie.remisAntworten(ja);
+            if (antwort == null) return _meldung(tr.onlineOfferExpired);
+            _sendeSicher(antwort);
+            if (ja) _endGame(tr.onlineDrawAgreed);
+          },
+        );
+      case Ereignis.remisAngenommen:
+        _endGame(tr.onlineDrawAgreed);
+      case Ereignis.remisAbgelehnt:
+        setState(() {});
+        _meldung(tr.onlineDrawDeclined);
+      case Ereignis.ruecknahmeErbeten:
+        setState(() {});
+        _frageGegenueber(
+          titel: tr.onlineUndoRequestTitle,
+          text: tr.onlineUndoRequestBody,
+          antworten: (ja) {
+            final antwort = _partie.ruecknahmeAntworten(ja);
+            if (antwort == null) return _meldung(tr.onlineOfferExpired);
+            _sendeSicher(antwort);
+            if (ja) _nachRuecknahme();
+          },
+        );
+      case Ereignis.ruecknahmeAngenommen:
+        _nachRuecknahme();
+      case Ereignis.ruecknahmeAbgelehnt:
+        setState(() {});
+        _meldung(tr.onlineUndoDeclined);
+    }
+  }
+
+  /// Frage des Gegenübers (Remis, Rücknahme): nur per Knopf zu beantworten,
+  /// damit keine Bitte unbeantwortet hängen bleibt.
+  void _frageGegenueber({
+    required String titel,
+    required String text,
+    required void Function(bool ja) antworten,
+  }) {
+    if (!mounted) return;
+    showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (ctx) => AlertDialog(
+        title: Text(titel),
+        content: Text(text),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: Text(ctx.l10n.onlineDecline),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text(ctx.l10n.onlineAccept),
+          ),
+        ],
+      ),
+    ).then((ja) {
+      if (!mounted || _gameEnded) return;
+      antworten(ja == true);
+      if (mounted) setState(() {});
+    });
+  }
+
+  void _nachRuecknahme() {
+    if (!mounted) return;
+    final verlauf = _game.history;
+    setState(() {
+      _selected = null;
+      _targets = {};
+      _lastFrom = verlauf.isEmpty ? null : verlauf.last.move.fromAlgebraic;
+      _lastTo = verlauf.isEmpty ? null : verlauf.last.move.toAlgebraic;
+    });
+    _meldung(tr.onlineUndoDone);
+  }
+
+  void _remisAnbieten() {
+    final m = _partie.remisAnbieten();
+    if (m == null) return;
+    _sendeSicher(m);
+    if (_partie.beendet) {
+      // Gegner hatte schon angeboten: das war die Annahme.
+      _endGame(tr.onlineDrawAgreed);
+    } else {
+      setState(() {});
+    }
+  }
+
+  void _ruecknahmeBitten() {
+    final m = _partie.ruecknahmeBitten();
+    if (m == null) return;
+    _sendeSicher(m);
+    setState(() {
+      _selected = null;
+      _targets = {};
+    });
   }
 
   void _raumOeffnen() {
@@ -114,6 +286,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
 
   @override
   void dispose() {
+    _halloWecker?.cancel();
     _spielAbo?.cancel();
     _raum.removeListener(_raumGeaendert);
     _raum.dispose();
@@ -158,10 +331,10 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
       ),
     );
     if (confirmed != true || _gameEnded) return;
-    if (_peerConnected) {
+    final m = _partie.aufgeben();
+    if (m != null && _peerConnected) {
       try {
-        final payload = encodeResignPayload();
-        await _leitung.sende(jsonDecode(payload) as Map<String, dynamic>);
+        await _leitung.sende(m);
       } catch (_) {
         // Wenn das Senden fehlschlaegt, trotzdem lokal beenden.
       }
@@ -172,10 +345,15 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
   void _endGame(String msg) {
     if (!mounted || _gameEnded) return;
     _gameEnded = true;
+    _partie.beendet = true;
+    _halloWecker?.cancel();
     HbcFeedback.gameEnd();
     setState(() {});
     showDialog<void>(
       context: context,
+      // Nur über „Zurück“ schließen: sonst bliebe ein gesperrtes Brett mit
+      // normaler Zuganzeige stehen.
+      barrierDismissible: false,
       builder: (ctx) => AlertDialog(
         title: Text(ctx.l10n.gameOverTitle),
         content: Text(msg),
@@ -197,10 +375,10 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     );
   }
 
-  bool get _myTurn => (_game.turn == ch.Chess.WHITE) == widget.amWhite;
+  bool get _myTurn => _partie.amZug;
 
   void _onSquareTap(String square) {
-    if (_game.game_over || !_myTurn || _gameEnded) return;
+    if (!_partie.darfZiehen || _gameEnded) return;
 
     if (_selected != null && _targets.contains(square)) {
       _makeLocalMove(_selected!, square);
@@ -225,11 +403,22 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
   }
 
   Future<void> _makeLocalMove(String from, String to) async {
-    final chosen = resolveMove(_game, from, to);
-    if (chosen == null) return;
-    final captured = chosen.captured != null;
-    _game.move(chosen);
-    captured ? HbcFeedback.capture() : HbcFeedback.move();
+    String? promo;
+    if (istUmwandlung(_game, from, to)) {
+      promo = await zeigeUmwandlungsDialog(context, weiss: widget.amWhite);
+      if (!mounted) return;
+      if (promo == null) {
+        setState(() {
+          _selected = null;
+          _targets = {};
+        });
+        return;
+      }
+    }
+    final r = _partie.zug(from, to, promo: promo);
+    if (r == null) return;
+    final chosen = r.zug;
+    chosen.captured != null ? HbcFeedback.capture() : HbcFeedback.move();
     if (_game.in_check) HbcFeedback.check();
     setState(() {
       _lastFrom = from;
@@ -237,10 +426,10 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
       _selected = null;
       _targets = {};
     });
+    sageZugAn(context, chosen, _game);
     // Zug verschluesselt an den Gegner schicken.
-    final payload = encodeMovePayload(from, to, _game.history.length);
     try {
-      await _leitung.sende(jsonDecode(payload) as Map<String, dynamic>);
+      await _leitung.sende(r.nachricht);
     } catch (_) {
       _handleDisconnect();
       return;
@@ -248,34 +437,17 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     _checkEnd();
   }
 
-  void _applyRemoteMove(String from, String to, int ply) {
-    if (!canAcceptRemoteMove(
-      game: _game,
-      amWhite: widget.amWhite,
-      gameEnded: _gameEnded,
-      ply: ply,
-    )) {
-      return;
-    }
-    // Zusaetzlich zur Zugrecht-Pruefung oben: die gezogene Figur muss dem
-    // Gegner gehoeren (Verteidigung in der Tiefe, falls die Turn-Logik
-    // irgendwo anders einmal falsch verdrahtet wird).
-    final opponentColor = widget.amWhite ? ch.Chess.BLACK : ch.Chess.WHITE;
-    final piece = _game.get(from);
-    if (piece == null || piece.color != opponentColor) return;
-    final chosen = resolveMove(_game, from, to);
-    if (chosen == null) return;
-    final captured = chosen.captured != null;
-    _game.move(chosen);
-    captured ? HbcFeedback.capture() : HbcFeedback.move();
+  void _remoteZugAngewendet(ch.Move zug) {
+    zug.captured != null ? HbcFeedback.capture() : HbcFeedback.move();
     if (_game.in_check) HbcFeedback.check();
     if (!mounted) return;
     setState(() {
-      _lastFrom = from;
-      _lastTo = to;
+      _lastFrom = zug.fromAlgebraic;
+      _lastTo = zug.toAlgebraic;
       _selected = null;
       _targets = {};
     });
+    sageZugAn(context, zug, _game);
     _checkEnd();
   }
 
@@ -294,6 +466,14 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
 
   String _status(AppLocalizations l) {
     if (!_peerConnected) return l.onlineStatusConnectionLost;
+    if (_partie.status == PeerStatus.veraltet) return l.onlineStatusUpdateBoth;
+    if (_partie.status == PeerStatus.unbekannt) return l.onlineWaitingPeer;
+    if (!_gameEnded && _partie.eigenesRemisAngebot != null) {
+      return l.onlineDrawOfferPending;
+    }
+    if (!_gameEnded && _partie.eigeneRuecknahmeBitte != null) {
+      return l.onlineUndoPending;
+    }
     if (_game.game_over) {
       if (_game.in_checkmate) return l.statusCheckmate;
       return l.statusDraw;
@@ -331,6 +511,25 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
             tooltip: l.onlineResign,
             icon: const Icon(Icons.flag),
             onPressed: (_gameEnded || _game.game_over) ? null : _resign,
+          ),
+          PopupMenuButton<String>(
+            key: const ValueKey('online_aktionen'),
+            tooltip: l.onlineMoreActions,
+            enabled: !_gameEnded && _partie.laeuft,
+            onSelected: (w) =>
+                w == 'remis' ? _remisAnbieten() : _ruecknahmeBitten(),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: 'remis',
+                enabled: _partie.kannRemisAnbieten(),
+                child: Text(l.onlineOfferDraw),
+              ),
+              PopupMenuItem(
+                value: 'ruecknahme',
+                enabled: _partie.kannRuecknahmeBitten(),
+                child: Text(l.onlineRequestUndo),
+              ),
+            ],
           ),
         ],
       ),

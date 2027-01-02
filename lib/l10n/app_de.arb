@@ -1148,5 +1148,231 @@
   "updateSpaeter": "Später",
   "@updateSpaeter": {
     "description": "Knopf im Update-Hinweis: bis zum nächsten App-Start nicht mehr fragen."
+  },
+  "onlineWaitingPeer": "Warte auf die App deines Gegenübers …",
+  "@onlineWaitingPeer": {
+    "description": "Statuszeile über dem Brett, solange die beiden Apps ihre Protokollversion abgleichen (wenige Sekunden). Kurz."
+  },
+  "onlineStatusUpdateBoth": "Bitte beide die App aktualisieren",
+  "@onlineStatusUpdateBoth": {
+    "description": "Statuszeile über dem Brett, wenn die andere App eine ältere oder neuere Version hat. Aufforderung an beide Spieler. Kurz."
+  },
+  "onlineUpdateBothTitle": "Verschiedene App-Versionen",
+  "@onlineUpdateBothTitle": {
+    "description": "Dialogtitel: die beiden Apps haben verschiedene Versionen. Kurz."
+  },
+  "onlineUpdateBothBody": "Die andere App hat eine ältere oder neuere Version. Damit keine falschen Züge entstehen, wird nicht gespielt. Bitte beide die App aktualisieren und neu verbinden.",
+  "@onlineUpdateBothBody": {
+    "description": "Dialogtext bei verschiedenen App-Versionen. Sachlich, ohne Schuldzuweisung."
+  },
+  "onlineDesync": "Die beiden Bretter stimmen nicht mehr überein. Die Partie wurde beendet, damit keine falschen Züge entstehen.",
+  "@onlineDesync": {
+    "description": "Meldung am Partieende, wenn der Stellungsabgleich zwischen beiden Geräten fehlschlägt."
+  },
+  "onlineMoreActions": "Weitere Aktionen",
+  "@onlineMoreActions": {
+    "description": "Tooltip des Menüknopfs (drei Punkte) in der Online-Partie. Kurz."
+  },
+  "onlineOfferDraw": "Remis anbieten",
+  "@onlineOfferDraw": {
+    "description": "Menüeintrag: dem Gegner ein Unentschieden (Remis) anbieten. Schach-Fachbegriff. Kurz."
+  },
+  "onlineDrawOfferPending": "Remis angeboten – warte auf Antwort …",
+  "@onlineDrawOfferPending": {
+    "description": "Statuszeile, nachdem man Remis angeboten hat. Kurz."
+  },
+  "onlineDrawOfferTitle": "Remis-Angebot",
+  "@onlineDrawOfferTitle": {
+    "description": "Dialogtitel: der Gegner bietet Remis an. Kurz."
+  },
+  "onlineDrawOfferBody": "Dein Gegenüber bietet Remis an. Annehmen?",
+  "@onlineDrawOfferBody": {
+    "description": "Dialogtext: der Gegner bietet ein Unentschieden an."
+  },
+  "onlineAccept": "Annehmen",
+  "@onlineAccept": {
+    "description": "Knopf im Dialog: Angebot oder Bitte annehmen. Kurz."
+  },
+  "onlineDecline": "Ablehnen",
+  "@onlineDecline": {
+    "description": "Knopf im Dialog: Angebot oder Bitte ablehnen. Kurz."
+  },
+  "onlineDrawAgreed": "Remis vereinbart.",
+  "@onlineDrawAgreed": {
+    "description": "Meldung am Partieende: beide haben sich auf Remis geeinigt."
+  },
+  "onlineDrawDeclined": "Dein Remis-Angebot wurde abgelehnt.",
+  "@onlineDrawDeclined": {
+    "description": "Kurze Meldung (Snackbar)."
+  },
+  "onlineRequestUndo": "Zugrücknahme erbitten",
+  "@onlineRequestUndo": {
+    "description": "Menüeintrag: den Gegner bitten, den eigenen letzten Zug zurücknehmen zu dürfen. Kurz."
+  },
+  "onlineUndoPending": "Zugrücknahme erbeten – warte auf Antwort …",
+  "@onlineUndoPending": {
+    "description": "Statuszeile, nachdem man um Zugrücknahme gebeten hat. Kurz."
+  },
+  "onlineUndoRequestTitle": "Zugrücknahme",
+  "@onlineUndoRequestTitle": {
+    "description": "Dialogtitel: der Gegner bittet um Zugrücknahme. Kurz."
+  },
+  "onlineUndoRequestBody": "Dein Gegenüber möchte seinen letzten Zug zurücknehmen. Einverstanden?",
+  "@onlineUndoRequestBody": {
+    "description": "Dialogtext: der Gegner bittet, seinen letzten Zug zurückzunehmen."
+  },
+  "onlineUndoDone": "Zug zurückgenommen.",
+  "@onlineUndoDone": {
+    "description": "Kurze Meldung (Snackbar) nach einer vereinbarten Zugrücknahme."
+  },
+  "onlineUndoDeclined": "Deine Bitte um Zugrücknahme wurde abgelehnt.",
+  "@onlineUndoDeclined": {
+    "description": "Kurze Meldung (Snackbar)."
+  },
+  "onlineOfferExpired": "Das Angebot gilt nicht mehr.",
+  "@onlineOfferExpired": {
+    "description": "Kurze Meldung (Snackbar), wenn ein Angebot inzwischen durch einen Zug ungültig wurde."
+  },
+  "promotionTitle": "Umwandeln in …",
+  "@promotionTitle": {
+    "description": "Dialogtitel bei der Bauernumwandlung: Auswahl Dame, Turm, Läufer oder Springer. Schach-Fachbegriff (promotion). Kurz."
+  },
+  "aiColorChoice": "Farbe wählen",
+  "@aiColorChoice": {
+    "description": "Tooltip des Menüs gegen den Computer: mit welcher Farbe man spielt. Kurz."
+  },
+  "aiColorWhite": "Mit Weiß spielen",
+  "@aiColorWhite": {
+    "description": "Menüeintrag: neue Partie, man spielt Weiß. Kurz."
+  },
+  "aiColorBlack": "Mit Schwarz spielen",
+  "@aiColorBlack": {
+    "description": "Menüeintrag: neue Partie, man spielt Schwarz. Kurz."
+  },
+  "aiColorRandom": "Farbe zufällig",
+  "@aiColorRandom": {
+    "description": "Menüeintrag: neue Partie, die Farbe wird ausgelost. Kurz."
+  },
+  "gameYouPlayBlack": "Du spielst Schwarz (unten) · Stufe: {level}",
+  "@gameYouPlayBlack": {
+    "description": "Fußzeile unter dem Brett gegen den Computer. {level} = Leicht/Mittel/Schwer.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "shareCode": "Code teilen",
+  "@shareCode": {
+    "description": "Knopf: den Einladungs- oder Antwort-Code über das Teilen-Menü des Geräts verschicken. Kurz."
+  },
+  "announceMove": "{piece} nach {square}",
+  "@announceMove": {
+    "description": "Bildschirmleser-Ansage eines Zuges. {piece} = z. B. „weißer Springer“ (aus pieceWhite/pieceBlack), {square} = Feld wie f3.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "announceCapture": "{piece} schlägt auf {square}",
+  "@announceCapture": {
+    "description": "Bildschirmleser-Ansage eines Schlagzuges. {piece} = z. B. „schwarze Dame“, {square} = Feld wie e4.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      },
+      "square": {
+        "type": "String"
+      }
+    }
+  },
+  "announceCastleShort": "{side}: kurze Rochade",
+  "@announceCastleShort": {
+    "description": "Bildschirmleser-Ansage. {side} = Weiß/Schwarz. Schach-Fachbegriff (kingside castling).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "announceCastleLong": "{side}: lange Rochade",
+  "@announceCastleLong": {
+    "description": "Bildschirmleser-Ansage. {side} = Weiß/Schwarz. Schach-Fachbegriff (queenside castling).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "announcePromotion": "{move}, Umwandlung in {piece}",
+  "@announcePromotion": {
+    "description": "Bildschirmleser-Ansage: Zug mit Bauernumwandlung. {move} = Zugansage, {piece} = z. B. „weißer Springer“.",
+    "placeholders": {
+      "move": {
+        "type": "String"
+      },
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "announceCheck": "{move}. Schach!",
+  "@announceCheck": {
+    "description": "Bildschirmleser-Ansage: der Zug gibt Schach. {move} = Zugansage.",
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "announceCheckmate": "{move}. Schachmatt.",
+  "@announceCheckmate": {
+    "description": "Bildschirmleser-Ansage: der Zug setzt matt. {move} = Zugansage.",
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "announceStalemate": "{move}. Patt – Remis.",
+  "@announceStalemate": {
+    "description": "Bildschirmleser-Ansage: nach dem Zug ist Patt (unentschieden). {move} = Zugansage.",
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "connHelpTitle": "So verbindest du dich",
+  "@connHelpTitle": {
+    "description": "Titel der Kurz-Hilfe zum Online-Verbinden und Tooltip des Hilfe-Knopfs. Kurz."
+  },
+  "connHelpStep1": "1. Eine Person lädt ein und schickt ihren Einladungscode an die andere, zum Beispiel über Teilen oder Kopieren.",
+  "@connHelpStep1": {
+    "description": "Kurz-Hilfe, Schritt 1 von 4. Nummer am Anfang behalten."
+  },
+  "connHelpStep2": "2. Die andere Person tritt bei, fügt den Code ein und schickt den Antwort-Code zurück.",
+  "@connHelpStep2": {
+    "description": "Kurz-Hilfe, Schritt 2 von 4. Nummer am Anfang behalten."
+  },
+  "connHelpStep3": "3. Die einladende Person fügt den Antwort-Code ein und verbindet.",
+  "@connHelpStep3": {
+    "description": "Kurz-Hilfe, Schritt 3 von 4. Nummer am Anfang behalten."
+  },
+  "connHelpStep4": "4. Beide vergleichen den Sicherheitscode, am besten am Telefon oder persönlich. Nur wenn er gleich ist, bestätigen.",
+  "@connHelpStep4": {
+    "description": "Kurz-Hilfe, Schritt 4 von 4. Nummer am Anfang behalten."
+  },
+  "connHelpNetwork": "Gut zu wissen: Für den Verbindungsaufbau nutzt die App den STUN-Dienst von Google. Er sieht dabei eure IP-Adressen, aber nicht die Züge oder Nachrichten. In manchen Netzen (z. B. Firmen- oder Mobilfunknetzen) kommt keine Verbindung zustande; dann hilft oft ein anderes Netz, etwa WLAN statt Mobilfunk.",
+  "@connHelpNetwork": {
+    "description": "Ehrlicher Hinweis in der Kurz-Hilfe. „STUN“ nicht übersetzen. Keine Versprechen wie „immer“ oder „100 %“ hinzufügen."
+  },
+  "close": "Schließen",
+  "@close": {
+    "description": "Knopf in Dialogen: schließen. Kurz."
   }
 }

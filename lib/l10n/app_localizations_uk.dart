@@ -873,4 +873,161 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get updateSpaeter => 'Пізніше';
+
+  @override
+  String get onlineWaitingPeer => 'Очікування застосунку суперника …';
+
+  @override
+  String get onlineStatusUpdateBoth => 'Обом потрібно оновити застосунок';
+
+  @override
+  String get onlineUpdateBothTitle => 'Різні версії застосунку';
+
+  @override
+  String get onlineUpdateBothBody =>
+      'Інший застосунок має старішу або новішу версію. Щоб не виникло хибних ходів, партія не розпочинається. Обом потрібно оновити застосунок і підключитися знову.';
+
+  @override
+  String get onlineDesync =>
+      'Дошки на двох пристроях більше не збігаються. Партію завершено, щоб не виникло хибних ходів.';
+
+  @override
+  String get onlineMoreActions => 'Інші дії';
+
+  @override
+  String get onlineOfferDraw => 'Запропонувати нічию';
+
+  @override
+  String get onlineDrawOfferPending =>
+      'Нічию запропоновано – чекаємо відповіді …';
+
+  @override
+  String get onlineDrawOfferTitle => 'Пропозиція нічиєї';
+
+  @override
+  String get onlineDrawOfferBody => 'Суперник пропонує нічию. Прийняти?';
+
+  @override
+  String get onlineAccept => 'Прийняти';
+
+  @override
+  String get onlineDecline => 'Відхилити';
+
+  @override
+  String get onlineDrawAgreed => 'Нічия за згодою.';
+
+  @override
+  String get onlineDrawDeclined => 'Вашу пропозицію нічиєї відхилено.';
+
+  @override
+  String get onlineRequestUndo => 'Попросити повернути хід';
+
+  @override
+  String get onlineUndoPending =>
+      'Запит на повернення ходу – чекаємо відповіді …';
+
+  @override
+  String get onlineUndoRequestTitle => 'Повернення ходу';
+
+  @override
+  String get onlineUndoRequestBody =>
+      'Суперник хоче повернути свій останній хід. Згодні?';
+
+  @override
+  String get onlineUndoDone => 'Хід скасовано.';
+
+  @override
+  String get onlineUndoDeclined => 'Ваше прохання повернути хід відхилено.';
+
+  @override
+  String get onlineOfferExpired => 'Пропозиція більше не діє.';
+
+  @override
+  String get promotionTitle => 'Перетворити на …';
+
+  @override
+  String get aiColorChoice => 'Вибрати колір';
+
+  @override
+  String get aiColorWhite => 'Грати білими';
+
+  @override
+  String get aiColorBlack => 'Грати чорними';
+
+  @override
+  String get aiColorRandom => 'Випадковий колір';
+
+  @override
+  String gameYouPlayBlack(String level) {
+    return 'Ви граєте чорними (внизу) · Рівень: $level';
+  }
+
+  @override
+  String get shareCode => 'Поділитися кодом';
+
+  @override
+  String announceMove(String piece, String square) {
+    return '$piece на $square';
+  }
+
+  @override
+  String announceCapture(String piece, String square) {
+    return '$piece б\'є на $square';
+  }
+
+  @override
+  String announceCastleShort(String side) {
+    return '$side: коротка рокіровка';
+  }
+
+  @override
+  String announceCastleLong(String side) {
+    return '$side: довга рокіровка';
+  }
+
+  @override
+  String announcePromotion(String move, String piece) {
+    return '$move, перетворення на фігуру: $piece';
+  }
+
+  @override
+  String announceCheck(String move) {
+    return '$move. Шах!';
+  }
+
+  @override
+  String announceCheckmate(String move) {
+    return '$move. Мат.';
+  }
+
+  @override
+  String announceStalemate(String move) {
+    return '$move. Пат – нічия.';
+  }
+
+  @override
+  String get connHelpTitle => 'Як підключитися';
+
+  @override
+  String get connHelpStep1 =>
+      '1. Одна людина запрошує й надсилає іншій свій код запрошення, наприклад через «Поділитися» або копіювання.';
+
+  @override
+  String get connHelpStep2 =>
+      '2. Інша людина приєднується, вставляє код і надсилає назад код відповіді.';
+
+  @override
+  String get connHelpStep3 =>
+      '3. Той, хто запросив, вставляє код відповіді й підключається.';
+
+  @override
+  String get connHelpStep4 =>
+      '4. Обоє порівнюють код безпеки, найкраще телефоном або особисто. Підтверджуйте, лише якщо він однаковий.';
+
+  @override
+  String get connHelpNetwork =>
+      'Варто знати: для встановлення з\'єднання застосунок використовує сервіс STUN від Google. Він бачить ваші IP-адреси, але не ходи й не повідомлення. У деяких мережах (наприклад, корпоративних або мобільних) з\'єднання не встановлюється; тоді часто допомагає інша мережа, наприклад Wi-Fi замість мобільного інтернету.';
+
+  @override
+  String get close => 'Закрити';
 }
