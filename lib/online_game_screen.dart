@@ -66,6 +66,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     _leitung.beiAbbruch = (grund) {
       if (!mounted) return;
       setState(() => _peerConnected = false);
+      _raum.trennen();
       _endGame('Verbindung getrennt: $grund.');
     };
     widget.channel.onDataChannelState = (state) {
@@ -133,6 +134,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
   void _handleDisconnect() {
     if (!mounted || _gameEnded) return;
     setState(() => _peerConnected = false);
+    _raum.trennen();
     _endGame('Verbindung zum Gegner verloren.');
   }
 
