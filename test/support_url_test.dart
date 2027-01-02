@@ -8,12 +8,14 @@ import 'package:honey_badger_chess/main.dart';
 import 'package:honey_badger_chess/support_url.dart';
 import 'package:honey_badger_chess/ui/hbc_theme.dart';
 
+import 'hilfe/l10n_app.dart';
+
 Future<void> _zeigeMenue(WidgetTester tester, String link) async {
   tester.view.physicalSize = const Size(400, 800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
+    hbcTestApp(
       theme: buildHbcTheme(),
       home: MainMenu(supportLink: link),
     ),
@@ -25,6 +27,11 @@ void main() {
     test('Platzhalter gilt als nicht gesetzt', () {
       expect(istSupportUrlGesetzt('https://ko-fi.com/DEIN-NAME-HIER'), isFalse);
       expect(istSupportUrlGesetzt(''), isFalse);
+    });
+
+    test('Release nutzt Jonnys PayPal.Me-Link', () {
+      expect(supportUrl, 'https://paypal.me/ioanbutas');
+      expect(istSupportUrlGesetzt(supportUrl), isTrue);
     });
 
     test('echte Adresse gilt als gesetzt', () {

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.0+1
+version: 1.0.0-beta+5
 
 environment:
   sdk: ^3.11.5
@@ -30,6 +30,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  intl: ^0.20.2
 
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
@@ -38,12 +41,16 @@ dependencies:
   flutter_webrtc: ^1.5.2
   cryptography: ^2.9.0
   shared_preferences: ^2.5.5
-  flutter_cube: ^0.1.1
-  vector_math: ^2.2.0
   meta: ^1.17.0
   qr_flutter: ^4.1.0
   share_plus: ^13.3.1
   url_launcher: ^6.3.3
+  audioplayers: ^6.8.1
+  file_picker: ^13.6.3
+  web: ^1.1.2
+  record: ^7.2.0
+  http: ^1.7.0
+  package_info_plus: ^10.2.2
 
 dev_dependencies:
   flutter_test:
@@ -90,6 +97,9 @@ flutter_native_splash:
 
 # The following section is specific to Flutter packages.
 flutter:
+  # Mehrsprachigkeit: flutter gen-l10n erzeugt lib/l10n/app_localizations*.dart
+  # aus den ARB-Dateien (Einstellungen in l10n.yaml).
+  generate: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in
@@ -97,11 +107,13 @@ flutter:
   uses-material-design: true
 
   assets:
-    - assets/brand/logo_1024.png
+    - assets/brand/muenze_400.webp
     - assets/brand/icon_foreground.png
     - docs/legal/PRIVACY.de.md
     - docs/legal/IMPRESSUM.md
     - assets/fonts/OFL.txt
+    - assets/sounds/
+    - assets/figuren/
 
   # Schachfiguren aus einer mitgelieferten Schrift (Teilmenge von Noto Sans
   # Symbols 2, OFL) - sonst laedt der Web-Build die Glyphen von

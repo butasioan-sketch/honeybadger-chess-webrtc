@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'board_mode_prefs.dart';
 import 'chess_ai.dart';
 import 'hbc_feedback.dart';
+import 'l10n/l10n.dart';
 import 'ui/hbc_theme.dart';
 import 'widgets/board_surface.dart';
 
@@ -176,24 +177,25 @@ class _GameScreenState extends State<GameScreen> {
 
   void _showResult() {
     HbcFeedback.gameEnd();
+    if (!mounted) return;
+    final l = context.l10n;
     String msg;
     if (_game.in_checkmate) {
-      final winner = _game.turn == ch.Chess.WHITE ? 'Schwarz' : 'Weiss';
-      msg = 'Schachmatt! $winner gewinnt.';
+      final winner = _game.turn == ch.Chess.WHITE ? l.sideBlack : l.sideWhite;
+      msg = l.checkmateWins(winner);
     } else if (_game.in_stalemate) {
-      msg = 'Patt - unentschieden.';
+      msg = l.resultStalemate;
     } else if (_game.in_threefold_repetition) {
-      msg = 'Remis durch Stellungswiederholung.';
+      msg = l.resultThreefold;
     } else if (_game.insufficient_material) {
-      msg = 'Remis - zu wenig Material.';
+      msg = l.resultInsufficientMaterial;
     } else {
-      msg = 'Unentschieden.';
+      msg = l.resultDraw;
     }
-    if (!mounted) return;
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Spiel beendet'),
+        title: Text(l.gameOverTitle),
         content: Text(msg),
         actions: [
           TextButton(
@@ -201,67 +203,67 @@ class _GameScreenState extends State<GameScreen> {
               Navigator.of(ctx).pop();
               _newGame();
             },
-            child: const Text('Neues Spiel'),
+            child: Text(l.newGame),
           ),
           TextButton(
             onPressed: () {
               Navigator.of(ctx).pop();
               Navigator.of(context).pop();
             },
-            child: const Text('Zum Menue'),
+            child: Text(l.backToMenu),
           ),
         ],
       ),
     );
   }
 
-  String _status() {
+  String _status(AppLocalizations l) {
     if (_game.game_over) {
-      if (_game.in_checkmate) return 'Schachmatt';
-      return 'Remis';
+      if (_game.in_checkmate) return l.statusCheckmate;
+      return l.statusDraw;
     }
-    if (_aiThinking) return 'Computer denkt ...';
-    final side = _game.turn == ch.Chess.WHITE ? 'Weiss' : 'Schwarz';
-    final check = _game.in_check ? '  -  Schach!' : '';
-    return '$side am Zug$check';
+    if (_aiThinking) return l.statusComputerThinking;
+    final side = _game.turn == ch.Chess.WHITE ? l.sideWhite : l.sideBlack;
+    return _game.in_check ? l.statusToMoveCheck(side) : l.statusToMove(side);
   }
 
-  String _difficultyLabel() {
-    if (_aiDepth == 1) return 'Leicht';
-    if (_aiDepth == 3) return 'Schwer';
-    return 'Mittel';
+  String _difficultyLabel(AppLocalizations l) {
+    if (_aiDepth == 1) return l.difficultyEasy;
+    if (_aiDepth == 3) return l.difficultyHard;
+    return l.difficultyMedium;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Honey Badger Chess'),
+        title: Text(l.appTitle),
         actions: [
           IconButton(
-            tooltip: _use3D ? 'Zu 2D wechseln' : 'Zu 3D wechseln',
+            tooltip: _use3D ? l.boardViewTop : l.boardViewTable,
             icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
             onPressed: _toggleBoardMode,
           ),
           if (widget.vsComputer)
             PopupMenuButton<int>(
-              tooltip: 'Schwierigkeit',
+              tooltip: l.difficulty,
               initialValue: _aiDepth,
               icon: const Icon(Icons.tune),
               onSelected: _setDifficulty,
-              itemBuilder: (_) => const [
-                PopupMenuItem(value: 1, child: Text('Leicht')),
-                PopupMenuItem(value: 2, child: Text('Mittel')),
-                PopupMenuItem(value: 3, child: Text('Schwer')),
+              itemBuilder: (_) => [
+                PopupMenuItem(value: 1, child: Text(l.difficultyEasy)),
+                PopupMenuItem(value: 2, child: Text(l.difficultyMedium)),
+                PopupMenuItem(value: 3, child: Text(l.difficultyHard)),
               ],
             ),
           IconButton(
-            tooltip: 'Zug zurueck',
+            tooltip: l.undoMove,
             icon: const Icon(Icons.undo),
             onPressed: _undo,
           ),
           IconButton(
-            tooltip: 'Neues Spiel',
+            tooltip: l.newGame,
             icon: const Icon(Icons.refresh),
             onPressed: _newGame,
           ),
@@ -274,7 +276,7 @@ class _GameScreenState extends State<GameScreen> {
             color: HbcColors.surface,
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Text(
-              _status(),
+              _status(l),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
@@ -308,9 +310,9 @@ class _GameScreenState extends State<GameScreen> {
             padding: const EdgeInsets.all(16),
             child: Text(
               widget.vsComputer
-                  ? 'Du spielst Weiss (unten)  -  Stufe: ${_difficultyLabel()}'
-                  : 'Lokales 2-Spieler-Spiel',
-              style: const TextStyle(color: HbcColors.inkMuted),
+                  ? l.gameYouPlayWhite(_difficultyLabel(l))
+                  : l.gameLocalTwoPlayer,
+              style: TextStyle(color: HbcColors.inkMuted),
             ),
           ),
         ],

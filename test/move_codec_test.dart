@@ -12,13 +12,13 @@ void main() {
       expect(move.toAlgebraic, 'e4');
     });
 
-    test('gibt null zurueck fuer ein leeres Feld', () {
+    test('gibt null zurück für ein leeres Feld', () {
       final game = ch.Chess();
       final move = resolveMove(game, 'e4', 'e5');
       expect(move, isNull);
     });
 
-    test('gibt null zurueck fuer ein illegales Ziel', () {
+    test('gibt null zurück für ein illegales Ziel', () {
       final game = ch.Chess();
       // Der Bauer auf e2 kann nicht nach e5 ziehen.
       final move = resolveMove(game, 'e2', 'e5');

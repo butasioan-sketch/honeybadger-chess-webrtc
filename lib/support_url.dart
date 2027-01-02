@@ -1,11 +1,11 @@
 /// Platzhalter-URL fuer den "Unterstuetzen"-Menuepunkt.
 ///
-/// Jonny ersetzt das vor dem Release durch die echte Ko-Fi-/PayPal-URL.
-/// Solange hier der Platzhalter steht, ist der Menuepunkt ausgeblendet
+/// Jonnys PayPal.Me-Link (freigegeben 01.01.2027, geprüft: Profil „Ioan Butas @ioanbutas“).
+/// Steht hier wieder der Platzhalter, ist der Menuepunkt ausgeblendet
 /// (siehe [istSupportUrlGesetzt]). Auch mit echter URL kopiert er nur den
 /// Link, oeffnet keinen Browser und verarbeitet keine Zahlung. Kein Abo, kein In-App-Kauf - siehe
 /// Leitplanken.
-const String supportUrl = 'https://ko-fi.com/DEIN-NAME-HIER';
+const String supportUrl = 'https://paypal.me/ioanbutas';
 
 /// Kennzeichen der Platzhalter-URL oben.
 const String supportUrlPlatzhalter = 'DEIN-NAME-HIER';

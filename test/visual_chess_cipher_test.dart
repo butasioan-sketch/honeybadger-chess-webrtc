@@ -5,7 +5,7 @@ const _pw = 'test-passwort'; // >= minPassphraseLength (8), fuer alle Tests
 
 void main() {
   group('encodeTextAsMoves / decodeMovesAsText', () {
-    test('Round-Trip liefert den urspruenglichen Text zurueck', () async {
+    test('Round-Trip liefert den urspruenglichen Text zurück', () async {
       const text = 'Der Honigdachs schlaegt um Mitternacht zu.';
       const passphrase = 'sehr-geheim-123';
       final moves = await encodeTextAsMoves(text, passphrase);
@@ -94,7 +94,7 @@ void main() {
     });
 
     test('decodeMovesAsText lehnt ein zu kurzes Passwort ab, bevor es '
-        'ueberhaupt Zuege verarbeitet', () async {
+        'ueberhaupt Züge verarbeitet', () async {
       // Eine leere Zugliste wuerde ohnehin einen Fehler werfen (siehe
       // oben) - hier zaehlt, dass die Passwortlaenge zuerst geprueft wird
       // und die Fehlermeldung entsprechend lautet.
@@ -123,7 +123,7 @@ void main() {
 
   group('Decode-Cap gegen ueberlange Zugliste (Audit S8)', () {
     test(
-      'mehr als maxCipherPlies Zuege werden ohne Verarbeitung abgelehnt',
+      'mehr als maxCipherPlies Züge werden ohne Verarbeitung abgelehnt',
       () async {
         final tooMany = List<String>.generate(
           maxCipherPlies + 1,

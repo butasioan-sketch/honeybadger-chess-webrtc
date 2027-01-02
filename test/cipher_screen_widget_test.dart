@@ -7,6 +7,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:honey_badger_chess/cipher_screen.dart';
 import 'package:honey_badger_chess/visual_chess_cipher.dart';
 
+import 'hilfe/l10n_app.dart';
+
 Future<void> _pumpUntil(
   WidgetTester tester,
   bool Function() condition, {
@@ -33,7 +35,7 @@ void main() {
   });
   testWidgets('CipherScreen: Verschluesseln in einem Tab, Entschluesseln im '
       'anderen liefert die urspruengliche Nachricht', (tester) async {
-    await tester.pumpWidget(const MaterialApp(home: CipherScreen()));
+    await tester.pumpWidget(hbcTestApp(home: CipherScreen()));
     await tester.pump();
 
     await tester.enterText(
@@ -80,7 +82,7 @@ void main() {
   testWidgets('CipherScreen: falsches Passwort zeigt Fehlermeldung', (
     tester,
   ) async {
-    await tester.pumpWidget(const MaterialApp(home: CipherScreen()));
+    await tester.pumpWidget(hbcTestApp(home: CipherScreen()));
     await tester.pump();
 
     await tester.enterText(
@@ -118,13 +120,13 @@ void main() {
     await _pumpUntil(
       tester,
       () => find
-          .text('Falsches Passwort oder beschaedigte Daten.')
+          .text('Falsches Passwort oder beschädigte Daten.')
           .evaluate()
           .isNotEmpty,
     );
 
     expect(
-      find.text('Falsches Passwort oder beschaedigte Daten.'),
+      find.text('Falsches Passwort oder beschädigte Daten.'),
       findsOneWidget,
     );
   });

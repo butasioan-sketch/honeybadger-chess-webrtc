@@ -12,6 +12,8 @@ import 'package:honey_badger_chess/teilen.dart';
 import 'package:honey_badger_chess/teilen_sheet.dart';
 import 'package:honey_badger_chess/ui/hbc_theme.dart';
 
+import 'hilfe/l10n_app.dart';
+
 /// Hell/Dunkel-Matrix eines QR-Codes, zum Vergleich zweier Codes.
 List<List<bool>> _matrix(QrCode qr) {
   final img = QrImage(qr);
@@ -98,7 +100,7 @@ void main() {
       );
 
       await tester.pumpWidget(
-        MaterialApp(
+        hbcTestApp(
           theme: buildHbcTheme(),
           home: Scaffold(
             body: TeilenSheet(
@@ -178,7 +180,7 @@ void main() {
       tester.view.devicePixelRatio = 1.0;
       addTearDown(tester.view.reset);
       await tester.pumpWidget(
-        MaterialApp(
+        hbcTestApp(
           home: Scaffold(
             body: TeilenSheet(
               oeffneUrl: (_) async => false,
@@ -207,6 +209,7 @@ void main() {
     await tester.pumpWidget(const HoneyBadgerChessApp());
     await tester.pump();
 
+    await tester.ensureVisible(find.text('Teilen'));
     await tester.tap(find.text('Teilen'));
     await tester.pumpAndSettle();
     expect(find.text('Honey Badger Chess teilen'), findsOneWidget);

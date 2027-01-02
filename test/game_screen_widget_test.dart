@@ -7,15 +7,15 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:honey_badger_chess/game_screen.dart';
 
+import 'hilfe/l10n_app.dart';
+
 void main() {
   setUp(() {
     SharedPreferences.setMockInitialValues({});
   });
 
   testWidgets('GameScreen baut ein 8x8-Brett ohne Fehler', (tester) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: GameScreen(vsComputer: false)),
-    );
+    await tester.pumpWidget(hbcTestApp(home: GameScreen(vsComputer: false)));
     await tester.pump();
     expect(tester.takeException(), isNull);
     for (final file in 'abcdefgh'.split('')) {
@@ -23,15 +23,13 @@ void main() {
         expect(find.byKey(ValueKey('square_$file$rank')), findsOneWidget);
       }
     }
-    expect(find.text('Weiss am Zug'), findsOneWidget);
+    expect(find.text('Weiß am Zug'), findsOneWidget);
   });
 
   testWidgets('Antippen von e2 dann e4 fuehrt den Zug aus (lokales Spiel)', (
     tester,
   ) async {
-    await tester.pumpWidget(
-      const MaterialApp(home: GameScreen(vsComputer: false)),
-    );
+    await tester.pumpWidget(hbcTestApp(home: GameScreen(vsComputer: false)));
     await tester.pump();
 
     await tester.tap(find.byKey(const ValueKey('square_e2')));

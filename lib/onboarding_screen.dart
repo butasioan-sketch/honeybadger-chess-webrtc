@@ -4,6 +4,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import 'l10n/l10n.dart';
 import 'onboarding_prefs.dart';
 import 'ui/hbc_theme.dart';
 
@@ -18,39 +19,30 @@ class _OnboardingStep {
   });
 }
 
-// Store-konform formuliert: keine Messenger-/Anonymitaets-Versprechen,
+// Store-konform formuliert: keine Anonymitaets-Versprechen,
 // keine "military-grade"-Marketingfloskeln - nur, was die App wirklich
-// tut. Schritt 2/3 sagen explizit "kein Messenger", damit niemand die App
-// mit falschen Erwartungen installiert.
-const _steps = [
+// tut (seit 01.01.2027 mit privatem Raum fuer Nachrichten/Dateien), damit niemand die App
+// mit falschen Erwartungen installiert. Texte in lib/l10n/app_de.arb.
+List<_OnboardingStep> _steps(AppLocalizations l) => [
   _OnboardingStep(
     icon: Icons.sports_esports,
-    title: 'Schach zuerst',
-    body:
-        'Lokal gegen den Computer oder einen Freund am selben Gerät - '
-        'klassisch in 2D oder mit einem echten 3D-Brett.',
+    title: l.onboarding1Title,
+    body: l.onboarding1Body,
   ),
   _OnboardingStep(
     icon: Icons.shield_outlined,
-    title: 'Optional: ein sicherer Kanal zu zweit',
-    body:
-        'Online-Partien laufen direkt zwischen zwei Geräten (WebRTC, '
-        'Ende-zu-Ende verschlüsselt) - kein Server, kein Konto. Ihr '
-        'tauscht einen Code aus und bestätigt einen kurzen '
-        'Sicherheitscode, bevor die Partie beginnt. Das ist kein '
-        'Messenger - nur eine Schachpartie mit einem sicheren Kanal '
-        'drumherum.',
+    title: l.onboarding2Title,
+    body: l.onboarding2Body,
   ),
   _OnboardingStep(
-    icon: Icons.extension_outlined,
-    title: 'Optional: der visuelle Cipher',
-    body:
-        'Eine Nachricht lässt sich mit einem Passwort in eine ganz '
-        'normale Schachpartie verwandeln - die Züge sind die Nachricht. '
-        'Auch das ist kein Messenger: du musst die Zugfolge selbst '
-        'weitergeben.',
+    icon: Icons.key_outlined,
+    title: l.onboarding3Title,
+    body: l.onboarding3Body,
   ),
 ];
+
+/// Anzahl der Einführungsseiten.
+const _stepCount = 3;
 
 /// Wird einmalig beim ersten Start gezeigt (siehe onboarding_prefs.dart).
 /// Baut kein neues Design-System auf - nutzt dieselben Obsidian/Gold-
@@ -79,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _next() {
-    if (_page == _steps.length - 1) {
+    if (_page == _stepCount - 1) {
       _finish();
       return;
     }
@@ -91,7 +83,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isLast = _page == _steps.length - 1;
+    final l = context.l10n;
+    final steps = _steps(l);
+    final isLast = _page == _stepCount - 1;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -100,8 +94,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               alignment: Alignment.topRight,
               child: TextButton(
                 onPressed: _finish,
-                child: const Text(
-                  'Überspringen',
+                child: Text(
+                  l.onboardingSkip,
                   style: TextStyle(color: HbcColors.inkMuted),
                 ),
               ),
@@ -109,10 +103,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _steps.length,
+                itemCount: steps.length,
                 onPageChanged: (i) => setState(() => _page = i),
                 itemBuilder: (context, i) {
-                  final step = _steps[i];
+                  final step = steps[i];
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 32,
@@ -121,8 +115,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        Icon(step.icon, size: 72, color: HbcColors.gold),
-                        const SizedBox(height: 28),
+                        _Bild(step: step, erstes: i == 0),
+                        const SizedBox(height: 32),
                         Text(
                           step.title,
                           textAlign: TextAlign.center,
@@ -135,7 +129,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                         Text(
                           step.body,
                           textAlign: TextAlign.center,
-                          style: const TextStyle(
+                          style: TextStyle(
                             fontSize: 15,
                             color: HbcColors.inkMuted,
                             height: 1.4,
@@ -149,7 +143,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_steps.length, (i) {
+              children: List.generate(steps.length, (i) {
                 final active = i == _page;
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
@@ -169,13 +163,54 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _next,
-                  child: Text(isLast ? 'Los geht\'s' : 'Weiter'),
+                  child: Text(isLast ? l.onboardingStart : l.onboardingNext),
                 ),
               ),
             ),
           ],
         ),
       ),
+    );
+  }
+}
+
+/// Bild eines Schritts: beim ersten die Logo-Münze, sonst ein Goldmedaillon
+/// mit Symbol – dieselbe Bildsprache wie das Hauptmenü.
+class _Bild extends StatelessWidget {
+  final _OnboardingStep step;
+  final bool erstes;
+
+  const _Bild({required this.step, required this.erstes});
+
+  @override
+  Widget build(BuildContext context) {
+    const schein = [
+      BoxShadow(color: Color(0x55D4AF37), blurRadius: 48, spreadRadius: 4),
+    ];
+    if (erstes) {
+      return Container(
+        width: 190,
+        height: 190,
+        decoration: const BoxDecoration(
+          shape: BoxShape.circle,
+          boxShadow: schein,
+        ),
+        child: Image.asset('assets/brand/muenze_400.webp', width: 190),
+      );
+    }
+    return Container(
+      width: 128,
+      height: 128,
+      decoration: const BoxDecoration(
+        shape: BoxShape.circle,
+        boxShadow: schein,
+        gradient: LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFF3D98B), Color(0xFFD4AF37), Color(0xFF8A6A1F)],
+        ),
+      ),
+      child: Icon(step.icon, size: 60, color: const Color(0xFF14110D)),
     );
   }
 }

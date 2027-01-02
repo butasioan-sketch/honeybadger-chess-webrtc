@@ -34,7 +34,7 @@ void main() {
   });
 
   for (final pfad in _rechtstexte) {
-    test('$pfad enthaelt keinen Geruest-Platzhalter', () {
+    test('$pfad enthält keinen Geruest-Platzhalter', () {
       final text = File(pfad).readAsStringSync();
       expect(text.trim(), isNotEmpty);
       expect(gefundenePlatzhalter(text), isEmpty, reason: pfad);

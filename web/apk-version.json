@@ -1,0 +1,9 @@
+{
+  "version": "1.0.0-beta",
+  "build": 4,
+  "apk": "https://github.com/butasioan-sketch/honeybadger-chess-webrtc/releases/download/v1.0.0-beta.4/HoneyBadgerChess.apk",
+  "apk_abi": {
+    "1": "https://github.com/butasioan-sketch/honeybadger-chess-webrtc/releases/download/v1.0.0-beta.4/HoneyBadgerChess-32bit.apk",
+    "4": "https://github.com/butasioan-sketch/honeybadger-chess-webrtc/releases/download/v1.0.0-beta.4/HoneyBadgerChess-x86_64.apk"
+  }
+}

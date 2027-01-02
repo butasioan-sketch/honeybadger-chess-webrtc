@@ -1,0 +1,1152 @@
+{
+  "@@locale": "de",
+  "onboardingSkip": "Überspringen",
+  "@onboardingSkip": {
+    "description": "Onboarding, Knopf oben rechts: Einführung überspringen. Kurz (max. ~14 Zeichen)."
+  },
+  "onboardingNext": "Weiter",
+  "@onboardingNext": {
+    "description": "Onboarding, Hauptknopf: nächste Seite. Kurz."
+  },
+  "onboardingStart": "Los geht's",
+  "@onboardingStart": {
+    "description": "Onboarding, Hauptknopf auf der letzten Seite: App starten. Kurz."
+  },
+  "onboarding1Title": "Schach mit Biss",
+  "@onboarding1Title": {
+    "description": "Onboarding Seite 1, Überschrift. Slogan der App (Honigdachs beißt). Max. ~25 Zeichen."
+  },
+  "onboarding1Body": "Gegen den Dachs (den Computer) oder zu zweit an einem Gerät – flach von oben oder als Tischansicht.",
+  "@onboarding1Body": {
+    "description": "Onboarding Seite 1, Text. „Dachs“ = der Computergegner (Honigdachs-Maskottchen). 1–2 Sätze."
+  },
+  "onboarding2Title": "Direkt von Gerät zu Gerät",
+  "@onboarding2Title": {
+    "description": "Onboarding Seite 2, Überschrift. Max. ~30 Zeichen."
+  },
+  "onboarding2Body": "Online-Partie und privater Raum laufen direkt zwischen zwei Geräten (WebRTC, Ende-zu-Ende verschlüsselt) – kein Server, kein Konto. Ihr tauscht einen Code aus und bestätigt einen kurzen Sicherheitscode. Dann gehen Züge, Nachrichten, Bilder, PDFs, Audio und Videos nur zwischen euch zweien hin und her.",
+  "@onboarding2Body": {
+    "description": "Onboarding Seite 2, Text. Keine Anonymitäts-Versprechen hinzufügen (Store-Regeln). „WebRTC“ nicht übersetzen."
+  },
+  "onboarding3Title": "Geheimbotschaft im Spiel",
+  "@onboarding3Title": {
+    "description": "Onboarding Seite 3, Überschrift. Max. ~30 Zeichen."
+  },
+  "onboarding3Body": "Eine Nachricht lässt sich mit einem Passwort in eine ganz normale Schachpartie verwandeln - die Züge sind die Nachricht. Auch das ist kein Messenger: du musst die Zugfolge selbst weitergeben.",
+  "@onboarding3Body": {
+    "description": "Onboarding Seite 3, Text. Du-Form (informell)."
+  },
+  "appTitle": "Honey Badger Chess",
+  "@appTitle": {
+    "description": "App-Name (Markenname). Normalerweise NICHT übersetzen."
+  },
+  "sideWhite": "Weiß",
+  "@sideWhite": {
+    "description": "Schach: Farbe/Partei Weiß (Spieler mit den hellen Figuren). Großgeschrieben als Nomen. Fachbegriff."
+  },
+  "sideBlack": "Schwarz",
+  "@sideBlack": {
+    "description": "Schach: Farbe/Partei Schwarz. Großgeschrieben als Nomen. Fachbegriff."
+  },
+  "newGame": "Neues Spiel",
+  "@newGame": {
+    "description": "Knopf/Tooltip: neue Partie beginnen. Kurz."
+  },
+  "backToMenu": "Zum Menü",
+  "@backToMenu": {
+    "description": "Knopf im Dialog am Spielende: zurück zur Startseite. Kurz."
+  },
+  "gameOverTitle": "Spiel beendet",
+  "@gameOverTitle": {
+    "description": "Dialog-Überschrift am Partieende. Kurz."
+  },
+  "checkmateWins": "Schachmatt! {winner} gewinnt.",
+  "@checkmateWins": {
+    "description": "Ergebnis-Text. Fachbegriff Schachmatt. {winner} ist „Weiß“ oder „Schwarz“ (sideWhite/sideBlack).",
+    "placeholders": {
+      "winner": {
+        "type": "String"
+      }
+    }
+  },
+  "resultStalemate": "Patt - unentschieden.",
+  "@resultStalemate": {
+    "description": "Ergebnis-Text: Patt. Fachbegriff."
+  },
+  "resultThreefold": "Remis durch Stellungswiederholung.",
+  "@resultThreefold": {
+    "description": "Ergebnis-Text. Fachbegriff (dreifache Stellungswiederholung)."
+  },
+  "resultInsufficientMaterial": "Remis - zu wenig Material.",
+  "@resultInsufficientMaterial": {
+    "description": "Ergebnis-Text. Fachbegriff."
+  },
+  "resultDraw": "Unentschieden.",
+  "@resultDraw": {
+    "description": "Ergebnis-Text allgemein."
+  },
+  "statusCheckmate": "Schachmatt",
+  "@statusCheckmate": {
+    "description": "Statuszeile über dem Brett. Fachbegriff. Kurz."
+  },
+  "statusDraw": "Remis",
+  "@statusDraw": {
+    "description": "Statuszeile über dem Brett: unentschieden. Fachbegriff. Kurz."
+  },
+  "statusComputerThinking": "Computer denkt ...",
+  "@statusComputerThinking": {
+    "description": "Statuszeile, während der Computer rechnet. Kurz."
+  },
+  "statusToMove": "{side} am Zug",
+  "@statusToMove": {
+    "description": "Statuszeile. {side} = „Weiß“/„Schwarz“.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "statusToMoveCheck": "{side} am Zug  -  Schach!",
+  "@statusToMoveCheck": {
+    "description": "Statuszeile, wenn die Partei im Schach steht. Fachbegriff Schach (check).",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "boardViewTop": "Draufsicht",
+  "@boardViewTop": {
+    "description": "Tooltip: Brett flach von oben zeigen (2D). Kurz."
+  },
+  "boardViewTable": "Tischansicht",
+  "@boardViewTable": {
+    "description": "Tooltip: Brett schräg wie auf einem Tisch zeigen (3D-Perspektive). Kurz."
+  },
+  "undoMove": "Zug zurück",
+  "@undoMove": {
+    "description": "Tooltip: letzten Zug zurücknehmen. Kurz."
+  },
+  "difficulty": "Schwierigkeit",
+  "@difficulty": {
+    "description": "Tooltip des Menüs für die Computerstärke. Kurz."
+  },
+  "difficultyEasy": "Leicht",
+  "@difficultyEasy": {
+    "description": "Computerstärke leicht. Ein Wort."
+  },
+  "difficultyMedium": "Mittel",
+  "@difficultyMedium": {
+    "description": "Computerstärke mittel. Ein Wort."
+  },
+  "difficultyHard": "Schwer",
+  "@difficultyHard": {
+    "description": "Computerstärke schwer. Ein Wort."
+  },
+  "gameYouPlayWhite": "Du spielst Weiß (unten) · Stufe: {level}",
+  "@gameYouPlayWhite": {
+    "description": "Fußzeile unter dem Brett gegen den Computer. {level} = Leicht/Mittel/Schwer.",
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "gameLocalTwoPlayer": "Lokales 2-Spieler-Spiel",
+  "@gameLocalTwoPlayer": {
+    "description": "Fußzeile unter dem Brett bei zwei Spielern an einem Gerät."
+  },
+  "pieceWhite": "{piece, select, king{weißer König} queen{weiße Dame} rook{weißer Turm} bishop{weißer Läufer} knight{weißer Springer} pawn{weißer Bauer} other{weiße Figur}}",
+  "@pieceWhite": {
+    "description": "Screenreader-Ansage einer weißen Schachfigur auf einem Feld, z. B. „e2, weißer Bauer“. ICU-select: die Schlüssel king/queen/rook/bishop/knight/pawn/other NICHT übersetzen, nur die Texte in den Klammern. Schach-Fachbegriffe (König, Dame, Turm, Läufer, Springer, Bauer). Adjektiv nach Grammatik der Sprache beugen. Kleinschreibung mitten im Satz.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "pieceBlack": "{piece, select, king{schwarzer König} queen{schwarze Dame} rook{schwarzer Turm} bishop{schwarzer Läufer} knight{schwarzer Springer} pawn{schwarzer Bauer} other{schwarze Figur}}",
+  "@pieceBlack": {
+    "description": "Screenreader-Ansage einer schwarzen Schachfigur, z. B. „d8, schwarze Dame“. ICU-select: Schlüssel king/queen/rook/bishop/knight/pawn/other NICHT übersetzen. Schach-Fachbegriffe.",
+    "placeholders": {
+      "piece": {
+        "type": "String"
+      }
+    }
+  },
+  "squareEmpty": "leer",
+  "@squareEmpty": {
+    "description": "Screenreader: das Feld ist leer, z. B. „e4, leer“. Ein Wort, klein."
+  },
+  "squareSelected": "ausgewählt",
+  "@squareSelected": {
+    "description": "Screenreader: diese Figur ist ausgewählt. Ein Wort, klein."
+  },
+  "squareMovePossible": "Zug möglich",
+  "@squareMovePossible": {
+    "description": "Screenreader: auf dieses Feld kann gezogen werden. Kurz."
+  },
+  "squareCapturePossible": "schlagen möglich",
+  "@squareCapturePossible": {
+    "description": "Screenreader: die Figur auf diesem Feld kann geschlagen werden. Schach-Fachbegriff schlagen (capture). Kurz."
+  },
+  "squareLastMove": "letzter Zug",
+  "@squareLastMove": {
+    "description": "Screenreader: Feld gehört zum letzten Zug. Kurz."
+  },
+  "listSeparator": ", ",
+  "@listSeparator": {
+    "description": "Trennzeichen zwischen Teilen einer Screenreader-Ansage („e2, weißer Bauer, ausgewählt“). Komma + Leerzeichen; z. B. Arabisch „، “, Chinesisch/Japanisch „、“. Leerzeichen am Ende beibehalten, wo üblich."
+  },
+  "boardRotateLeft": "Brett nach links drehen",
+  "@boardRotateLeft": {
+    "description": "Tooltip in der Tischansicht. Kurz."
+  },
+  "boardRotateReset": "Brett gerade stellen",
+  "@boardRotateReset": {
+    "description": "Tooltip: Drehung des Bretts zurücksetzen. Kurz."
+  },
+  "boardRotateRight": "Brett nach rechts drehen",
+  "@boardRotateRight": {
+    "description": "Tooltip in der Tischansicht. Kurz."
+  },
+  "cipherTitle": "Geheimbotschaft",
+  "@cipherTitle": {
+    "description": "Titel des Bildschirms, der Text als Schachpartie versteckt. Auch Name der Kachel auf der Startseite. Max. ~18 Zeichen."
+  },
+  "cipherHelpTooltip": "Was ist das?",
+  "@cipherHelpTooltip": {
+    "description": "Tooltip des Hilfe-Knopfs. Kurz."
+  },
+  "cipherTabEncode": "Verschlüsseln",
+  "@cipherTabEncode": {
+    "description": "Reiter (Tab). Ein Wort, max. ~14 Zeichen."
+  },
+  "cipherTabDecode": "Entschlüsseln",
+  "@cipherTabDecode": {
+    "description": "Reiter (Tab). Ein Wort, max. ~14 Zeichen."
+  },
+  "cipherHelpTitle": "Die Züge sind die Nachricht",
+  "@cipherHelpTitle": {
+    "description": "Überschrift im Hilfe-Fenster."
+  },
+  "cipherHelpBody1": "Das ist kein Messenger. Es gibt keine Server, keine Zustellung, keine Kontakte - nur eine Zugfolge, die du selbst kopierst und irgendwie an die andere Person bringst (Chat, E-Mail, Zettel, was auch immer ihr wollt). Wer die Zugfolge sieht, ohne das Passwort zu kennen, sieht nur eine ganz normale Schachpartie.",
+  "@cipherHelpBody1": {
+    "description": "Hilfe-Fenster, Absatz 1. Du-Form."
+  },
+  "cipherHelpBody2": "Kurze Nachrichten (grob bis ~200 Zeichen) sind am zuverlässigsten - der Zufallsweg durchs Schachbrett kann bei längeren Nachrichten vorzeitig in einem Matt/Patt enden und wird dann automatisch neu versucht.",
+  "@cipherHelpBody2": {
+    "description": "Hilfe-Fenster, Absatz 2. Matt/Patt = Schach-Fachbegriffe."
+  },
+  "cipherHelpWarning": "Passwort weg = Nachricht unwiederbringlich weg. Es gibt keine Wiederherstellung, keinen \"Passwort vergessen\"-Weg.",
+  "@cipherHelpWarning": {
+    "description": "Warnung (rot) im Hilfe-Fenster."
+  },
+  "cipherPasswordTooShort": "Passwort zu kurz (mind. {min} Zeichen).",
+  "@cipherPasswordTooShort": {
+    "description": "Fehlermeldung beim Verschlüsseln.",
+    "placeholders": {
+      "min": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherMovesCopied": "Zugfolge kopiert",
+  "@cipherMovesCopied": {
+    "description": "Kurze Meldung (Snackbar) nach dem Kopieren."
+  },
+  "cipherEncodeIntro": "Text mit Passwort verschlüsseln - das Ergebnis sieht wie eine ganz normale Schachpartie aus. Kurze Nachrichten (grob bis ~200 Zeichen) funktionieren am zuverlässigsten: der Zufallsweg durchs Schachbrett kann bei längeren Nachrichten vorzeitig in einem Matt/Patt enden.",
+  "@cipherEncodeIntro": {
+    "description": "Einleitungstext im Reiter Verschlüsseln."
+  },
+  "cipherMessageLabel": "Nachricht",
+  "@cipherMessageLabel": {
+    "description": "Beschriftung des Eingabefelds für den Geheimtext. Kurz."
+  },
+  "passwordLabel": "Passwort",
+  "@passwordLabel": {
+    "description": "Beschriftung eines Passwort-Eingabefelds. Kurz."
+  },
+  "cipherEncodeButton": "Verschlüsseln & als Schachpartie zeigen",
+  "@cipherEncodeButton": {
+    "description": "Hauptknopf im Reiter Verschlüsseln. Max. ~40 Zeichen."
+  },
+  "cipherHalfMoves": "{count, plural, =1{1 Halbzug} other{{count} Halbzüge}}",
+  "@cipherHalfMoves": {
+    "description": "Anzahl der erzeugten Halbzüge (ein Zug einer Seite; Schach-Fachbegriff „ply“).",
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherCopyMoves": "Zugfolge kopieren",
+  "@cipherCopyMoves": {
+    "description": "Knopf. Kurz."
+  },
+  "cipherPlayback": "Playback:",
+  "@cipherPlayback": {
+    "description": "Überschrift über dem Brett, das die Zugfolge abspielt. Kurz."
+  },
+  "cipherLengthOk": "{length} Zeichen - im zuverlässigen Bereich.",
+  "@cipherLengthOk": {
+    "description": "Live-Hinweis (grün) unter dem Nachrichtenfeld.",
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherLengthRisky": "{length} Zeichen - kann klappen, Retries werden wahrscheinlicher.",
+  "@cipherLengthRisky": {
+    "description": "Live-Hinweis (gold) unter dem Nachrichtenfeld.",
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherLengthTooLong": "{length} Zeichen - deutlich über dem empfohlenen Bereich.",
+  "@cipherLengthTooLong": {
+    "description": "Live-Hinweis (rot) unter dem Nachrichtenfeld.",
+    "placeholders": {
+      "length": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherNoValidMoves": "Keine gültigen Züge in der Eingabe gefunden.",
+  "@cipherNoValidMoves": {
+    "description": "Fehlermeldung beim Entschlüsseln."
+  },
+  "cipherDecodeIntro": "Zugfolge (aus dem Verschlüsseln-Tab) und Passwort einfügen, um die Nachricht zurückzubekommen.",
+  "@cipherDecodeIntro": {
+    "description": "Einleitungstext im Reiter Entschlüsseln."
+  },
+  "cipherPasteMovesLabel": "Zugfolge einfügen",
+  "@cipherPasteMovesLabel": {
+    "description": "Beschriftung des Eingabefelds für die Zugfolge."
+  },
+  "cipherDecodeButton": "Nachricht entschlüsseln",
+  "@cipherDecodeButton": {
+    "description": "Hauptknopf im Reiter Entschlüsseln."
+  },
+  "cipherDecodedMessage": "Entschlüsselte Nachricht:",
+  "@cipherDecodedMessage": {
+    "description": "Überschrift über dem Ergebnis."
+  },
+  "cipherMoveCounter": "Zug {ply} / {total}",
+  "@cipherMoveCounter": {
+    "description": "Zähler beim Abspielen: aktueller Halbzug von gesamt.",
+    "placeholders": {
+      "ply": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherPause": "Pause",
+  "@cipherPause": {
+    "description": "Tooltip: Abspielen anhalten. Kurz."
+  },
+  "cipherPlay": "Abspielen",
+  "@cipherPlay": {
+    "description": "Tooltip: Zugfolge abspielen. Kurz."
+  },
+  "cipherStopReset": "Stop & zurücksetzen",
+  "@cipherStopReset": {
+    "description": "Tooltip. Kurz."
+  },
+  "cipherSpeedFast": "Schnell",
+  "@cipherSpeedFast": {
+    "description": "Knopf: Abspielgeschwindigkeit schnell. Ein Wort."
+  },
+  "cipherSpeedNormal": "Normal",
+  "@cipherSpeedNormal": {
+    "description": "Knopf: Abspielgeschwindigkeit normal. Ein Wort."
+  },
+  "cipherErrorTooLong": "Nachricht zu lang für den visuellen Cipher (Limit: {limit} Halbzüge). Bitte kürzere Nachricht oder kürzeres Passwort verwenden.",
+  "@cipherErrorTooLong": {
+    "description": "Fehlermeldung Geheimbotschaft. „Cipher“ = Verschlüsselungsverfahren der App.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherErrorTerminal": "Der Cipher ist mitten in der Kodierung in eine Endstellung (Matt/Patt) geraten. Bitte Nachricht oder Passwort ändern.",
+  "@cipherErrorTerminal": {
+    "description": "Fehlermeldung Geheimbotschaft. Matt/Patt = Schach-Fachbegriffe."
+  },
+  "cipherErrorInvalidMove": "Ungültiger oder an dieser Stelle unmöglicher Zug in der Zugfolge: \"{move}\".",
+  "@cipherErrorInvalidMove": {
+    "description": "Fehlermeldung beim Entschlüsseln. {move} ist ein Zug wie e2e4.",
+    "placeholders": {
+      "move": {
+        "type": "String"
+      }
+    }
+  },
+  "cipherErrorUnknown": "Unbekannter Fehler bei der Cipher-Kodierung.",
+  "@cipherErrorUnknown": {
+    "description": "Fehlermeldung Geheimbotschaft."
+  },
+  "cipherErrorTooManyMoves": "Zu viele Züge für den visuellen Cipher (Limit: {limit} Halbzüge).",
+  "@cipherErrorTooManyMoves": {
+    "description": "Fehlermeldung beim Entschlüsseln.",
+    "placeholders": {
+      "limit": {
+        "type": "int"
+      }
+    }
+  },
+  "cipherErrorNoHeader": "Keine gültige Cipher-Zugfolge (Kopfdaten fehlen oder falsch).",
+  "@cipherErrorNoHeader": {
+    "description": "Fehlermeldung beim Entschlüsseln."
+  },
+  "cipherErrorCorrupt": "Beschädigte Cipher-Daten (Länge passt nicht zur Kopfangabe).",
+  "@cipherErrorCorrupt": {
+    "description": "Fehlermeldung beim Entschlüsseln."
+  },
+  "cipherErrorWrongPassword": "Falsches Passwort oder beschädigte Daten.",
+  "@cipherErrorWrongPassword": {
+    "description": "Fehlermeldung beim Entschlüsseln."
+  },
+  "connNotConnected": "Noch nicht verbunden",
+  "@connNotConnected": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connDisconnected": "Verbindung getrennt",
+  "@connDisconnected": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connChatFriend": "Freund:  {text}",
+  "@connChatFriend": {
+    "description": "Zeile im Test-Chat: Nachricht der anderen Person. Zwei Leerzeichen nach dem Doppelpunkt beibehalten.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "connChatMe": "Ich:  {text}",
+  "@connChatMe": {
+    "description": "Zeile im Test-Chat: eigene Nachricht.",
+    "placeholders": {
+      "text": {
+        "type": "String"
+      }
+    }
+  },
+  "connNotDecryptable": "[nicht entschlüsselbar]",
+  "@connNotDecryptable": {
+    "description": "Zeile im Test-Chat, wenn eine Nachricht nicht entschlüsselt werden konnte."
+  },
+  "connConnectedE2e": "Verbunden & Ende-zu-Ende verschlüsselt.",
+  "@connConnectedE2e": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connConnectedNoKey": "Verbunden (kein Schlüssel!).",
+  "@connConnectedNoKey": {
+    "description": "Statusfeld Online-Verbindung, Fehlerfall."
+  },
+  "connCreatingInvite": "Erstelle Einladung ...",
+  "@connCreatingInvite": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connInviteReady": "Einladungs-Code bereit. An Freund schicken.",
+  "@connInviteReady": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connConnecting": "Verbinde ...",
+  "@connConnecting": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connKeysExchanged": "Schlüssel ausgetauscht, verbinde ...",
+  "@connKeysExchanged": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connErrorAnswerInvalid": "Fehler: Antwort-Code ungültig",
+  "@connErrorAnswerInvalid": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connCreatingAnswer": "Erstelle Antwort ...",
+  "@connCreatingAnswer": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connAnswerReady": "Antwort-Code bereit. Zurück schicken.",
+  "@connAnswerReady": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "connErrorInviteInvalid": "Fehler: Einladungs-Code ungültig",
+  "@connErrorInviteInvalid": {
+    "description": "Statusfeld Online-Verbindung."
+  },
+  "codeCopied": "Code kopiert",
+  "@codeCopied": {
+    "description": "Kurze Meldung (Snackbar) nach dem Kopieren eines Codes."
+  },
+  "connAbortedMismatch": "Verbindung abgebrochen - Sicherheitscode stimmte nicht überein.",
+  "@connAbortedMismatch": {
+    "description": "Statusfeld, nachdem der Nutzer „Stimmt NICHT überein“ gewählt hat."
+  },
+  "connTitle": "Online verbinden (verschlüsselt)",
+  "@connTitle": {
+    "description": "Titel des Verbindungsbildschirms. Max. ~32 Zeichen."
+  },
+  "connStartChess": "SCHACH STARTEN",
+  "@connStartChess": {
+    "description": "Großer Knopf für den Gastgeber nach bestätigter Verbindung. In Großbuchstaben, wenn die Schrift das kennt."
+  },
+  "fingerprintCompareTitle": "Sicherheitscode vergleichen",
+  "@fingerprintCompareTitle": {
+    "description": "Überschrift des Kastens mit dem Sicherheitscode (Fingerprint gegen Mittelsmann-Angriffe)."
+  },
+  "fingerprintCompareBody": "Lies diesen Code deinem Freund vor - persönlich oder über einen anderen Kanal als den Einladungs-Code. Nur wenn beide Seiten denselben Code sehen, ist die Verbindung sicher vor einem Mittelsmann.",
+  "@fingerprintCompareBody": {
+    "description": "Erklärung zum Sicherheitscode. Du-Form."
+  },
+  "fingerprintNoMatch": "Stimmt NICHT überein",
+  "@fingerprintNoMatch": {
+    "description": "Knopf: Sicherheitscode stimmt nicht. „NICHT“ betont. Kurz."
+  },
+  "fingerprintMatch": "Stimmt überein",
+  "@fingerprintMatch": {
+    "description": "Knopf: Sicherheitscode stimmt. Kurz."
+  },
+  "connRoleIntro": "Einer lädt ein, der andere tritt bei. Die Schlüssel reisen im Code mit - ab dem Handschlag ist alles Ende-zu-Ende verschlüsselt.",
+  "@connRoleIntro": {
+    "description": "Einleitung Online-Verbindung."
+  },
+  "connInviteButton": "Einladen (Code erstellen)",
+  "@connInviteButton": {
+    "description": "Knopf. Max. ~30 Zeichen."
+  },
+  "connJoinButton": "Beitreten (Code eingeben)",
+  "@connJoinButton": {
+    "description": "Knopf. Max. ~30 Zeichen."
+  },
+  "copyCode": "Code kopieren",
+  "@copyCode": {
+    "description": "Knopf. Kurz."
+  },
+  "connCodeNetworkInfo": "Dieser Code enthält auch Netzwerk-Informationen (u.a. lokale IP-Adressen deines Geräts) und nutzt einen öffentlichen Google-STUN-Server (stun.l.google.com) für den Verbindungsaufbau - nicht nur den Schlüssel. Teile ihn nur mit der Person, mit der du wirklich spielen willst.",
+  "@connCodeNetworkInfo": {
+    "description": "Datenschutz-Hinweis unter dem Code. „STUN“ und die Adresse nicht übersetzen."
+  },
+  "connHostStep1": "1. Diesen Einladungs-Code an den Freund schicken:",
+  "@connHostStep1": {
+    "description": "Schritt 1 für den Gastgeber."
+  },
+  "connHostStep2": "2. Antwort-Code des Freundes hier einfügen:",
+  "@connHostStep2": {
+    "description": "Schritt 2 für den Gastgeber."
+  },
+  "connPasteAnswerHint": "Antwort-Code einfügen ...",
+  "@connPasteAnswerHint": {
+    "description": "Platzhalter im Eingabefeld."
+  },
+  "connConnectButton": "Verbinden",
+  "@connConnectButton": {
+    "description": "Knopf. Kurz."
+  },
+  "connGuestStep1": "1. Einladungs-Code des Freundes einfügen:",
+  "@connGuestStep1": {
+    "description": "Schritt 1 für den Gast."
+  },
+  "connPasteInviteHint": "Einladungs-Code einfügen ...",
+  "@connPasteInviteHint": {
+    "description": "Platzhalter im Eingabefeld."
+  },
+  "connCreateAnswerButton": "Antwort erstellen",
+  "@connCreateAnswerButton": {
+    "description": "Knopf. Kurz."
+  },
+  "connGuestStep2": "2. Diesen Antwort-Code zurück an den Freund schicken:",
+  "@connGuestStep2": {
+    "description": "Schritt 2 für den Gast."
+  },
+  "connTestChat": "Verschlüsselter Test-Chat:",
+  "@connTestChat": {
+    "description": "Überschrift des Test-Chats."
+  },
+  "messageHint": "Nachricht ...",
+  "@messageHint": {
+    "description": "Platzhalter im Nachrichtenfeld."
+  },
+  "send": "Senden",
+  "@send": {
+    "description": "Knopf: Nachricht senden. Kurz."
+  },
+  "connWireCiphertext": "Das ging WIRKLICH über die Leitung (Geheimtext):",
+  "@connWireCiphertext": {
+    "description": "Hinweis über dem verschlüsselten Rohtext."
+  },
+  "onlineDisconnectedReason": "Verbindung getrennt: {reason}.",
+  "@onlineDisconnectedReason": {
+    "description": "Dialog am Partieende. {reason} ist ein kurzer Grund aus der gesicherten Leitung (eigener Schlüssel).",
+    "placeholders": {
+      "reason": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineOpponentResigned": "Der Gegner hat aufgegeben - du gewinnst!",
+  "@onlineOpponentResigned": {
+    "description": "Dialog am Partieende. Schach-Fachbegriff aufgeben (resign)."
+  },
+  "onlineConnectionLost": "Verbindung zum Gegner verloren.",
+  "@onlineConnectionLost": {
+    "description": "Dialog am Partieende."
+  },
+  "onlineResignQuestion": "Aufgeben?",
+  "@onlineResignQuestion": {
+    "description": "Dialog-Überschrift. Schach-Fachbegriff aufgeben (resign)."
+  },
+  "onlineResignConfirm": "Willst du die Partie wirklich aufgeben?",
+  "@onlineResignConfirm": {
+    "description": "Dialog-Text. Du-Form."
+  },
+  "cancel": "Abbrechen",
+  "@cancel": {
+    "description": "Knopf in Dialogen: abbrechen. Kurz."
+  },
+  "onlineResign": "Aufgeben",
+  "@onlineResign": {
+    "description": "Knopf/Tooltip: Partie aufgeben. Schach-Fachbegriff (resign). Kurz."
+  },
+  "onlineYouResigned": "Du hast aufgegeben.",
+  "@onlineYouResigned": {
+    "description": "Dialog am Partieende."
+  },
+  "back": "Zurück",
+  "@back": {
+    "description": "Knopf: zurück. Kurz."
+  },
+  "onlineCheckmateWin": "Schachmatt - du gewinnst!",
+  "@onlineCheckmateWin": {
+    "description": "Dialog am Partieende. Fachbegriff."
+  },
+  "onlineCheckmateLose": "Schachmatt - du verlierst.",
+  "@onlineCheckmateLose": {
+    "description": "Dialog am Partieende. Fachbegriff."
+  },
+  "onlineDrawResult": "Remis.",
+  "@onlineDrawResult": {
+    "description": "Dialog am Partieende. Fachbegriff Remis."
+  },
+  "onlineStatusConnectionLost": "Verbindung verloren",
+  "@onlineStatusConnectionLost": {
+    "description": "Statuszeile über dem Brett."
+  },
+  "onlineYourTurn": "Du bist am Zug",
+  "@onlineYourTurn": {
+    "description": "Statuszeile über dem Brett. Kurz."
+  },
+  "onlineOpponentsTurn": "Gegner ist am Zug",
+  "@onlineOpponentsTurn": {
+    "description": "Statuszeile über dem Brett. Kurz."
+  },
+  "onlineYourTurnCheck": "Du bist am Zug  -  Schach!",
+  "@onlineYourTurnCheck": {
+    "description": "Statuszeile, man steht im Schach. Fachbegriff."
+  },
+  "onlineOpponentsTurnCheck": "Gegner ist am Zug  -  Schach!",
+  "@onlineOpponentsTurnCheck": {
+    "description": "Statuszeile, der Gegner steht im Schach. Fachbegriff."
+  },
+  "onlineTitle": "Online-Schach ({side})",
+  "@onlineTitle": {
+    "description": "Titel. {side} = eigene Farbe „Weiß“/„Schwarz“.",
+    "placeholders": {
+      "side": {
+        "type": "String"
+      }
+    }
+  },
+  "onlineRoomTooltip": "Privater Raum (Nachrichten & Dateien)",
+  "@onlineRoomTooltip": {
+    "description": "Tooltip des Knopfs zum privaten Raum."
+  },
+  "onlineFooter": "Verschlüsselte Partie - jeder Zug geht E2E über die Leitung.",
+  "@onlineFooter": {
+    "description": "Fußzeile unter dem Brett. E2E = Ende-zu-Ende."
+  },
+  "lineErrorFlood": "Gegenseite sendet zu viel auf einmal",
+  "@lineErrorFlood": {
+    "description": "Grund für Verbindungsabbruch; wird in „Verbindung getrennt: {reason}.“ eingesetzt, daher klein und ohne Punkt."
+  },
+  "lineErrorUndecryptable": "Nachricht nicht entschlüsselbar",
+  "@lineErrorUndecryptable": {
+    "description": "Grund für Verbindungsabbruch; klein, ohne Punkt (wird in einen Satz eingesetzt)."
+  },
+  "lineErrorSendFailed": "Senden fehlgeschlagen",
+  "@lineErrorSendFailed": {
+    "description": "Grund für Verbindungsabbruch; klein, ohne Punkt."
+  },
+  "roomErrorEvicted": "Aus dem Speicher entfernt (zu viele Dateien)",
+  "@roomErrorEvicted": {
+    "description": "Privater Raum: Fehlerzeile unter einer Datei."
+  },
+  "roomErrorMaxChars": "Höchstens {max} Zeichen.",
+  "@roomErrorMaxChars": {
+    "description": "Privater Raum: Nachricht zu lang.",
+    "placeholders": {
+      "max": {
+        "type": "int"
+      }
+    }
+  },
+  "roomErrorNotSent": "Nicht gesendet",
+  "@roomErrorNotSent": {
+    "description": "Privater Raum: Fehlerzeile unter einer Nachricht."
+  },
+  "roomErrorMaxFileSize": "Höchstens 100 MB pro Datei.",
+  "@roomErrorMaxFileSize": {
+    "description": "Privater Raum: Datei zu groß. „MB“ = Megabyte."
+  },
+  "roomErrorTooManyTransfers": "Gerade laufen zu viele Dateien – bitte warten, bis sie angekommen sind.",
+  "@roomErrorTooManyTransfers": {
+    "description": "Privater Raum: Hinweis."
+  },
+  "roomErrorTransferAborted": "Übertragung abgebrochen",
+  "@roomErrorTransferAborted": {
+    "description": "Privater Raum: Fehlerzeile unter einer Datei."
+  },
+  "roomErrorCancelled": "Abgebrochen",
+  "@roomErrorCancelled": {
+    "description": "Privater Raum: Fehlerzeile unter einer Datei (vom Nutzer abgebrochen)."
+  },
+  "roomErrorCancelledBySender": "Vom Absender abgebrochen",
+  "@roomErrorCancelledBySender": {
+    "description": "Privater Raum: Fehlerzeile unter einer Datei."
+  },
+  "roomErrorWrongOrder": "Teile in falscher Reihenfolge",
+  "@roomErrorWrongOrder": {
+    "description": "Privater Raum: Datei verworfen, Grund."
+  },
+  "roomErrorCorrupt": "Beschädigte Daten",
+  "@roomErrorCorrupt": {
+    "description": "Privater Raum: Datei verworfen, Grund."
+  },
+  "roomErrorWrongLength": "Teil hat falsche Länge",
+  "@roomErrorWrongLength": {
+    "description": "Privater Raum: Datei verworfen, Grund."
+  },
+  "roomErrorTornOff": "Übertragung abgerissen",
+  "@roomErrorTornOff": {
+    "description": "Privater Raum: Datei verworfen, Grund."
+  },
+  "roomErrorIncomplete": "Datei unvollständig",
+  "@roomErrorIncomplete": {
+    "description": "Privater Raum: Datei verworfen, Grund."
+  },
+  "roomErrorChecksum": "Prüfsumme falsch – Datei verworfen",
+  "@roomErrorChecksum": {
+    "description": "Privater Raum: Datei verworfen, Grund."
+  },
+  "voiceFileName": "Sprachnachricht-{time}",
+  "@voiceFileName": {
+    "description": "Dateiname einer Sprachnachricht ohne Endung. {time} = Uhrzeit als HHMMSS. Nur Zeichen, die in Dateinamen erlaubt sind (keine / \\ : * ? \" < > |).",
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "roomFriend": "Freund",
+  "@roomFriend": {
+    "description": "Privater Raum: Bezeichnung der anderen Person (Screenreader „Freund, 14:05: …“). Kurz, geschlechtsneutral, wenn die Sprache das kann."
+  },
+  "roomYou": "Du",
+  "@roomYou": {
+    "description": "Privater Raum: Bezeichnung für die eigene Nachricht (Screenreader „Du, 14:05: …“)."
+  },
+  "roomRecordingDiscarded": "Aufnahme verworfen.",
+  "@roomRecordingDiscarded": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomRecordingDiscardedOffline": "Verbindung weg – Aufnahme verworfen.",
+  "@roomRecordingDiscardedOffline": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomNoMicrophone": "Kein Mikrofon: Bitte den Zugriff auf das Mikrofon erlauben (Browser: Schloss-Symbol neben der Adresse).",
+  "@roomNoMicrophone": {
+    "description": "Privater Raum: Meldung, wenn das Mikrofon nicht erlaubt ist."
+  },
+  "roomRecordingTooShort": "Aufnahme zu kurz oder nicht lesbar – nichts gesendet.",
+  "@roomRecordingTooShort": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomVoiceNotSent": "Sprachnachricht nicht gesendet.",
+  "@roomVoiceNotSent": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomFileTooBig": "{name}: größer als 100 MB – nicht gesendet.",
+  "@roomFileTooBig": {
+    "description": "Privater Raum: Meldung. {name} = Dateiname.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
+  "roomFileNotSent": "Datei nicht gesendet.",
+  "@roomFileNotSent": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomFileUnreadable": "Datei konnte nicht gelesen werden.",
+  "@roomFileUnreadable": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomTitle": "Privater Raum",
+  "@roomTitle": {
+    "description": "Titel des privaten Raums (verschlüsselter Chat zwischen zwei Geräten). Max. ~20 Zeichen."
+  },
+  "roomSubtitle": "Ende-zu-Ende verschlüsselt · kein Server",
+  "@roomSubtitle": {
+    "description": "Untertitel des privaten Raums. Kurz."
+  },
+  "roomSaveFailed": "Speichern nicht möglich.",
+  "@roomSaveFailed": {
+    "description": "Privater Raum: kurze Meldung."
+  },
+  "roomEmptyTitle": "Nur ihr zwei",
+  "@roomEmptyTitle": {
+    "description": "Privater Raum, leer: Überschrift."
+  },
+  "roomEmptyBody": "Nachrichten, Bilder, Sprachaufnahmen, PDFs und Videos gehen direkt von Gerät zu Gerät – verschlüsselt, ohne Server, ohne Konto. Nichts wird irgendwo gespeichert: Schließt ihr den Raum, ist der Verlauf weg.",
+  "@roomEmptyBody": {
+    "description": "Privater Raum, leer: Erklärung. Ihr-Form (beide Personen)."
+  },
+  "roomSendFileTooltip": "Datei senden (Bild, PDF, Audio, Video …)",
+  "@roomSendFileTooltip": {
+    "description": "Tooltip Büroklammer-Knopf."
+  },
+  "roomMessageHint": "Nachricht",
+  "@roomMessageHint": {
+    "description": "Platzhalter im Eingabefeld des privaten Raums. Kurz."
+  },
+  "roomRecordVoiceTooltip": "Sprachnachricht aufnehmen",
+  "@roomRecordVoiceTooltip": {
+    "description": "Tooltip Mikrofon-Knopf."
+  },
+  "roomDiscardRecordingTooltip": "Aufnahme verwerfen",
+  "@roomDiscardRecordingTooltip": {
+    "description": "Tooltip Papierkorb während der Aufnahme."
+  },
+  "roomRecordingSemantics": "Aufnahme läuft, {minutes} Minuten {seconds} Sekunden",
+  "@roomRecordingSemantics": {
+    "description": "Screenreader-Ansage während der Aufnahme.",
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      },
+      "seconds": {
+        "type": "String"
+      }
+    }
+  },
+  "roomRecordingRemaining": "Noch {seconds} s",
+  "@roomRecordingRemaining": {
+    "description": "Restzeit der Aufnahme. s = Sekunden. Kurz.",
+    "placeholders": {
+      "seconds": {
+        "type": "int"
+      }
+    }
+  },
+  "roomRecordingRunning": "Aufnahme läuft …",
+  "@roomRecordingRunning": {
+    "description": "Anzeige während der Aufnahme. Kurz."
+  },
+  "roomSendVoiceTooltip": "Sprachnachricht senden",
+  "@roomSendVoiceTooltip": {
+    "description": "Tooltip."
+  },
+  "roomFileSemantics": "Datei {name}, {size}",
+  "@roomFileSemantics": {
+    "description": "Screenreader: eine Datei in der Nachrichtenliste. {size} z. B. „2.4 MB“.",
+    "placeholders": {
+      "name": {
+        "type": "String"
+      },
+      "size": {
+        "type": "String"
+      }
+    }
+  },
+  "roomDelivered": "angekommen",
+  "@roomDelivered": {
+    "description": "Status einer eigenen Nachricht (zwei Haken). Klein."
+  },
+  "roomSent": "gesendet",
+  "@roomSent": {
+    "description": "Status einer eigenen Nachricht (ein Haken). Klein."
+  },
+  "roomBubbleSemantics": "{sender}, {time}: {content}",
+  "@roomBubbleSemantics": {
+    "description": "Screenreader-Ansage einer Nachricht. {sender} = „Du“/„Freund“, {time} = Uhrzeit HH:MM, {content} = Text oder Dateiangabe. Reihenfolge darf angepasst werden.",
+    "placeholders": {
+      "sender": {
+        "type": "String"
+      },
+      "time": {
+        "type": "String"
+      },
+      "content": {
+        "type": "String"
+      }
+    }
+  },
+  "save": "Speichern",
+  "@save": {
+    "description": "Tooltip/Knopf: Datei speichern. Kurz."
+  },
+  "roomNoPreview": "Keine Vorschau (Bild zu groß oder unbekanntes Format) – zum Ansehen speichern.",
+  "@roomNoPreview": {
+    "description": "Privater Raum: statt Bildvorschau."
+  },
+  "roomImageCannotShow": "Bild kann hier nicht angezeigt werden",
+  "@roomImageCannotShow": {
+    "description": "Privater Raum: Bildfehler."
+  },
+  "shareMessage": "Honey Badger Chess - Schach gegen den Computer, zu zweit am Gerät oder online direkt von Gerät zu Gerät, ohne Konto:",
+  "@shareMessage": {
+    "description": "Text, der beim Teilen (WhatsApp usw.) vor den Link gestellt wird. Endet mit Doppelpunkt, danach folgt die Adresse."
+  },
+  "shareOpenFailed": "Konnte nicht geöffnet werden - Link kopieren geht.",
+  "@shareOpenFailed": {
+    "description": "Teilen: kurze Meldung."
+  },
+  "shareMenuUnavailable": "Teilen-Menü nicht verfügbar - Link kopieren geht.",
+  "@shareMenuUnavailable": {
+    "description": "Teilen: kurze Meldung."
+  },
+  "linkCopied": "Link kopiert",
+  "@linkCopied": {
+    "description": "Kurze Meldung nach dem Kopieren eines Links."
+  },
+  "shareTitle": "Honey Badger Chess teilen",
+  "@shareTitle": {
+    "description": "Überschrift im Teilen-Fenster."
+  },
+  "shareIntro": "Schick die App an Freunde - oder lass sie den QR-Code scannen. Erst wenn du tippst, öffnet sich die gewählte App.",
+  "@shareIntro": {
+    "description": "Teilen-Fenster: Einleitung. Du-Form."
+  },
+  "shareMoreApps": "Weitere Apps (Teilen-Menü)",
+  "@shareMoreApps": {
+    "description": "Knopf: System-Teilen-Menü öffnen."
+  },
+  "shareNoLinkApps": "Instagram, TikTok und Telegram haben keinen eigenen Teilen-Link. Sie erscheinen nur im Teilen-Menü, wenn sie auf dem Gerät installiert sind.",
+  "@shareNoLinkApps": {
+    "description": "Teilen-Fenster: Hinweis. App-Namen nicht übersetzen."
+  },
+  "copyLink": "Link kopieren",
+  "@copyLink": {
+    "description": "Knopf. Kurz."
+  },
+  "shareQrHint": "Mit der Handy-Kamera scannen, um die App zu öffnen.\nDer QR-Code entsteht auf deinem Gerät.",
+  "@shareQrHint": {
+    "description": "Teilen-Fenster: Text unter dem QR-Code, zwei Zeilen (\\n beibehalten)."
+  },
+  "qrCodeSemantics": "QR-Code: {data}",
+  "@qrCodeSemantics": {
+    "description": "Screenreader-Beschreibung des QR-Codes. {data} = Adresse.",
+    "placeholders": {
+      "data": {
+        "type": "String"
+      }
+    }
+  },
+  "getOnPhoneTitle": "Aufs Handy holen",
+  "@getOnPhoneTitle": {
+    "description": "Titel der Seite und Kachel auf der Startseite (nur im Web). Max. ~22 Zeichen."
+  },
+  "getOnPhoneHint": "Android-App oder als App auf dem iPhone",
+  "@getOnPhoneHint": {
+    "description": "Kurzbeschreibung unter der Kachel „Aufs Handy holen“. Max. ~45 Zeichen."
+  },
+  "androidDownload": "Android-App herunterladen",
+  "@androidDownload": {
+    "description": "Knopf."
+  },
+  "androidInstallHelp": "Datei öffnen, dann „Installieren“. Android fragt einmal, ob der Browser Apps installieren darf – das ist normal bei Apps außerhalb des Play Stores. Kein Konto, keine Werbung.",
+  "@androidInstallHelp": {
+    "description": "Anleitung Android. „Installieren“ = Beschriftung, die Android in dieser Sprache zeigt – passende Systembeschriftung verwenden."
+  },
+  "androidOld32bit": "Älteres Handy (32 Bit)? Diese Version nehmen",
+  "@androidOld32bit": {
+    "description": "Textknopf."
+  },
+  "allVersionsChecksums": "Alle Versionen + Prüfsummen (SHA-256)",
+  "@allVersionsChecksums": {
+    "description": "Textknopf."
+  },
+  "iosHeading": "iPhone & iPad",
+  "@iosHeading": {
+    "description": "Abschnittsüberschrift. Produktnamen nicht übersetzen."
+  },
+  "iosInstallHelp": "In Safari diese Seite öffnen → Teilen-Symbol (Quadrat mit Pfeil) → „Zum Home-Bildschirm“. Die App startet dann wie eine normale App, ohne Adressleiste.",
+  "@iosInstallHelp": {
+    "description": "Anleitung iPhone. „Zum Home-Bildschirm“ = iOS-Menüeintrag – die Beschriftung verwenden, die iOS in dieser Sprache zeigt."
+  },
+  "noDownloadHeading": "Ohne Download (jedes Handy)",
+  "@noDownloadHeading": {
+    "description": "Abschnittsüberschrift."
+  },
+  "noDownloadHelp": "Android/Chrome: Menü ⋮ → „App installieren“ oder „Zum Startbildschirm hinzufügen“.",
+  "@noDownloadHelp": {
+    "description": "Anleitung. Beschriftungen wie in Chrome in dieser Sprache."
+  },
+  "laptopToPhoneHeading": "Vom Laptop aufs Handy",
+  "@laptopToPhoneHeading": {
+    "description": "Abschnittsüberschrift."
+  },
+  "scanWithCamera": "Mit der Handy-Kamera scannen:",
+  "@scanWithCamera": {
+    "description": "Text über dem QR-Code."
+  },
+  "qrToAppAddress": "QR-Code zur App-Adresse {url}",
+  "@qrToAppAddress": {
+    "description": "Screenreader-Beschreibung.",
+    "placeholders": {
+      "url": {
+        "type": "String"
+      }
+    }
+  },
+  "legalTitle": "Rechtliches",
+  "@legalTitle": {
+    "description": "Titel der Seite und Kachel auf der Startseite (Datenschutz, Impressum, Lizenzen). Ein Wort, max. ~14 Zeichen (kleine Kachel)."
+  },
+  "legalPrivacy": "Datenschutz",
+  "@legalPrivacy": {
+    "description": "Eintrag: Datenschutzerklärung."
+  },
+  "legalImprint": "Impressum",
+  "@legalImprint": {
+    "description": "Eintrag: Anbieterkennzeichnung nach deutschem Recht. Das deutsche Wort „Impressum“ in Klammern beibehalten, wenn die Sprache keinen gleichwertigen Begriff hat."
+  },
+  "legalLicenses": "Open-Source-Lizenzen",
+  "@legalLicenses": {
+    "description": "Eintrag: Lizenzen der verwendeten Software."
+  },
+  "legalGermanBinding": "Dieser Text liegt nur auf Deutsch vor. Rechtlich verbindlich ist die deutsche Fassung.",
+  "@legalGermanBinding": {
+    "description": "Hinweis über Datenschutzerklärung und Impressum in allen Sprachen außer Deutsch (die Rechtstexte werden bewusst NICHT übersetzt). Sinngemäß exakt übersetzen."
+  },
+  "languageTitle": "Sprache",
+  "@languageTitle": {
+    "description": "Kachel auf der Startseite und Überschrift der Sprachwahl. Ein Wort, max. ~12 Zeichen (kleine Kachel)."
+  },
+  "languageDevice": "Gerätesprache",
+  "@languageDevice": {
+    "description": "Erster Eintrag der Sprachwahl: Sprache des Geräts übernehmen."
+  },
+  "languageSearchHint": "Sprache suchen …",
+  "@languageSearchHint": {
+    "description": "Platzhalter im Suchfeld der Sprachwahl."
+  },
+  "languageNoMatch": "Keine Sprache gefunden",
+  "@languageNoMatch": {
+    "description": "Sprachwahl: Suche ohne Treffer."
+  },
+  "supportTitle": "Honey Badger Chess unterstützen",
+  "@supportTitle": {
+    "description": "Überschrift im Spenden-Fenster."
+  },
+  "supportBody": "Die App ist kostenlos und ohne Werbung. Online-Partien laufen direkt zwischen den Geräten. Wer trotzdem etwas dalassen will, kann über PayPal freiwillig spenden:",
+  "@supportBody": {
+    "description": "Spenden-Fenster: Text. „PayPal“ nicht übersetzen. Keine Versprechen hinzufügen."
+  },
+  "copyFailedSelectLink": "Kopieren nicht möglich – bitte Link markieren",
+  "@copyFailedSelectLink": {
+    "description": "Kurze Meldung, wenn die Zwischenablage nicht geht."
+  },
+  "startVsBadger": "Gegen den Dachs",
+  "@startVsBadger": {
+    "description": "Startseite, große Wabe: gegen den Computer spielen. „Dachs“ = Honigdachs-Maskottchen. Max. ~18 Zeichen, notfalls zweizeilig."
+  },
+  "startVsBadgerHint": "Gegen den Computer · 3 Stärken",
+  "@startVsBadgerHint": {
+    "description": "Startseite: Kurzbeschreibung unter „Gegen den Dachs“. Max. ~35 Zeichen."
+  },
+  "startTwoPlayers": "Zu zweit",
+  "@startTwoPlayers": {
+    "description": "Startseite, große Wabe: zwei Personen an einem Gerät. Max. ~18 Zeichen."
+  },
+  "startTwoPlayersHint": "Ein Gerät, abwechselnd ziehen",
+  "@startTwoPlayersHint": {
+    "description": "Startseite: Kurzbeschreibung. Max. ~35 Zeichen."
+  },
+  "startOnline": "Online – direkt",
+  "@startOnline": {
+    "description": "Startseite, große Wabe: Online-Partie ohne Server. Max. ~18 Zeichen."
+  },
+  "startOnlineHint": "Ohne Server und Konto, Ende-zu-Ende verschlüsselt",
+  "@startOnlineHint": {
+    "description": "Startseite: Kurzbeschreibung. Max. ~50 Zeichen (zweizeilig)."
+  },
+  "startCipherHint": "Text als Schachpartie verstecken",
+  "@startCipherHint": {
+    "description": "Startseite: Kurzbeschreibung unter „Geheimbotschaft“. Max. ~35 Zeichen."
+  },
+  "startShare": "Teilen",
+  "@startShare": {
+    "description": "Kleine Kachel auf der Startseite. Ein Wort, max. ~12 Zeichen."
+  },
+  "startSupport": "Unterstützen",
+  "@startSupport": {
+    "description": "Kleine Kachel auf der Startseite: spenden. Ein Wort, max. ~12 Zeichen."
+  },
+  "themeDark": "Dunkel",
+  "@themeDark": {
+    "description": "Knopf/Kachel: zum dunklen Thema wechseln. Ein Wort, max. ~12 Zeichen."
+  },
+  "themeLight": "Hell",
+  "@themeLight": {
+    "description": "Knopf/Kachel: zum hellen Thema wechseln. Ein Wort, max. ~12 Zeichen."
+  },
+  "soundOn": "Klang an",
+  "@soundOn": {
+    "description": "Kleine Kachel: Töne sind an. Max. ~12 Zeichen."
+  },
+  "soundOff": "Klang aus",
+  "@soundOff": {
+    "description": "Kleine Kachel: Töne sind aus. Max. ~12 Zeichen."
+  },
+  "startTagline": "Schach mit Biss. Direkt von Gerät zu Gerät.",
+  "@startTagline": {
+    "description": "Slogan unter dem App-Namen auf der Startseite. Max. ~50 Zeichen."
+  },
+  "logoSemantics": "Logo: Honigdachs vor einem Schach-Springer",
+  "@logoSemantics": {
+    "description": "Screenreader-Beschreibung des Logos. Springer = Schachfigur (knight)."
+  },
+  "updateTitel": "Neue Version {version} verfügbar",
+  "@updateTitel": {
+    "description": "Titel des Hinweises, wenn eine neuere Android-APK bereitsteht. {version} = Versionsname, z. B. 1.0.0-beta.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0-beta"
+      }
+    }
+  },
+  "updateText": "Der Browser lädt die Datei herunter. Öffne sie danach und tippe auf „Installieren“.",
+  "@updateText": {
+    "description": "Erklärung im Update-Hinweis: Der Browser lädt die APK, danach tippt man in Android auf den Knopf „Installieren“ (Android-Systemtext)."
+  },
+  "updateJetzt": "Jetzt aktualisieren",
+  "@updateJetzt": {
+    "description": "Knopf im Update-Hinweis: öffnet die neue APK im Browser."
+  },
+  "updateSpaeter": "Später",
+  "@updateSpaeter": {
+    "description": "Knopf im Update-Hinweis: bis zum nächsten App-Start nicht mehr fragen."
+  }
+}
