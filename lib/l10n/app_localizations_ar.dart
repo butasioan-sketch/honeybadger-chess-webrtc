@@ -852,4 +852,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get logoSemantics => 'الشعار: غرير العسل أمام حصان الشطرنج';
+
+  @override
+  String updateTitel(String version) {
+    return 'إصدار جديد متاح: $version';
+  }
+
+  @override
+  String get updateText =>
+      'يُنزّل المتصفح الملف. بعد ذلك افتحه واضغط على «تثبيت».';
+
+  @override
+  String get updateJetzt => 'حدِّث الآن';
+
+  @override
+  String get updateSpaeter => 'لاحقًا';
 }

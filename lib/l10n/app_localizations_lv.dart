@@ -855,4 +855,19 @@ class AppLocalizationsLv extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logotips: medus āpsis šaha zirga priekšā';
+
+  @override
+  String updateTitel(String version) {
+    return 'Pieejama jauna versija $version';
+  }
+
+  @override
+  String get updateText =>
+      'Pārlūks lejupielādē failu. Pēc tam atveriet to un pieskarieties “Instalēt”.';
+
+  @override
+  String get updateJetzt => 'Atjaunināt tagad';
+
+  @override
+  String get updateSpaeter => 'Vēlāk';
 }

@@ -857,4 +857,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: medojed před šachovým jezdcem';
+
+  @override
+  String updateTitel(String version) {
+    return 'Je dostupná nová verze $version';
+  }
+
+  @override
+  String get updateText =>
+      'Prohlížeč stáhne soubor. Potom ho otevři a klepni na „Instalovat“.';
+
+  @override
+  String get updateJetzt => 'Aktualizovat teď';
+
+  @override
+  String get updateSpaeter => 'Později';
 }

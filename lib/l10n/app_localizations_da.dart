@@ -852,4 +852,19 @@ class AppLocalizationsDa extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: honninggrævling foran en skakspringer';
+
+  @override
+  String updateTitel(String version) {
+    return 'Ny version $version tilgængelig';
+  }
+
+  @override
+  String get updateText =>
+      'Browseren downloader filen. Åbn den derefter, og tryk på »Installer«.';
+
+  @override
+  String get updateJetzt => 'Opdater nu';
+
+  @override
+  String get updateSpaeter => 'Senere';
 }

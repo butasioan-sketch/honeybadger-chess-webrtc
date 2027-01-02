@@ -861,4 +861,19 @@ class AppLocalizationsLt extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logotipas: medaus barsukas prieš šachmatų žirgą';
+
+  @override
+  String updateTitel(String version) {
+    return 'Yra nauja versija $version';
+  }
+
+  @override
+  String get updateText =>
+      'Naršyklė atsisiunčia failą. Tada jį atidarykite ir bakstelėkite „Įdiegti“.';
+
+  @override
+  String get updateJetzt => 'Atnaujinti dabar';
+
+  @override
+  String get updateSpaeter => 'Vėliau';
 }

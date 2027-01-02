@@ -866,4 +866,19 @@ class AppLocalizationsGa extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Lógó: broc meala os comhair ridire fichille';
+
+  @override
+  String updateTitel(String version) {
+    return 'Leagan nua ar fáil: $version';
+  }
+
+  @override
+  String get updateText =>
+      'Íoslódálann an brabhsálaí an comhad. Ansin oscail é agus tapáil “Suiteáil”.';
+
+  @override
+  String get updateJetzt => 'Nuashonraigh anois';
+
+  @override
+  String get updateSpaeter => 'Níos déanaí';
 }

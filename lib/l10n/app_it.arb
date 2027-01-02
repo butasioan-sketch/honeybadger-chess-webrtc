@@ -242,5 +242,9 @@
   "soundOn": "Audio sì",
   "soundOff": "Audio no",
   "startTagline": "Scacchi che mordono. Da dispositivo a dispositivo.",
-  "logoSemantics": "Logo: tasso del miele davanti a un cavallo degli scacchi"
+  "logoSemantics": "Logo: tasso del miele davanti a un cavallo degli scacchi",
+  "updateTitel": "Nuova versione {version} disponibile",
+  "updateText": "Il browser scarica il file. Poi aprilo e tocca «Installa».",
+  "updateJetzt": "Aggiorna ora",
+  "updateSpaeter": "Più tardi"
 }

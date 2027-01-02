@@ -858,4 +858,19 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get logoSemantics =>
       'Logo : ratel (blaireau à miel) devant un cavalier d\'échecs';
+
+  @override
+  String updateTitel(String version) {
+    return 'Nouvelle version $version disponible';
+  }
+
+  @override
+  String get updateText =>
+      'Le navigateur télécharge le fichier. Ouvre-le ensuite et touche « Installer ».';
+
+  @override
+  String get updateJetzt => 'Mettre à jour maintenant';
+
+  @override
+  String get updateSpaeter => 'Plus tard';
 }

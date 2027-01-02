@@ -242,5 +242,9 @@
   "soundOn": "Bunyi hidup",
   "soundOff": "Bunyi mati",
   "startTagline": "Catur yang menggigit. Terus dari peranti ke peranti.",
-  "logoSemantics": "Logo: bagar madu di hadapan kuda catur"
+  "logoSemantics": "Logo: bagar madu di hadapan kuda catur",
+  "updateTitel": "Versi baharu {version} tersedia",
+  "updateText": "Pelayar memuat turun fail. Kemudian buka fail itu dan ketik “Pasang”.",
+  "updateJetzt": "Kemas kini sekarang",
+  "updateSpaeter": "Nanti"
 }

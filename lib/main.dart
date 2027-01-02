@@ -21,6 +21,7 @@ import 'sprachwahl_sheet.dart';
 import 'support_url.dart';
 import 'teilen_sheet.dart';
 import 'ui/hbc_theme.dart';
+import 'update/update_hinweis.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -65,7 +66,9 @@ class HoneyBadgerChessApp extends StatelessWidget {
         // (widgets/chess_board_view.dart).
         builder: (context, child) {
           setzeAktuelleSprache(AppLocalizations.of(context));
-          return child ?? const SizedBox.shrink();
+          // Android-APK: beim Start und beim Zurückkehren prüfen, ob eine
+          // neuere Version bereitsteht (lib/update/update_pruefung.dart).
+          return UpdateWaechter(child: child ?? const SizedBox.shrink());
         },
         home: const _StartupGate(),
       ),

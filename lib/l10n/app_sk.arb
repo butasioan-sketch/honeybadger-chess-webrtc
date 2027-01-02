@@ -242,5 +242,9 @@
   "soundOn": "Zvuk zap.",
   "soundOff": "Zvuk vyp.",
   "startTagline": "Šach s uhryznutím. Zo zariadenia do zariadenia.",
-  "logoSemantics": "Logo: medojed pred šachovým jazdcom"
+  "logoSemantics": "Logo: medojed pred šachovým jazdcom",
+  "updateTitel": "Je dostupná nová verzia {version}",
+  "updateText": "Prehliadač stiahne súbor. Potom ho otvor a ťukni na „Inštalovať“.",
+  "updateJetzt": "Aktualizovať teraz",
+  "updateSpaeter": "Neskôr"
 }

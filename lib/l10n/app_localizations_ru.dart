@@ -856,4 +856,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Логотип: медоед на фоне шахматного коня';
+
+  @override
+  String updateTitel(String version) {
+    return 'Доступна новая версия $version';
+  }
+
+  @override
+  String get updateText =>
+      'Браузер скачает файл. Затем откройте его и нажмите «Установить».';
+
+  @override
+  String get updateJetzt => 'Обновить сейчас';
+
+  @override
+  String get updateSpaeter => 'Позже';
 }

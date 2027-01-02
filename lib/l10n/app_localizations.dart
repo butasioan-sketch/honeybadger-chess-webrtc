@@ -1637,6 +1637,30 @@ abstract class AppLocalizations {
   /// In de, this message translates to:
   /// **'Logo: Honigdachs vor einem Schach-Springer'**
   String get logoSemantics;
+
+  /// Titel des Hinweises, wenn eine neuere Android-APK bereitsteht. {version} = Versionsname, z. B. 1.0.0-beta.
+  ///
+  /// In de, this message translates to:
+  /// **'Neue Version {version} verfügbar'**
+  String updateTitel(String version);
+
+  /// Erklärung im Update-Hinweis: Der Browser lädt die APK, danach tippt man in Android auf den Knopf „Installieren“ (Android-Systemtext).
+  ///
+  /// In de, this message translates to:
+  /// **'Der Browser lädt die Datei herunter. Öffne sie danach und tippe auf „Installieren“.'**
+  String get updateText;
+
+  /// Knopf im Update-Hinweis: öffnet die neue APK im Browser.
+  ///
+  /// In de, this message translates to:
+  /// **'Jetzt aktualisieren'**
+  String get updateJetzt;
+
+  /// Knopf im Update-Hinweis: bis zum nächsten App-Start nicht mehr fragen.
+  ///
+  /// In de, this message translates to:
+  /// **'Später'**
+  String get updateSpaeter;
 }
 
 class _AppLocalizationsDelegate

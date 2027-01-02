@@ -242,5 +242,9 @@
   "soundOn": "Bật âm",
   "soundOff": "Tắt âm",
   "startTagline": "Cờ vua có răng. Trực tiếp giữa hai thiết bị.",
-  "logoSemantics": "Logo: lửng mật trước quân mã cờ vua"
+  "logoSemantics": "Logo: lửng mật trước quân mã cờ vua",
+  "updateTitel": "Đã có phiên bản mới {version}",
+  "updateText": "Trình duyệt sẽ tải tệp xuống. Sau đó mở tệp và chạm vào “Cài đặt”.",
+  "updateJetzt": "Cập nhật ngay",
+  "updateSpaeter": "Để sau"
 }

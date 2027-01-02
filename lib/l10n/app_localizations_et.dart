@@ -851,4 +851,19 @@ class AppLocalizationsEt extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: meemäger maleratsu ees';
+
+  @override
+  String updateTitel(String version) {
+    return 'Uus versioon $version on saadaval';
+  }
+
+  @override
+  String get updateText =>
+      'Brauser laadib faili alla. Seejärel ava see ja puuduta „Installi“.';
+
+  @override
+  String get updateJetzt => 'Uuenda kohe';
+
+  @override
+  String get updateSpaeter => 'Hiljem';
 }

@@ -846,4 +846,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get logoSemantics => 'לוגו: גירית דבש לפני פרש שחמט';
+
+  @override
+  String updateTitel(String version) {
+    return 'גרסה חדשה זמינה: $version';
+  }
+
+  @override
+  String get updateText =>
+      'הדפדפן מוריד את הקובץ. לאחר מכן יש לפתוח אותו ולהקיש על ״התקנה״.';
+
+  @override
+  String get updateJetzt => 'לעדכן עכשיו';
+
+  @override
+  String get updateSpaeter => 'אחר כך';
 }

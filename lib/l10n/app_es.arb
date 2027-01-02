@@ -242,5 +242,9 @@
   "soundOn": "Sonido sí",
   "soundOff": "Sonido no",
   "startTagline": "Ajedrez con mordida. De dispositivo a dispositivo.",
-  "logoSemantics": "Logo: ratel (tejón de la miel) delante de un caballo de ajedrez"
+  "logoSemantics": "Logo: ratel (tejón de la miel) delante de un caballo de ajedrez",
+  "updateTitel": "Nueva versión {version} disponible",
+  "updateText": "El navegador descarga el archivo. Después ábrelo y toca «Instalar».",
+  "updateJetzt": "Actualizar ahora",
+  "updateSpaeter": "Más tarde"
 }

@@ -835,4 +835,18 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get logoSemantics => 'ロゴ：チェスのナイトの前にいるラーテル';
+
+  @override
+  String updateTitel(String version) {
+    return '新しいバージョン $version があります';
+  }
+
+  @override
+  String get updateText => 'ブラウザがファイルをダウンロードします。その後ファイルを開いて「インストール」をタップしてください。';
+
+  @override
+  String get updateJetzt => '今すぐ更新';
+
+  @override
+  String get updateSpaeter => '後で';
 }

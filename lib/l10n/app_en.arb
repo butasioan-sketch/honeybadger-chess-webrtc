@@ -242,5 +242,9 @@
   "soundOn": "Sound on",
   "soundOff": "Sound off",
   "startTagline": "Chess with bite. Straight from device to device.",
-  "logoSemantics": "Logo: honey badger in front of a chess knight"
+  "logoSemantics": "Logo: honey badger in front of a chess knight",
+  "updateTitel": "New version {version} available",
+  "updateText": "Your browser downloads the file. Then open it and tap “Install”.",
+  "updateJetzt": "Update now",
+  "updateSpaeter": "Later"
 }

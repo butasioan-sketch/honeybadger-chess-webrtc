@@ -860,4 +860,19 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get logoSemantics =>
       'Logo: tasso del miele davanti a un cavallo degli scacchi';
+
+  @override
+  String updateTitel(String version) {
+    return 'Nuova versione $version disponibile';
+  }
+
+  @override
+  String get updateText =>
+      'Il browser scarica il file. Poi aprilo e tocca «Installa».';
+
+  @override
+  String get updateJetzt => 'Aggiorna ora';
+
+  @override
+  String get updateSpaeter => 'Più tardi';
 }

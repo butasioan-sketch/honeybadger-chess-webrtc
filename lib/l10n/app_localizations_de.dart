@@ -858,4 +858,19 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: Honigdachs vor einem Schach-Springer';
+
+  @override
+  String updateTitel(String version) {
+    return 'Neue Version $version verfügbar';
+  }
+
+  @override
+  String get updateText =>
+      'Der Browser lädt die Datei herunter. Öffne sie danach und tippe auf „Installieren“.';
+
+  @override
+  String get updateJetzt => 'Jetzt aktualisieren';
+
+  @override
+  String get updateSpaeter => 'Später';
 }

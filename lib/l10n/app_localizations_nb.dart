@@ -853,4 +853,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: honninggrevling foran en sjakkspringer';
+
+  @override
+  String updateTitel(String version) {
+    return 'Ny versjon $version tilgjengelig';
+  }
+
+  @override
+  String get updateText =>
+      'Nettleseren laster ned filen. Åpne den deretter og trykk på «Installer».';
+
+  @override
+  String get updateJetzt => 'Oppdater nå';
+
+  @override
+  String get updateSpaeter => 'Senere';
 }

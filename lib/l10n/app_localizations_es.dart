@@ -863,4 +863,19 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get logoSemantics =>
       'Logo: ratel (tejón de la miel) delante de un caballo de ajedrez';
+
+  @override
+  String updateTitel(String version) {
+    return 'Nueva versión $version disponible';
+  }
+
+  @override
+  String get updateText =>
+      'El navegador descarga el archivo. Después ábrelo y toca «Instalar».';
+
+  @override
+  String get updateJetzt => 'Actualizar ahora';
+
+  @override
+  String get updateSpaeter => 'Más tarde';
 }

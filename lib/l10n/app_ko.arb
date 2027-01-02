@@ -242,5 +242,9 @@
   "soundOn": "소리 켬",
   "soundOff": "소리 끔",
   "startTagline": "한 입 무는 체스. 기기에서 기기로 바로.",
-  "logoSemantics": "로고: 체스 나이트 앞의 벌꿀오소리"
+  "logoSemantics": "로고: 체스 나이트 앞의 벌꿀오소리",
+  "updateTitel": "새 버전 사용 가능: {version}",
+  "updateText": "브라우저가 파일을 내려받아요. 그다음 파일을 열고 '설치'를 탭하세요.",
+  "updateJetzt": "지금 업데이트",
+  "updateSpaeter": "나중에"
 }

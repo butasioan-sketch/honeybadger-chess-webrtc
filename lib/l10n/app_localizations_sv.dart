@@ -857,4 +857,19 @@ class AppLocalizationsSv extends AppLocalizations {
   @override
   String get logoSemantics =>
       'Logotyp: honungsgrävling framför en schackspringare';
+
+  @override
+  String updateTitel(String version) {
+    return 'Ny version $version tillgänglig';
+  }
+
+  @override
+  String get updateText =>
+      'Webbläsaren laddar ner filen. Öppna den sedan och tryck på ”Installera”.';
+
+  @override
+  String get updateJetzt => 'Uppdatera nu';
+
+  @override
+  String get updateSpaeter => 'Senare';
 }

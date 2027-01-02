@@ -856,4 +856,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get logoSemantics => 'लोगो: शतरंज के घोड़े के सामने हनी बैजर (बिज्जू)';
+
+  @override
+  String updateTitel(String version) {
+    return 'नया संस्करण $version उपलब्ध है';
+  }
+
+  @override
+  String get updateText =>
+      'ब्राउज़र फ़ाइल डाउनलोड करेगा। फिर उसे खोलें और “इंस्टॉल करें” पर टैप करें।';
+
+  @override
+  String get updateJetzt => 'अभी अपडेट करें';
+
+  @override
+  String get updateSpaeter => 'बाद में';
 }

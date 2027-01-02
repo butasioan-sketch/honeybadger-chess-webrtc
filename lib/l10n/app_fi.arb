@@ -242,5 +242,9 @@
   "soundOn": "Ääni päällä",
   "soundOff": "Ääni pois",
   "startTagline": "Shakkia purevasti. Suoraan laitteelta laitteelle.",
-  "logoSemantics": "Logo: mesimäyrä shakin ratsun edessä"
+  "logoSemantics": "Logo: mesimäyrä shakin ratsun edessä",
+  "updateTitel": "Uusi versio {version} saatavilla",
+  "updateText": "Selain lataa tiedoston. Avaa se sitten ja napauta ”Asenna”.",
+  "updateJetzt": "Päivitä nyt",
+  "updateSpaeter": "Myöhemmin"
 }

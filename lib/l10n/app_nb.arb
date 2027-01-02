@@ -242,5 +242,9 @@
   "soundOn": "Lyd på",
   "soundOff": "Lyd av",
   "startTagline": "Sjakk med bitt. Direkte fra enhet til enhet.",
-  "logoSemantics": "Logo: honninggrevling foran en sjakkspringer"
+  "logoSemantics": "Logo: honninggrevling foran en sjakkspringer",
+  "updateTitel": "Ny versjon {version} tilgjengelig",
+  "updateText": "Nettleseren laster ned filen. Åpne den deretter og trykk på «Installer».",
+  "updateJetzt": "Oppdater nå",
+  "updateSpaeter": "Senere"
 }

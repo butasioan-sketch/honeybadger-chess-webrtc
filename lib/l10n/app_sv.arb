@@ -242,5 +242,9 @@
   "soundOn": "Ljud på",
   "soundOff": "Ljud av",
   "startTagline": "Schack med bett. Direkt från enhet till enhet.",
-  "logoSemantics": "Logotyp: honungsgrävling framför en schackspringare"
+  "logoSemantics": "Logotyp: honungsgrävling framför en schackspringare",
+  "updateTitel": "Ny version {version} tillgänglig",
+  "updateText": "Webbläsaren laddar ner filen. Öppna den sedan och tryck på ”Installera”.",
+  "updateJetzt": "Uppdatera nu",
+  "updateSpaeter": "Senare"
 }

@@ -242,5 +242,9 @@
   "soundOn": "Som ligado",
   "soundOff": "Som desligado",
   "startTagline": "Xadrez com mordida. De aparelho para aparelho.",
-  "logoSemantics": "Logo: texugo-do-mel diante de um cavalo de xadrez"
+  "logoSemantics": "Logo: texugo-do-mel diante de um cavalo de xadrez",
+  "updateTitel": "Nova versão {version} disponível",
+  "updateText": "O navegador baixa o arquivo. Depois abra-o e toque em “Instalar”.",
+  "updateJetzt": "Atualizar agora",
+  "updateSpaeter": "Mais tarde"
 }
