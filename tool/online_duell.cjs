@@ -163,6 +163,8 @@ async function bereit(page, name) {
   }
   // Remis-Angebot: Schwarz bietet an, Weiß nimmt an – beide sehen „Remis vereinbart.“
   let remisOk = false;
+  // Flutter-Web legt Texte meist als aria-label ab, nicht als DOM-Text.
+  const sicht = (p, t) => p.locator(`[aria-label*="${t}"]`).or(p.getByText(t, { exact: true })).first();
   try {
     for (const p of [a, b]) {
       await p.bringToFront();
@@ -172,13 +174,14 @@ async function bereit(page, name) {
     }
     await schwarz.bringToFront();
     await schwarz.getByRole('button', { name: 'Weitere Aktionen' }).click({ timeout: 10000 });
-    await schwarz.getByText('Remis anbieten').click({ timeout: 10000 });
+    await schwarz.getByRole('menuitem', { name: 'Remis anbieten' })
+      .or(schwarz.getByRole('button', { name: 'Remis anbieten' })).first().click({ timeout: 10000 });
     await weiss.bringToFront();
-    await weiss.getByText('Remis-Angebot').waitFor({ timeout: 15000 });
+    await sicht(weiss, 'Remis-Angebot').waitFor({ state: 'attached', timeout: 15000 });
     await weiss.getByRole('button', { name: 'Annehmen' }).click({ timeout: 10000 });
     for (const p of [weiss, schwarz]) {
       await p.bringToFront();
-      await p.getByText('Remis vereinbart.').waitFor({ timeout: 15000 });
+      await sicht(p, 'Remis vereinbart.').waitFor({ state: 'attached', timeout: 15000 });
     }
     log('Remis: angeboten (Schwarz), angenommen (Weiß), beide „Remis vereinbart.“');
     remisOk = true;
