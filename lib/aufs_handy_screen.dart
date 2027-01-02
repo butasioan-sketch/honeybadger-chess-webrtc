@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:qr_flutter/qr_flutter.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'l10n/l10n.dart';
 import 'teilen.dart';
 import 'ui/hbc_theme.dart';
 
@@ -31,8 +32,9 @@ class AufsHandyScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Aufs Handy holen')),
+      appBar: AppBar(title: Text(l.getOnPhoneTitle)),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 32),
         children: [
@@ -40,48 +42,34 @@ class AufsHandyScreen extends StatelessWidget {
           FilledButton.icon(
             onPressed: () => _oeffne(apkUrl),
             icon: const Icon(Icons.download),
-            label: const Text('Android-App herunterladen'),
+            label: Text(l.androidDownload),
           ),
           const SizedBox(height: 8),
           Text(
-            'Datei öffnen, dann „Installieren“. Android fragt einmal, ob der '
-            'Browser Apps installieren darf – das ist normal bei Apps außerhalb '
-            'des Play Stores. Kein Konto, keine Werbung.',
+            l.androidInstallHelp,
             style: TextStyle(color: HbcColors.inkMuted),
           ),
           TextButton(
             onPressed: () => _oeffne(apkAltUrl),
-            child: const Text('Älteres Handy (32 Bit)? Diese Version nehmen'),
+            child: Text(l.androidOld32bit),
           ),
           TextButton(
             onPressed: () => _oeffne(releasesUrl),
-            child: const Text('Alle Versionen + Prüfsummen (SHA-256)'),
+            child: Text(l.allVersionsChecksums),
           ),
           const SizedBox(height: 20),
-          const _Titel(Icons.phone_iphone, 'iPhone & iPad'),
-          Text(
-            'In Safari diese Seite öffnen → Teilen-Symbol (Quadrat mit Pfeil) '
-            '→ „Zum Home-Bildschirm“. Die App startet dann wie eine normale '
-            'App, ohne Adressleiste.',
-            style: TextStyle(color: HbcColors.inkMuted),
-          ),
+          _Titel(Icons.phone_iphone, l.iosHeading),
+          Text(l.iosInstallHelp, style: TextStyle(color: HbcColors.inkMuted)),
           const SizedBox(height: 20),
-          const _Titel(Icons.install_mobile, 'Ohne Download (jedes Handy)'),
-          Text(
-            'Android/Chrome: Menü ⋮ → „App installieren“ oder „Zum '
-            'Startbildschirm hinzufügen“.',
-            style: TextStyle(color: HbcColors.inkMuted),
-          ),
+          _Titel(Icons.install_mobile, l.noDownloadHeading),
+          Text(l.noDownloadHelp, style: TextStyle(color: HbcColors.inkMuted)),
           const SizedBox(height: 24),
-          const _Titel(Icons.qr_code_2, 'Vom Laptop aufs Handy'),
-          Text(
-            'Mit der Handy-Kamera scannen:',
-            style: TextStyle(color: HbcColors.inkMuted),
-          ),
+          _Titel(Icons.qr_code_2, l.laptopToPhoneHeading),
+          Text(l.scanWithCamera, style: TextStyle(color: HbcColors.inkMuted)),
           const SizedBox(height: 12),
           Center(
             child: Semantics(
-              label: 'QR-Code zur App-Adresse $appUrl',
+              label: l.qrToAppAddress(appUrl),
               child: Container(
                 padding: const EdgeInsets.all(12),
                 decoration: BoxDecoration(

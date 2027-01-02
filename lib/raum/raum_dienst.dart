@@ -6,6 +6,8 @@ import 'dart:typed_data';
 import 'package:cryptography/cryptography.dart';
 import 'package:flutter/foundation.dart';
 
+import '../l10n/l10n.dart';
+
 /// Eine Nachricht im privaten Raum: Text oder Datei.
 class RaumNachricht {
   final String id;
@@ -178,7 +180,7 @@ class RaumDienst extends ChangeNotifier {
       if (d == null || !n.fertigGesendet) continue;
       belegt -= d.length;
       n.daten = null;
-      n.fehler = 'Aus dem Speicher entfernt (zu viele Dateien)';
+      n.fehler = tr.roomErrorEvicted;
     }
   }
 
@@ -188,7 +190,7 @@ class RaumDienst extends ChangeNotifier {
     final t = text.trim();
     if (t.isEmpty) return;
     if (t.length > maxTextLaenge) {
-      throw ArgumentError('Höchstens $maxTextLaenge Zeichen.');
+      throw ArgumentError(tr.roomErrorMaxChars(maxTextLaenge));
     }
     final n = RaumNachricht(
       id: neueId(),
@@ -200,20 +202,18 @@ class RaumDienst extends ChangeNotifier {
     try {
       await _sende({'t': 'chat', 'id': n.id, 'text': t});
     } catch (_) {
-      n.fehler = 'Nicht gesendet';
+      n.fehler = tr.roomErrorNotSent;
       notifyListeners();
     }
   }
 
   Future<void> sendeDatei(String name, String mime, Uint8List daten) async {
     if (daten.length > maxDateiGroesse) {
-      throw ArgumentError('Höchstens 100 MB pro Datei.');
+      throw ArgumentError(tr.roomErrorMaxFileSize);
     }
     _speicherBegrenzen(zusaetzlich: daten.length);
     if (_speicherBelegt + daten.length > maxSpeicher) {
-      throw ArgumentError(
-        'Gerade laufen zu viele Dateien – bitte warten, bis sie angekommen sind.',
-      );
+      throw ArgumentError(tr.roomErrorTooManyTransfers);
     }
     final n = RaumNachricht(
       id: neueId(),
@@ -254,7 +254,7 @@ class RaumDienst extends ChangeNotifier {
       }
       await _sende({'t': 'fertig', 'id': n.id});
     } catch (_) {
-      n.fehler = 'Übertragung abgebrochen';
+      n.fehler = tr.roomErrorTransferAborted;
       notifyListeners();
     }
   }
@@ -262,7 +262,7 @@ class RaumDienst extends ChangeNotifier {
   Future<void> abbrechen(RaumNachricht n) async {
     if (!n.vonMir || n.angekommen) return;
     _abgebrochen.add(n.id);
-    n.fehler = 'Abgebrochen';
+    n.fehler = tr.roomErrorCancelled;
     notifyListeners();
     // Noch nicht angekündigt: Die Gegenseite weiß nichts davon.
     if (!n.angekuendigt) return;
@@ -308,7 +308,7 @@ class RaumDienst extends ChangeNotifier {
         final e = _eingaenge.remove(id);
         if (e != null) {
           e.wecker?.cancel();
-          e.nachricht.fehler = 'Vom Absender abgebrochen';
+          e.nachricht.fehler = tr.roomErrorCancelledBySender;
           notifyListeners();
         }
     }
@@ -358,13 +358,13 @@ class RaumDienst extends ChangeNotifier {
     final d = m['d'];
     if (e == null || i is! int || d is! String) return;
     if (i != e.naechstes || i >= e.teile) {
-      return _verwerfe(id, e, 'Teile in falscher Reihenfolge');
+      return _verwerfe(id, e, tr.roomErrorWrongOrder);
     }
     final Uint8List bytes;
     try {
       bytes = base64Decode(d);
     } catch (_) {
-      return _verwerfe(id, e, 'Beschädigte Daten');
+      return _verwerfe(id, e, tr.roomErrorCorrupt);
     }
     // Jeder Teil hat genau die erwartete Länge (der letzte den Rest) – so
     // lassen sich keine Millionen Mini-Teile einschleusen.
@@ -372,7 +372,7 @@ class RaumDienst extends ChangeNotifier {
         ? teilGroesse
         : e.nachricht.groesse - (e.teile - 1) * teilGroesse;
     if (bytes.length != erwartet) {
-      return _verwerfe(id, e, 'Teil hat falsche Länge');
+      return _verwerfe(id, e, tr.roomErrorWrongLength);
     }
     e.wecker?.cancel();
     e.wecker = Timer(empfangsPause, () => _zeitUm(id));
@@ -384,7 +384,7 @@ class RaumDienst extends ChangeNotifier {
 
   void _zeitUm(String id) {
     final e = _eingaenge[id];
-    if (e != null) _verwerfe(id, e, 'Übertragung abgerissen');
+    if (e != null) _verwerfe(id, e, tr.roomErrorTornOff);
   }
 
   Future<void> _fertig(String id) async {
@@ -392,12 +392,12 @@ class RaumDienst extends ChangeNotifier {
     if (e == null) return;
     e.wecker?.cancel();
     if (e.naechstes != e.teile || e.puffer.length != e.nachricht.groesse) {
-      return _verwerfe(id, e, 'Datei unvollständig');
+      return _verwerfe(id, e, tr.roomErrorIncomplete);
     }
     final daten = e.puffer.takeBytes();
     final sha = base64Encode((await Sha256().hash(daten)).bytes);
     if (sha != e.sha) {
-      return _verwerfe(id, e, 'Prüfsumme falsch – Datei verworfen');
+      return _verwerfe(id, e, tr.roomErrorChecksum);
     }
     e.nachricht.daten = daten;
     e.nachricht.uebertragen = daten.length;

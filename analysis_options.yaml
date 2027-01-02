@@ -14,6 +14,9 @@ analyzer:
     - ios/**
     - web/**
     - linux/**
+    # Von flutter gen-l10n erzeugt (nutzt GlobalMaterialLocalizations,
+    # das Flutter 3.50 als veraltet markiert; Umstieg mit material_ui).
+    - lib/l10n/app_localizations*.dart
 include: package:flutter_lints/flutter.yaml
 
 linter:

@@ -8,12 +8,14 @@ import 'package:honey_badger_chess/main.dart';
 import 'package:honey_badger_chess/support_url.dart';
 import 'package:honey_badger_chess/ui/hbc_theme.dart';
 
+import 'hilfe/l10n_app.dart';
+
 Future<void> _zeigeMenue(WidgetTester tester, String link) async {
   tester.view.physicalSize = const Size(400, 800);
   tester.view.devicePixelRatio = 1.0;
   addTearDown(tester.view.reset);
   await tester.pumpWidget(
-    MaterialApp(
+    hbcTestApp(
       theme: buildHbcTheme(),
       home: MainMenu(supportLink: link),
     ),

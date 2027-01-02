@@ -10,13 +10,13 @@ library;
 import 'package:qr_flutter/qr_flutter.dart'
     show QrCode, QrErrorCorrectLevel, QrImage;
 
+import 'l10n/l10n.dart';
+
 /// Oeffentliche Adresse der Web-App/PWA.
 const String appUrl = 'https://honey-badger-chess.vercel.app';
 
-/// Text, der beim Teilen vor die Adresse gestellt wird.
-const String teilenNachricht =
-    'Honey Badger Chess - Schach gegen den Computer, zu zweit am Gerät '
-    'oder online direkt von Gerät zu Gerät, ohne Konto:';
+/// Text, der beim Teilen vor die Adresse gestellt wird (App-Sprache).
+String get teilenNachricht => tr.shareMessage;
 
 /// Fehlerkorrektur fuer den QR-Code: M (~15 %) wie beim SozialKompass -
 /// robust genug fuer Bildschirm-Fotos, trotzdem kleine Matrix.
@@ -32,11 +32,14 @@ class TeilenLinks {
 }
 
 /// Nachricht aus Text + Adresse (ohne Text nur die Adresse).
-String teilenText(String url, {String text = teilenNachricht}) =>
-    text.isEmpty ? url : '$text $url';
+/// Ohne [text] gilt [teilenNachricht].
+String teilenText(String url, {String? text}) {
+  final t = text ?? teilenNachricht;
+  return t.isEmpty ? url : '$t $url';
+}
 
 /// Baut die Teilen-Links. Kodierung wie `encodeURIComponent` in JS.
-TeilenLinks teilenLinks(String url, {String text = teilenNachricht}) {
+TeilenLinks teilenLinks(String url, {String? text}) {
   final nachricht = teilenText(url, text: text);
   return TeilenLinks(
     whatsapp: Uri.parse(

@@ -10,6 +10,7 @@ import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'board_mode_prefs.dart';
 import 'crypto_service.dart';
 import 'hbc_feedback.dart';
+import 'l10n/l10n.dart';
 import 'move_codec.dart';
 import 'raum/raum_dienst.dart';
 import 'raum/raum_screen.dart';
@@ -67,7 +68,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
       if (!mounted) return;
       setState(() => _peerConnected = false);
       _raum.trennen();
-      _endGame('Verbindung getrennt: $grund.');
+      _endGame(tr.onlineDisconnectedReason(grund));
     };
     widget.channel.onDataChannelState = (state) {
       if (state == RTCDataChannelState.RTCDataChannelClosed ||
@@ -98,7 +99,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
       // Eine Aufgabe nach Spielende ist kein gueltiges Ereignis mehr
       // (z.B. eine verspaetete/wiederholte Nachricht) - ignorieren.
       if (_gameEnded || _game.game_over) return;
-      _endGame('Der Gegner hat aufgegeben - du gewinnst!');
+      _endGame(tr.onlineOpponentResigned);
       return;
     }
     final move = decodeMovePayload(clear);
@@ -135,23 +136,23 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     if (!mounted || _gameEnded) return;
     setState(() => _peerConnected = false);
     _raum.trennen();
-    _endGame('Verbindung zum Gegner verloren.');
+    _endGame(tr.onlineConnectionLost);
   }
 
   Future<void> _resign() async {
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Aufgeben?'),
-        content: const Text('Willst du die Partie wirklich aufgeben?'),
+        title: Text(ctx.l10n.onlineResignQuestion),
+        content: Text(ctx.l10n.onlineResignConfirm),
         actions: [
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(false),
-            child: const Text('Abbrechen'),
+            child: Text(ctx.l10n.cancel),
           ),
           TextButton(
             onPressed: () => Navigator.of(ctx).pop(true),
-            child: const Text('Aufgeben'),
+            child: Text(ctx.l10n.onlineResign),
           ),
         ],
       ),
@@ -165,7 +166,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
         // Wenn das Senden fehlschlaegt, trotzdem lokal beenden.
       }
     }
-    _endGame('Du hast aufgegeben.');
+    _endGame(tr.onlineYouResigned);
   }
 
   void _endGame(String msg) {
@@ -176,7 +177,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     showDialog<void>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: const Text('Spiel beendet'),
+        title: Text(ctx.l10n.gameOverTitle),
         content: Text(msg),
         actions: [
           TextButton(
@@ -189,7 +190,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
               );
               if (nav.canPop()) nav.pop();
             },
-            child: const Text('Zurück'),
+            child: Text(ctx.l10n.back),
           ),
         ],
       ),
@@ -284,31 +285,34 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
     if (_game.in_checkmate) {
       final winnerWhite = _game.turn != ch.Chess.WHITE;
       final iWon = winnerWhite == widget.amWhite;
-      msg = iWon ? 'Schachmatt - du gewinnst!' : 'Schachmatt - du verlierst.';
+      msg = iWon ? tr.onlineCheckmateWin : tr.onlineCheckmateLose;
     } else {
-      msg = 'Remis.';
+      msg = tr.onlineDrawResult;
     }
     _endGame(msg);
   }
 
-  String _status() {
-    if (!_peerConnected) return 'Verbindung verloren';
+  String _status(AppLocalizations l) {
+    if (!_peerConnected) return l.onlineStatusConnectionLost;
     if (_game.game_over) {
-      if (_game.in_checkmate) return 'Schachmatt';
-      return 'Remis';
+      if (_game.in_checkmate) return l.statusCheckmate;
+      return l.statusDraw;
     }
-    final check = _game.in_check ? '  -  Schach!' : '';
-    return (_myTurn ? 'Du bist am Zug' : 'Gegner ist am Zug') + check;
+    if (_game.in_check) {
+      return _myTurn ? l.onlineYourTurnCheck : l.onlineOpponentsTurnCheck;
+    }
+    return _myTurn ? l.onlineYourTurn : l.onlineOpponentsTurn;
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
-        title: Text('Online-Schach (${widget.amWhite ? "Weiß" : "Schwarz"})'),
+        title: Text(l.onlineTitle(widget.amWhite ? l.sideWhite : l.sideBlack)),
         actions: [
           IconButton(
-            tooltip: 'Privater Raum (Nachrichten & Dateien)',
+            tooltip: l.onlineRoomTooltip,
             onPressed: _raumOeffnen,
             icon: Badge(
               isLabelVisible: _raum.ungelesen > 0,
@@ -319,12 +323,12 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
             ),
           ),
           IconButton(
-            tooltip: _use3D ? 'Draufsicht' : 'Tischansicht',
+            tooltip: _use3D ? l.boardViewTop : l.boardViewTable,
             icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
             onPressed: _toggleBoardMode,
           ),
           IconButton(
-            tooltip: 'Aufgeben',
+            tooltip: l.onlineResign,
             icon: const Icon(Icons.flag),
             onPressed: (_gameEnded || _game.game_over) ? null : _resign,
           ),
@@ -337,7 +341,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
             color: HbcColors.surface,
             padding: const EdgeInsets.symmetric(vertical: 14),
             child: Text(
-              _status(),
+              _status(l),
               textAlign: TextAlign.center,
               style: TextStyle(
                 fontSize: 18,
@@ -371,7 +375,7 @@ class _OnlineGameScreenState extends State<OnlineGameScreen> {
           Padding(
             padding: const EdgeInsets.all(12),
             child: Text(
-              'Verschlüsselte Partie - jeder Zug geht E2E über die Leitung.',
+              l.onlineFooter,
               style: TextStyle(color: HbcColors.inkMuted, fontSize: 12),
             ),
           ),

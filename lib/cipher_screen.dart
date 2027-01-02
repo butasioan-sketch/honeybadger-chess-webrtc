@@ -9,6 +9,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'board_mode_prefs.dart';
+import 'l10n/l10n.dart';
 import 'ui/hbc_theme.dart';
 import 'visual_chess_cipher.dart';
 import 'widgets/board_surface.dart';
@@ -58,33 +59,24 @@ class CipherScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Die Züge sind die Nachricht',
+            Text(
+              ctx.l10n.cipherHelpTitle,
               style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Text(
-              'Das ist kein Messenger. Es gibt keine Server, keine '
-              'Zustellung, keine Kontakte - nur eine Zugfolge, die du '
-              'selbst kopierst und irgendwie an die andere Person bringst '
-              '(Chat, E-Mail, Zettel, was auch immer ihr wollt). Wer die '
-              'Zugfolge sieht, ohne das Passwort zu kennen, sieht nur eine '
-              'ganz normale Schachpartie.',
+              ctx.l10n.cipherHelpBody1,
               style: TextStyle(color: HbcColors.inkMuted),
             ),
             const SizedBox(height: 12),
             Text(
-              'Kurze Nachrichten (grob bis ~200 Zeichen) sind am '
-              'zuverlässigsten - der Zufallsweg durchs Schachbrett kann bei '
-              'längeren Nachrichten vorzeitig in einem Matt/Patt enden und '
-              'wird dann automatisch neu versucht.',
+              ctx.l10n.cipherHelpBody2,
               style: TextStyle(color: HbcColors.inkMuted),
             ),
             const SizedBox(height: 12),
-            const Text(
-              'Passwort weg = Nachricht unwiederbringlich weg. Es gibt '
-              'keine Wiederherstellung, keinen "Passwort vergessen"-Weg.',
-              style: TextStyle(
+            Text(
+              ctx.l10n.cipherHelpWarning,
+              style: const TextStyle(
                 color: HbcColors.danger,
                 fontWeight: FontWeight.w600,
               ),
@@ -97,22 +89,23 @@ class CipherScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
-          title: const Text('Geheimbotschaft'),
+          title: Text(l.cipherTitle),
           actions: [
             IconButton(
-              tooltip: 'Was ist das?',
+              tooltip: l.cipherHelpTooltip,
               icon: const Icon(Icons.help_outline),
               onPressed: () => _showHelpSheet(context),
             ),
           ],
-          bottom: const TabBar(
+          bottom: TabBar(
             tabs: [
-              Tab(text: 'Verschlüsseln'),
-              Tab(text: 'Entschlüsseln'),
+              Tab(text: l.cipherTabEncode),
+              Tab(text: l.cipherTabDecode),
             ],
           ),
         ),
@@ -146,7 +139,7 @@ class _EncoderTabState extends State<_EncoderTab> {
   Future<void> _encode() async {
     if (_passCtrl.text.length < minPassphraseLength) {
       setState(
-        () => _error = 'Passwort zu kurz (mind. $minPassphraseLength Zeichen).',
+        () => _error = context.l10n.cipherPasswordTooShort(minPassphraseLength),
       );
       return;
     }
@@ -171,26 +164,23 @@ class _EncoderTabState extends State<_EncoderTab> {
     if (_moves == null) return;
     Clipboard.setData(ClipboardData(text: formatMoveList(_moves!)));
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Zugfolge kopiert'),
-        duration: Duration(seconds: 1),
+      SnackBar(
+        content: Text(context.l10n.cipherMovesCopied),
+        duration: const Duration(seconds: 1),
       ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Text mit Passwort verschlüsseln - das Ergebnis sieht wie eine '
-            'ganz normale Schachpartie aus. Kurze Nachrichten (grob bis '
-            '~200 Zeichen) funktionieren am zuverlässigsten: der Zufallsweg '
-            'durchs Schachbrett kann bei längeren Nachrichten vorzeitig in '
-            'einem Matt/Patt enden.',
+            l.cipherEncodeIntro,
             style: TextStyle(color: HbcColors.inkMuted),
           ),
           const SizedBox(height: 16),
@@ -198,9 +188,9 @@ class _EncoderTabState extends State<_EncoderTab> {
             controller: _textCtrl,
             maxLines: 4,
             onChanged: (_) => setState(() {}),
-            decoration: const InputDecoration(
-              labelText: 'Nachricht',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l.cipherMessageLabel,
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 4),
@@ -212,7 +202,7 @@ class _EncoderTabState extends State<_EncoderTab> {
             autocorrect: false,
             enableSuggestions: false,
             decoration: InputDecoration(
-              labelText: 'Passwort',
+              labelText: l.passwordLabel,
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
@@ -223,7 +213,7 @@ class _EncoderTabState extends State<_EncoderTab> {
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: _busy ? null : _encode,
-            child: const Text('Verschlüsseln & als Schachpartie zeigen'),
+            child: Text(l.cipherEncodeButton),
           ),
           if (_busy)
             const Padding(
@@ -243,7 +233,7 @@ class _EncoderTabState extends State<_EncoderTab> {
           if (_moves != null) ...[
             const SizedBox(height: 20),
             Text(
-              '${_moves!.length} Halbzüge',
+              l.cipherHalfMoves(_moves!.length),
               style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
@@ -262,13 +252,13 @@ class _EncoderTabState extends State<_EncoderTab> {
             OutlinedButton.icon(
               onPressed: _copy,
               icon: const Icon(Icons.copy, size: 18),
-              label: const Text('Zugfolge kopieren'),
+              label: Text(l.cipherCopyMoves),
             ),
             const SizedBox(height: 20),
             const Divider(),
-            const Text(
-              'Playback:',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            Text(
+              l.cipherPlayback,
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             _CipherPlaybackBoard(moves: _moves!),
@@ -291,15 +281,16 @@ class _LengthHint extends StatelessWidget {
   Widget build(BuildContext context) {
     final Color color;
     final String msg;
+    final l = context.l10n;
     if (length <= 200) {
       color = HbcColors.success;
-      msg = '$length Zeichen - im zuverlässigen Bereich.';
+      msg = l.cipherLengthOk(length);
     } else if (length <= 300) {
       color = HbcColors.gold;
-      msg = '$length Zeichen - kann klappen, Retries werden wahrscheinlicher.';
+      msg = l.cipherLengthRisky(length);
     } else {
       color = HbcColors.danger;
-      msg = '$length Zeichen - deutlich über dem empfohlenen Bereich.';
+      msg = l.cipherLengthTooLong(length);
     }
     return Text(msg, style: TextStyle(color: color, fontSize: 12));
   }
@@ -338,7 +329,7 @@ class _DecoderTabState extends State<_DecoderTab> {
     if (moves.isEmpty) {
       setState(() {
         _busy = false;
-        _error = 'Keine gültigen Züge in der Eingabe gefunden.';
+        _error = context.l10n.cipherNoValidMoves;
       });
       return;
     }
@@ -359,23 +350,23 @@ class _DecoderTabState extends State<_DecoderTab> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return SingleChildScrollView(
       padding: const EdgeInsets.all(16),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            'Zugfolge (aus dem Verschlüsseln-Tab) und Passwort einfügen, '
-            'um die Nachricht zurückzubekommen.',
+            l.cipherDecodeIntro,
             style: TextStyle(color: HbcColors.inkMuted),
           ),
           const SizedBox(height: 16),
           TextField(
             controller: _movesCtrl,
             maxLines: 6,
-            decoration: const InputDecoration(
-              labelText: 'Zugfolge einfügen',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              labelText: l.cipherPasteMovesLabel,
+              border: const OutlineInputBorder(),
             ),
           ),
           const SizedBox(height: 12),
@@ -385,7 +376,7 @@ class _DecoderTabState extends State<_DecoderTab> {
             autocorrect: false,
             enableSuggestions: false,
             decoration: InputDecoration(
-              labelText: 'Passwort',
+              labelText: l.passwordLabel,
               border: const OutlineInputBorder(),
               suffixIcon: IconButton(
                 icon: Icon(_obscure ? Icons.visibility : Icons.visibility_off),
@@ -396,7 +387,7 @@ class _DecoderTabState extends State<_DecoderTab> {
           const SizedBox(height: 12),
           ElevatedButton(
             onPressed: _busy ? null : _decode,
-            child: const Text('Nachricht entschlüsseln'),
+            child: Text(l.cipherDecodeButton),
           ),
           if (_busy)
             const Padding(
@@ -415,9 +406,9 @@ class _DecoderTabState extends State<_DecoderTab> {
             ),
           if (_plainText != null) ...[
             const SizedBox(height: 20),
-            const Text(
-              'Entschlüsselte Nachricht:',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            Text(
+              l.cipherDecodedMessage,
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 6),
             Container(
@@ -430,9 +421,9 @@ class _DecoderTabState extends State<_DecoderTab> {
             ),
             const SizedBox(height: 20),
             const Divider(),
-            const Text(
-              'Playback:',
-              style: TextStyle(fontWeight: FontWeight.bold),
+            Text(
+              l.cipherPlayback,
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
             _CipherPlaybackBoard(moves: _parsedMoves!),
@@ -557,6 +548,7 @@ class _CipherPlaybackBoardState extends State<_CipherPlaybackBoard> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Column(
       children: [
         AspectRatio(
@@ -570,7 +562,7 @@ class _CipherPlaybackBoardState extends State<_CipherPlaybackBoard> {
         ),
         const SizedBox(height: 8),
         Text(
-          'Zug $_ply / ${widget.moves.length}',
+          l.cipherMoveCounter(_ply, widget.moves.length),
           style: TextStyle(color: HbcColors.inkMuted),
         ),
         const SizedBox(height: 4),
@@ -578,19 +570,19 @@ class _CipherPlaybackBoardState extends State<_CipherPlaybackBoard> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             IconButton(
-              tooltip: _use3D ? 'Draufsicht' : 'Tischansicht',
+              tooltip: _use3D ? l.boardViewTop : l.boardViewTable,
               icon: Icon(_use3D ? Icons.grid_on : Icons.view_in_ar),
               onPressed: _toggleBoardMode,
             ),
             IconButton(
-              tooltip: _playing ? 'Pause' : 'Abspielen',
+              tooltip: _playing ? l.cipherPause : l.cipherPlay,
               icon: Icon(_playing ? Icons.pause : Icons.play_arrow),
               onPressed: widget.moves.isEmpty
                   ? null
                   : (_playing ? _stop : _play),
             ),
             IconButton(
-              tooltip: 'Stop & zurücksetzen',
+              tooltip: l.cipherStopReset,
               icon: const Icon(Icons.stop),
               onPressed: () {
                 _stop();
@@ -599,7 +591,9 @@ class _CipherPlaybackBoardState extends State<_CipherPlaybackBoard> {
             ),
             TextButton(
               onPressed: _toggleSpeed,
-              child: Text(_step == _fastStep ? 'Schnell' : 'Normal'),
+              child: Text(
+                _step == _fastStep ? l.cipherSpeedFast : l.cipherSpeedNormal,
+              ),
             ),
           ],
         ),

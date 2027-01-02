@@ -4,6 +4,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../l10n/l10n.dart';
 
 /// Design-Tokens der App: Obsidian/Gold statt Material-Regenbogen. Jede
 /// Modus-Wahl im Menue (lokal, online, Cipher) hatte bisher ihre eigene
@@ -130,7 +131,7 @@ class ThemaSchalter extends StatelessWidget {
         hell ? Icons.dark_mode_outlined : Icons.light_mode_outlined,
         size: 16,
       ),
-      label: Text(hell ? 'Dunkel' : 'Hell'),
+      label: Text(hell ? context.l10n.themeDark : context.l10n.themeLight),
       style: TextButton.styleFrom(foregroundColor: HbcColors.gold),
     );
   }

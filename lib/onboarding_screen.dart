@@ -4,6 +4,7 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import 'l10n/l10n.dart';
 import 'onboarding_prefs.dart';
 import 'ui/hbc_theme.dart';
 
@@ -21,35 +22,27 @@ class _OnboardingStep {
 // Store-konform formuliert: keine Anonymitaets-Versprechen,
 // keine "military-grade"-Marketingfloskeln - nur, was die App wirklich
 // tut (seit 01.01.2027 mit privatem Raum fuer Nachrichten/Dateien), damit niemand die App
-// mit falschen Erwartungen installiert.
-const _steps = [
+// mit falschen Erwartungen installiert. Texte in lib/l10n/app_de.arb.
+List<_OnboardingStep> _steps(AppLocalizations l) => [
   _OnboardingStep(
     icon: Icons.sports_esports,
-    title: 'Schach mit Biss',
-    body:
-        'Gegen den Dachs (den Computer) oder zu zweit an einem Gerät – '
-        'flach von oben oder als Tischansicht.',
+    title: l.onboarding1Title,
+    body: l.onboarding1Body,
   ),
   _OnboardingStep(
     icon: Icons.shield_outlined,
-    title: 'Direkt von Gerät zu Gerät',
-    body:
-        'Online-Partie und privater Raum laufen direkt zwischen zwei '
-        'Geräten (WebRTC, Ende-zu-Ende verschlüsselt) – kein Server, kein '
-        'Konto. Ihr tauscht einen Code aus und bestätigt einen kurzen '
-        'Sicherheitscode. Dann gehen Züge, Nachrichten, Bilder, PDFs, '
-        'Audio und Videos nur zwischen euch zweien hin und her.',
+    title: l.onboarding2Title,
+    body: l.onboarding2Body,
   ),
   _OnboardingStep(
     icon: Icons.key_outlined,
-    title: 'Geheimbotschaft im Spiel',
-    body:
-        'Eine Nachricht lässt sich mit einem Passwort in eine ganz '
-        'normale Schachpartie verwandeln - die Züge sind die Nachricht. '
-        'Auch das ist kein Messenger: du musst die Zugfolge selbst '
-        'weitergeben.',
+    title: l.onboarding3Title,
+    body: l.onboarding3Body,
   ),
 ];
+
+/// Anzahl der Einführungsseiten.
+const _stepCount = 3;
 
 /// Wird einmalig beim ersten Start gezeigt (siehe onboarding_prefs.dart).
 /// Baut kein neues Design-System auf - nutzt dieselben Obsidian/Gold-
@@ -78,7 +71,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
   }
 
   void _next() {
-    if (_page == _steps.length - 1) {
+    if (_page == _stepCount - 1) {
       _finish();
       return;
     }
@@ -90,7 +83,9 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final isLast = _page == _steps.length - 1;
+    final l = context.l10n;
+    final steps = _steps(l);
+    final isLast = _page == _stepCount - 1;
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -100,7 +95,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
               child: TextButton(
                 onPressed: _finish,
                 child: Text(
-                  'Überspringen',
+                  l.onboardingSkip,
                   style: TextStyle(color: HbcColors.inkMuted),
                 ),
               ),
@@ -108,10 +103,10 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             Expanded(
               child: PageView.builder(
                 controller: _pageController,
-                itemCount: _steps.length,
+                itemCount: steps.length,
                 onPageChanged: (i) => setState(() => _page = i),
                 itemBuilder: (context, i) {
-                  final step = _steps[i];
+                  final step = steps[i];
                   return Padding(
                     padding: const EdgeInsets.symmetric(
                       horizontal: 32,
@@ -148,7 +143,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
             ),
             Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: List.generate(_steps.length, (i) {
+              children: List.generate(steps.length, (i) {
                 final active = i == _page;
                 return AnimatedContainer(
                   duration: const Duration(milliseconds: 200),
@@ -168,7 +163,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                 width: double.infinity,
                 child: ElevatedButton(
                   onPressed: _next,
-                  child: Text(isLast ? 'Los geht\'s' : 'Weiter'),
+                  child: Text(isLast ? l.onboardingStart : l.onboardingNext),
                 ),
               ),
             ),

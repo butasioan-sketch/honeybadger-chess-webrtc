@@ -10,11 +10,14 @@ import 'aufs_handy_screen.dart';
 import 'game_screen.dart';
 import 'widgets/chess_board_view.dart' show alleFigurBilder;
 import 'hbc_feedback.dart';
+import 'l10n/l10n.dart';
+import 'l10n/sprache.dart';
 import 'connection_screen.dart';
 import 'cipher_screen.dart';
 import 'legal_screen.dart';
 import 'onboarding_prefs.dart';
 import 'onboarding_screen.dart';
+import 'sprachwahl_sheet.dart';
 import 'support_url.dart';
 import 'teilen_sheet.dart';
 import 'ui/hbc_theme.dart';
@@ -25,6 +28,7 @@ Future<void> main() async {
   // Vor dem ersten Bild laden, damit der Schalter gleich richtig steht.
   await HbcFeedback.ladeEinstellung();
   await ladeThema();
+  await ladeSprache();
   runApp(const HoneyBadgerChessApp());
 }
 
@@ -41,14 +45,28 @@ class HoneyBadgerChessApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     // Bei Themenwechsel wird die ganze App mit den neuen Farben neu
-    // aufgebaut (Schlüssel = Thema).
-    return ValueListenableBuilder<HbcThema>(
-      valueListenable: hbcThema,
-      builder: (context, thema, _) => MaterialApp(
-        key: ValueKey(thema),
-        title: 'Honey Badger Chess',
+    // aufgebaut (Schlüssel = Thema). Sprachwechsel baut nur neu auf.
+    return ListenableBuilder(
+      listenable: Listenable.merge([hbcThema, hbcSprache]),
+      builder: (context, _) => MaterialApp(
+        key: ValueKey(hbcThema.value),
+        onGenerateTitle: (context) => context.l10n.appTitle,
         debugShowCheckedModeBanner: false,
         theme: buildHbcTheme(),
+        // Sprache: gespeicherte Wahl, sonst die erste Gerätesprache, die
+        // die App kann, sonst Englisch (lib/l10n/sprache.dart).
+        locale: hbcSprache.value,
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        localeListResolutionCallback: waehleSprache,
+        // Texte für Code ohne BuildContext ([tr]) auf die angezeigte
+        // Sprache stellen. Arabisch, Persisch, Hebräisch und Urdu spiegeln
+        // sich über Directionality von selbst; das Brett bleibt LTR
+        // (widgets/chess_board_view.dart).
+        builder: (context, child) {
+          setzeAktuelleSprache(AppLocalizations.of(context));
+          return child ?? const SizedBox.shrink();
+        },
         home: const _StartupGate(),
       ),
     );
@@ -145,15 +163,13 @@ class MainMenu extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Honey Badger Chess unterstützen',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              ctx.l10n.supportTitle,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Text(
-              'Die App ist kostenlos und ohne Werbung. Online-Partien '
-              'laufen direkt zwischen den Geräten. Wer trotzdem etwas '
-              'dalassen will, kann über PayPal freiwillig spenden:',
+              ctx.l10n.supportBody,
               style: TextStyle(color: HbcColors.inkMuted),
             ),
             const SizedBox(height: 12),
@@ -170,6 +186,7 @@ class MainMenu extends StatelessWidget {
             OutlinedButton.icon(
               onPressed: () async {
                 final messenger = ScaffoldMessenger.of(ctx);
+                final l = ctx.l10n;
                 var ok = true;
                 try {
                   await Clipboard.setData(ClipboardData(text: supportLink));
@@ -178,17 +195,13 @@ class MainMenu extends StatelessWidget {
                 }
                 messenger.showSnackBar(
                   SnackBar(
-                    content: Text(
-                      ok
-                          ? 'Link kopiert'
-                          : 'Kopieren nicht möglich – bitte Link markieren',
-                    ),
+                    content: Text(ok ? l.linkCopied : l.copyFailedSelectLink),
                     duration: const Duration(seconds: 2),
                   ),
                 );
               },
               icon: const Icon(Icons.copy, size: 18),
-              label: const Text('Link kopieren'),
+              label: Text(ctx.l10n.copyLink),
             ),
           ],
         ),
@@ -198,36 +211,37 @@ class MainMenu extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     final haupt = <_Kachel>[
       _Kachel(
         Icons.psychology_outlined,
-        'Gegen den Dachs',
-        'Gegen den Computer · 3 Stärken',
+        l.startVsBadger,
+        l.startVsBadgerHint,
         () => _openGame(context, true),
       ),
       _Kachel(
         Icons.people_outline,
-        'Zu zweit',
-        'Ein Gerät, abwechselnd ziehen',
+        l.startTwoPlayers,
+        l.startTwoPlayersHint,
         () => _openGame(context, false),
       ),
       _Kachel(
         Icons.lock_outline,
-        'Online – direkt',
-        'Ohne Server und Konto, Ende-zu-Ende verschlüsselt',
+        l.startOnline,
+        l.startOnlineHint,
         () => _openConnection(context),
       ),
       _Kachel(
         Icons.key_outlined,
-        'Geheimbotschaft',
-        'Text als Schachpartie verstecken',
+        l.cipherTitle,
+        l.startCipherHint,
         () => _openCipher(context),
       ),
       if (kIsWeb)
         _Kachel(
           Icons.install_mobile,
-          'Aufs Handy holen',
-          'Android-App oder als App auf dem iPhone',
+          l.getOnPhoneTitle,
+          l.getOnPhoneHint,
           () => Navigator.of(
             context,
           ).push(MaterialPageRoute(builder: (_) => const AufsHandyScreen())),
@@ -236,7 +250,7 @@ class MainMenu extends StatelessWidget {
     final klein = <_Kachel>[
       _Kachel(
         Icons.share_outlined,
-        'Teilen',
+        l.startShare,
         null,
         () => showTeilenSheet(context),
       ),
@@ -244,7 +258,7 @@ class MainMenu extends StatelessWidget {
       if (istSupportUrlGesetzt(supportLink))
         _Kachel(
           Icons.favorite_border,
-          'Unterstützen',
+          l.startSupport,
           null,
           () => _showSupportSheet(context),
         ),
@@ -252,7 +266,7 @@ class MainMenu extends StatelessWidget {
         hbcThema.value == HbcThema.hell
             ? Icons.dark_mode_outlined
             : Icons.light_mode_outlined,
-        hbcThema.value == HbcThema.hell ? 'Dunkel' : 'Hell',
+        hbcThema.value == HbcThema.hell ? l.themeDark : l.themeLight,
         null,
         () => setzeThema(
           hbcThema.value == HbcThema.hell ? HbcThema.dunkel : HbcThema.hell,
@@ -262,7 +276,7 @@ class MainMenu extends StatelessWidget {
         HbcFeedback.klangAn
             ? Icons.volume_up_outlined
             : Icons.volume_off_outlined,
-        HbcFeedback.klangAn ? 'Klang an' : 'Klang aus',
+        HbcFeedback.klangAn ? l.soundOn : l.soundOff,
         null,
         () async {
           final an = HbcFeedback.klangAn;
@@ -271,9 +285,16 @@ class MainMenu extends StatelessWidget {
           (context as Element).markNeedsBuild();
         },
       ),
+      // Sprache: durchsuchbare Liste, jede Sprache im eigenen Namen.
+      _Kachel(
+        Icons.translate,
+        l.languageTitle,
+        null,
+        () => showSprachwahlSheet(context),
+      ),
       _Kachel(
         Icons.gavel_outlined,
-        'Rechtliches',
+        l.legalTitle,
         null,
         () => Navigator.of(
           context,
@@ -334,8 +355,17 @@ class _Startseite extends StatelessWidget {
     final muenze = (hoehe * (quer ? 0.18 : 0.15)).clamp(52.0, 150.0);
     final kopf = muenze + 74;
     final kleinH = (hoehe * 0.11).clamp(62.0, 84.0);
+    // Kleine Kacheln: eine Reihe, solange jede mindestens 70 px breit ist,
+    // sonst zwei flachere Reihen (z. B. 3 + 3 auf dem Handy) – damit auch
+    // lange Übersetzungen („Rechtliches“, „Sprache“ …) lesbar bleiben.
+    final kleinReihen = nutz / klein.length >= 70 ? 1 : 2;
+    final proReihe = (klein.length / kleinReihen).ceil();
+    final reiheH = kleinReihen == 1
+        ? kleinH
+        : (kleinH * 0.75).clamp(52.0, 64.0);
+    final kleinGesamt = kleinReihen * reiheH + (kleinReihen - 1) * 8;
     // 16 px Reserve für Schrift-Rundungen und große Systemschrift.
-    final rest = hoehe - kopf - kleinH - 3 * luecke - 2 * rand - 16;
+    final rest = hoehe - kopf - kleinGesamt - 3 * luecke - 2 * rand - 16;
     final passt = _Waben.wabenHoehe(haupt.length, spalten, nutz, rest) >= 108;
     final inhalt = Padding(
       padding: const EdgeInsets.all(rand),
@@ -356,17 +386,33 @@ class _Startseite extends StatelessWidget {
                 hoehe: passt ? rest : 360,
               ),
               const SizedBox(height: luecke),
-              SizedBox(
-                height: kleinH,
-                child: Row(
-                  children: [
-                    for (var i = 0; i < klein.length; i++) ...[
-                      if (i > 0) const SizedBox(width: 8),
-                      Expanded(child: _KleineKachel(klein[i])),
+              for (var z = 0; z < kleinReihen; z++) ...[
+                if (z > 0) const SizedBox(height: 8),
+                SizedBox(
+                  height: reiheH,
+                  child: Row(
+                    children: [
+                      for (
+                        var i = z * proReihe;
+                        i < klein.length && i < (z + 1) * proReihe;
+                        i++
+                      ) ...[
+                        if (i > z * proReihe) const SizedBox(width: 8),
+                        Expanded(child: _KleineKachel(klein[i])),
+                      ],
+                      // Letzte Reihe kürzer: gleich breite Kacheln behalten.
+                      for (
+                        var i = klein.length;
+                        i < (z + 1) * proReihe && z == kleinReihen - 1;
+                        i++
+                      ) ...[
+                        const SizedBox(width: 8),
+                        const Expanded(child: SizedBox.shrink()),
+                      ],
                     ],
-                  ],
+                  ),
                 ),
-              ),
+              ],
             ],
           ),
         ),
@@ -420,7 +466,7 @@ class _Titel extends StatelessWidget {
         ),
         const SizedBox(height: 4),
         Text(
-          'Schach mit Biss. Direkt von Gerät zu Gerät.',
+          context.l10n.startTagline,
           textAlign: TextAlign.center,
           style: TextStyle(fontSize: 14, color: HbcColors.inkMuted),
         ),
@@ -559,7 +605,7 @@ class _MuenzeState extends State<_Muenze> with SingleTickerProviderStateMixin {
         );
       },
       child: Semantics(
-        label: 'Logo: Honigdachs vor einem Schach-Springer',
+        label: context.l10n.logoSemantics,
         image: true,
         child: Image.asset(
           'assets/brand/muenze_400.webp',
@@ -594,7 +640,7 @@ class _KlangSchalterState extends State<KlangSchalter> {
         an ? Icons.volume_up_outlined : Icons.volume_off_outlined,
         size: 16,
       ),
-      label: Text(an ? 'Klang an' : 'Klang aus'),
+      label: Text(an ? context.l10n.soundOn : context.l10n.soundOff),
       style: TextButton.styleFrom(foregroundColor: HbcColors.inkMuted),
     );
   }
