@@ -242,5 +242,9 @@
   "soundOn": "Garsas įj.",
   "soundOff": "Garsas išj.",
   "startTagline": "Šachmatai su dantimis. Iš įrenginio į įrenginį.",
-  "logoSemantics": "Logotipas: medaus barsukas prieš šachmatų žirgą"
+  "logoSemantics": "Logotipas: medaus barsukas prieš šachmatų žirgą",
+  "updateTitel": "Yra nauja versija {version}",
+  "updateText": "Naršyklė atsisiunčia failą. Tada jį atidarykite ir bakstelėkite „Įdiegti“.",
+  "updateJetzt": "Atnaujinti dabar",
+  "updateSpaeter": "Vėliau"
 }

@@ -861,4 +861,19 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get logoSemantics =>
       'Logo: texugo-do-mel diante de um cavalo de xadrez';
+
+  @override
+  String updateTitel(String version) {
+    return 'Nova versão $version disponível';
+  }
+
+  @override
+  String get updateText =>
+      'O navegador baixa o arquivo. Depois abra-o e toque em “Instalar”.';
+
+  @override
+  String get updateJetzt => 'Atualizar agora';
+
+  @override
+  String get updateSpaeter => 'Mais tarde';
 }

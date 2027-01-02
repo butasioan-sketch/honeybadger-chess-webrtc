@@ -242,5 +242,9 @@
   "soundOn": "Dźwięk wł.",
   "soundOff": "Dźwięk wył.",
   "startTagline": "Szachy z pazurem. Z urządzenia na urządzenie.",
-  "logoSemantics": "Logo: miodożer przed szachowym skoczkiem"
+  "logoSemantics": "Logo: miodożer przed szachowym skoczkiem",
+  "updateTitel": "Dostępna nowa wersja {version}",
+  "updateText": "Przeglądarka pobierze plik. Potem otwórz go i stuknij „Zainstaluj”.",
+  "updateJetzt": "Aktualizuj teraz",
+  "updateSpaeter": "Później"
 }

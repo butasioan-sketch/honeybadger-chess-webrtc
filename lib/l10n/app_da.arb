@@ -242,5 +242,9 @@
   "soundOn": "Lyd til",
   "soundOff": "Lyd fra",
   "startTagline": "Skak med bid. Direkte fra enhed til enhed.",
-  "logoSemantics": "Logo: honninggrævling foran en skakspringer"
+  "logoSemantics": "Logo: honninggrævling foran en skakspringer",
+  "updateTitel": "Ny version {version} tilgængelig",
+  "updateText": "Browseren downloader filen. Åbn den derefter, og tryk på »Installer«.",
+  "updateJetzt": "Opdater nu",
+  "updateSpaeter": "Senere"
 }

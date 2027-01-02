@@ -242,5 +242,9 @@
   "soundOn": "Ses açık",
   "soundOff": "Ses kapalı",
   "startTagline": "Isıran satranç. Doğrudan cihazdan cihaza.",
-  "logoSemantics": "Logo: satranç atının önünde bal porsuğu"
+  "logoSemantics": "Logo: satranç atının önünde bal porsuğu",
+  "updateTitel": "Yeni sürüm {version} hazır",
+  "updateText": "Tarayıcı dosyayı indirir. Ardından dosyayı açın ve “Yükle”ye dokunun.",
+  "updateJetzt": "Şimdi güncelle",
+  "updateSpaeter": "Daha sonra"
 }

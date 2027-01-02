@@ -242,5 +242,9 @@
   "soundOn": "Zvok vklop",
   "soundOff": "Zvok izklop",
   "startTagline": "Šah z zobmi. Neposredno od naprave do naprave.",
-  "logoSemantics": "Logotip: medojed pred šahovskim skakačem"
+  "logoSemantics": "Logotip: medojed pred šahovskim skakačem",
+  "updateTitel": "Na voljo je nova različica {version}",
+  "updateText": "Brskalnik prenese datoteko. Nato jo odprite in se dotaknite »Namesti«.",
+  "updateJetzt": "Posodobi zdaj",
+  "updateSpaeter": "Pozneje"
 }

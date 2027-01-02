@@ -858,4 +858,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: ratel di hadapan kuda catur';
+
+  @override
+  String updateTitel(String version) {
+    return 'Versi baharu $version tersedia';
+  }
+
+  @override
+  String get updateText =>
+      'Pelayar memuat turun fail. Kemudian buka fail itu dan ketik “Pasang”.';
+
+  @override
+  String get updateJetzt => 'Kemas kini sekarang';
+
+  @override
+  String get updateSpaeter => 'Nanti';
 }

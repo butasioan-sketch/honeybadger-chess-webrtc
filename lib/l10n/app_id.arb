@@ -242,5 +242,9 @@
   "soundOn": "Suara aktif",
   "soundOff": "Suara mati",
   "startTagline": "Catur yang menggigit. Langsung antarperangkat.",
-  "logoSemantics": "Logo: luak madu di depan kuda catur"
+  "logoSemantics": "Logo: luak madu di depan kuda catur",
+  "updateTitel": "Versi baru {version} tersedia",
+  "updateText": "Browser mengunduh file. Lalu buka file itu dan ketuk “Instal”.",
+  "updateJetzt": "Perbarui sekarang",
+  "updateSpaeter": "Nanti"
 }

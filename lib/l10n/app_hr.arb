@@ -242,5 +242,9 @@
   "soundOn": "Zvuk uklj.",
   "soundOff": "Zvuk isklj.",
   "startTagline": "Šah sa zubima. Izravno s uređaja na uređaj.",
-  "logoSemantics": "Logo: medojed ispred šahovskog skakača"
+  "logoSemantics": "Logo: medojed ispred šahovskog skakača",
+  "updateTitel": "Dostupna je nova verzija {version}",
+  "updateText": "Preglednik preuzima datoteku. Zatim je otvori i dodirni „Instaliraj”.",
+  "updateJetzt": "Ažuriraj sada",
+  "updateSpaeter": "Kasnije"
 }

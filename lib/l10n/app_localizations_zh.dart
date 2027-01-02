@@ -828,4 +828,18 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get logoSemantics => '标志：国际象棋马前的蜜獾';
+
+  @override
+  String updateTitel(String version) {
+    return '新版本 $version 已推出';
+  }
+
+  @override
+  String get updateText => '浏览器会下载该文件。然后打开文件并点按“安装”。';
+
+  @override
+  String get updateJetzt => '立即更新';
+
+  @override
+  String get updateSpaeter => '稍后';
 }

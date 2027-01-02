@@ -835,4 +835,18 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get logoSemantics => '로고: 체스 나이트 앞의 벌꿀오소리';
+
+  @override
+  String updateTitel(String version) {
+    return '새 버전 사용 가능: $version';
+  }
+
+  @override
+  String get updateText => '브라우저가 파일을 내려받아요. 그다음 파일을 열고 \'설치\'를 탭하세요.';
+
+  @override
+  String get updateJetzt => '지금 업데이트';
+
+  @override
+  String get updateSpaeter => '나중에';
 }

@@ -242,5 +242,9 @@
   "soundOn": "声音开",
   "soundOff": "声音关",
   "startTagline": "有咬劲的国际象棋。设备之间直接连接。",
-  "logoSemantics": "标志：国际象棋马前的蜜獾"
+  "logoSemantics": "标志：国际象棋马前的蜜獾",
+  "updateTitel": "新版本 {version} 已推出",
+  "updateText": "浏览器会下载该文件。然后打开文件并点按“安装”。",
+  "updateJetzt": "立即更新",
+  "updateSpaeter": "稍后"
 }

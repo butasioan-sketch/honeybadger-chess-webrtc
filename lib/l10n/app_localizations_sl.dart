@@ -858,4 +858,19 @@ class AppLocalizationsSl extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logotip: medojed pred šahovskim skakačem';
+
+  @override
+  String updateTitel(String version) {
+    return 'Na voljo je nova različica $version';
+  }
+
+  @override
+  String get updateText =>
+      'Brskalnik prenese datoteko. Nato jo odprite in se dotaknite »Namesti«.';
+
+  @override
+  String get updateJetzt => 'Posodobi zdaj';
+
+  @override
+  String get updateSpaeter => 'Pozneje';
 }

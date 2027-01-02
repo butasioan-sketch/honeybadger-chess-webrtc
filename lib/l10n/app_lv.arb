@@ -242,5 +242,9 @@
   "soundOn": "Ar skaņu",
   "soundOff": "Bez skaņas",
   "startTagline": "Šahs ar zobiem. Tieši no ierīces uz ierīci.",
-  "logoSemantics": "Logotips: medus āpsis šaha zirga priekšā"
+  "logoSemantics": "Logotips: medus āpsis šaha zirga priekšā",
+  "updateTitel": "Pieejama jauna versija {version}",
+  "updateText": "Pārlūks lejupielādē failu. Pēc tam atveriet to un pieskarieties “Instalēt”.",
+  "updateJetzt": "Atjaunināt tagad",
+  "updateSpaeter": "Vēlāk"
 }

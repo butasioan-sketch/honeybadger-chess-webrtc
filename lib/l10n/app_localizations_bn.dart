@@ -851,4 +851,19 @@ class AppLocalizationsBn extends AppLocalizations {
 
   @override
   String get logoSemantics => 'লোগো: দাবার ঘোড়ার সামনে একটি হানি ব্যাজার';
+
+  @override
+  String updateTitel(String version) {
+    return 'নতুন সংস্করণ $version পাওয়া যাচ্ছে';
+  }
+
+  @override
+  String get updateText =>
+      'ব্রাউজার ফাইলটি ডাউনলোড করবে। তারপর সেটি খুলে “ইনস্টল”-এ ট্যাপ করুন।';
+
+  @override
+  String get updateJetzt => 'এখনই আপডেট করুন';
+
+  @override
+  String get updateSpaeter => 'পরে';
 }

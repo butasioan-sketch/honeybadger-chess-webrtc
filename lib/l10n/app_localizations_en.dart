@@ -851,4 +851,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: honey badger in front of a chess knight';
+
+  @override
+  String updateTitel(String version) {
+    return 'New version $version available';
+  }
+
+  @override
+  String get updateText =>
+      'Your browser downloads the file. Then open it and tap “Install”.';
+
+  @override
+  String get updateJetzt => 'Update now';
+
+  @override
+  String get updateSpaeter => 'Later';
 }

@@ -859,4 +859,19 @@ class AppLocalizationsHr extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: medojed ispred šahovskog skakača';
+
+  @override
+  String updateTitel(String version) {
+    return 'Dostupna je nova verzija $version';
+  }
+
+  @override
+  String get updateText =>
+      'Preglednik preuzima datoteku. Zatim je otvori i dodirni „Instaliraj”.';
+
+  @override
+  String get updateJetzt => 'Ažuriraj sada';
+
+  @override
+  String get updateSpaeter => 'Kasnije';
 }

@@ -242,5 +242,9 @@
   "soundOn": "Sauti: Ndiyo",
   "soundOff": "Sauti: Hapana",
   "startTagline": "Sataranji yenye makali. Moja kwa moja kati ya vifaa.",
-  "logoSemantics": "Nembo: nyegere mbele ya farasi wa sataranji"
+  "logoSemantics": "Nembo: nyegere mbele ya farasi wa sataranji",
+  "updateTitel": "Toleo jipya {version} linapatikana",
+  "updateText": "Kivinjari kinapakua faili. Kisha lifungue na uguse “Sakinisha”.",
+  "updateJetzt": "Sasisha sasa",
+  "updateSpaeter": "Baadaye"
 }

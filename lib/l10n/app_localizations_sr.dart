@@ -856,4 +856,19 @@ class AppLocalizationsSr extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Лого: медојед испред шаховског скакача';
+
+  @override
+  String updateTitel(String version) {
+    return 'Доступна је нова верзија $version';
+  }
+
+  @override
+  String get updateText =>
+      'Прегледач преузима датотеку. Затим је отвори и додирни „Инсталирај”.';
+
+  @override
+  String get updateJetzt => 'Ажурирај сада';
+
+  @override
+  String get updateSpaeter => 'Касније';
 }

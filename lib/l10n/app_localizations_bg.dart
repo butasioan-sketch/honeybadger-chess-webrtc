@@ -857,4 +857,19 @@ class AppLocalizationsBg extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Лого: медояд пред шахматен кон';
+
+  @override
+  String updateTitel(String version) {
+    return 'Налична е нова версия $version';
+  }
+
+  @override
+  String get updateText =>
+      'Браузърът изтегля файла. След това го отвори и докосни „Инсталиране“.';
+
+  @override
+  String get updateJetzt => 'Обнови сега';
+
+  @override
+  String get updateSpaeter => 'По-късно';
 }

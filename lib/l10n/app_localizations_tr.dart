@@ -852,4 +852,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: satranç atının önünde bal porsuğu';
+
+  @override
+  String updateTitel(String version) {
+    return 'Yeni sürüm $version hazır';
+  }
+
+  @override
+  String get updateText =>
+      'Tarayıcı dosyayı indirir. Ardından dosyayı açın ve “Yükle”ye dokunun.';
+
+  @override
+  String get updateJetzt => 'Şimdi güncelle';
+
+  @override
+  String get updateSpaeter => 'Daha sonra';
 }

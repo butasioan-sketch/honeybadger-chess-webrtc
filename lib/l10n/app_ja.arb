@@ -242,5 +242,9 @@
   "soundOn": "サウンドオン",
   "soundOff": "サウンドオフ",
   "startTagline": "噛みつくチェス。端末から端末へ直接。",
-  "logoSemantics": "ロゴ：チェスのナイトの前にいるラーテル"
+  "logoSemantics": "ロゴ：チェスのナイトの前にいるラーテル",
+  "updateTitel": "新しいバージョン {version} があります",
+  "updateText": "ブラウザがファイルをダウンロードします。その後ファイルを開いて「インストール」をタップしてください。",
+  "updateJetzt": "今すぐ更新",
+  "updateSpaeter": "後で"
 }

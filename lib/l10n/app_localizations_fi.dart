@@ -859,4 +859,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: mesimäyrä shakin ratsun edessä';
+
+  @override
+  String updateTitel(String version) {
+    return 'Uusi versio $version saatavilla';
+  }
+
+  @override
+  String get updateText =>
+      'Selain lataa tiedoston. Avaa se sitten ja napauta ”Asenna”.';
+
+  @override
+  String get updateJetzt => 'Päivitä nyt';
+
+  @override
+  String get updateSpaeter => 'Myöhemmin';
 }

@@ -242,5 +242,9 @@
   "soundOn": "Hang be",
   "soundOff": "Hang ki",
   "startTagline": "Sakk, ami harap. Közvetlenül eszközről eszközre.",
-  "logoSemantics": "Logó: mézborz egy sakkhuszár előtt"
+  "logoSemantics": "Logó: mézborz egy sakkhuszár előtt",
+  "updateTitel": "Új verzió érhető el: {version}",
+  "updateText": "A böngésző letölti a fájlt. Ezután nyisd meg, és koppints a „Telepítés” gombra.",
+  "updateJetzt": "Frissítés most",
+  "updateSpaeter": "Később"
 }

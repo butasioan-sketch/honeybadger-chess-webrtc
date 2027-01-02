@@ -860,4 +860,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: honingdas voor een schaakpaard';
+
+  @override
+  String updateTitel(String version) {
+    return 'Nieuwe versie $version beschikbaar';
+  }
+
+  @override
+  String get updateText =>
+      'De browser downloadt het bestand. Open het daarna en tik op ‘Installeren’.';
+
+  @override
+  String get updateJetzt => 'Nu bijwerken';
+
+  @override
+  String get updateSpaeter => 'Later';
 }

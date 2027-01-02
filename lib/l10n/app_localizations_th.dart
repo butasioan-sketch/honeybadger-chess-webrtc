@@ -848,4 +848,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get logoSemantics => 'โลโก้: ฮันนีแบดเจอร์หน้าม้าหมากรุก';
+
+  @override
+  String updateTitel(String version) {
+    return 'มีเวอร์ชันใหม่ $version';
+  }
+
+  @override
+  String get updateText =>
+      'เบราว์เซอร์จะดาวน์โหลดไฟล์ จากนั้นเปิดไฟล์แล้วแตะ “ติดตั้ง”';
+
+  @override
+  String get updateJetzt => 'อัปเดตเลย';
+
+  @override
+  String get updateSpaeter => 'ไว้ทีหลัง';
 }

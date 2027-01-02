@@ -242,5 +242,9 @@
   "soundOn": "Fuaim ar siúl",
   "soundOff": "Fuaim múchta",
   "startTagline": "Ficheall le greim. Díreach ó ghléas go gléas.",
-  "logoSemantics": "Lógó: broc meala os comhair ridire fichille"
+  "logoSemantics": "Lógó: broc meala os comhair ridire fichille",
+  "updateTitel": "Leagan nua ar fáil: {version}",
+  "updateText": "Íoslódálann an brabhsálaí an comhad. Ansin oscail é agus tapáil “Suiteáil”.",
+  "updateJetzt": "Nuashonraigh anois",
+  "updateSpaeter": "Níos déanaí"
 }

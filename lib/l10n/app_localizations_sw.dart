@@ -863,4 +863,19 @@ class AppLocalizationsSw extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Nembo: nyegere mbele ya farasi wa sataranji';
+
+  @override
+  String updateTitel(String version) {
+    return 'Toleo jipya $version linapatikana';
+  }
+
+  @override
+  String get updateText =>
+      'Kivinjari kinapakua faili. Kisha lifungue na uguse “Sakinisha”.';
+
+  @override
+  String get updateJetzt => 'Sasisha sasa';
+
+  @override
+  String get updateSpaeter => 'Baadaye';
 }

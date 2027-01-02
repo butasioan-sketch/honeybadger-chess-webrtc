@@ -851,4 +851,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get logoSemantics => 'لوگو: گورکن عسل‌خوار جلوی اسب شطرنج';
+
+  @override
+  String updateTitel(String version) {
+    return 'نسخهٔ جدید $version آماده است';
+  }
+
+  @override
+  String get updateText =>
+      'مرورگر فایل را دانلود می‌کند. سپس آن را باز کنید و روی «نصب» بزنید.';
+
+  @override
+  String get updateJetzt => 'همین حالا به‌روزرسانی شود';
+
+  @override
+  String get updateSpaeter => 'بعداً';
 }

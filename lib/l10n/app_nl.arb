@@ -242,5 +242,9 @@
   "soundOn": "Geluid aan",
   "soundOff": "Geluid uit",
   "startTagline": "Schaken met pit. Rechtstreeks tussen apparaten.",
-  "logoSemantics": "Logo: honingdas voor een schaakpaard"
+  "logoSemantics": "Logo: honingdas voor een schaakpaard",
+  "updateTitel": "Nieuwe versie {version} beschikbaar",
+  "updateText": "De browser downloadt het bestand. Open het daarna en tik op ‘Installeren’.",
+  "updateJetzt": "Nu bijwerken",
+  "updateSpaeter": "Later"
 }

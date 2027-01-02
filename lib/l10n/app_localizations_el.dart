@@ -867,4 +867,19 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get logoSemantics =>
       'Λογότυπο: μελισσοφάγος ασβός μπροστά σε έναν ίππο του σκακιού';
+
+  @override
+  String updateTitel(String version) {
+    return 'Νέα έκδοση $version διαθέσιμη';
+  }
+
+  @override
+  String get updateText =>
+      'Το πρόγραμμα περιήγησης κατεβάζει το αρχείο. Μετά άνοιξέ το και πάτησε «Εγκατάσταση».';
+
+  @override
+  String get updateJetzt => 'Ενημέρωση τώρα';
+
+  @override
+  String get updateSpaeter => 'Αργότερα';
 }

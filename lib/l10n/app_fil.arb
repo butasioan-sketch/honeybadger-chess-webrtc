@@ -242,5 +242,9 @@
   "soundOn": "Tunog: on",
   "soundOff": "Tunog: off",
   "startTagline": "Chess na may kagat. Diretso, device sa device.",
-  "logoSemantics": "Logo: honey badger sa harap ng kabayo sa chess"
+  "logoSemantics": "Logo: honey badger sa harap ng kabayo sa chess",
+  "updateTitel": "May bagong bersyon: {version}",
+  "updateText": "Ida-download ng browser ang file. Pagkatapos, buksan ito at i-tap ang “I-install”.",
+  "updateJetzt": "I-update ngayon",
+  "updateSpaeter": "Mamaya"
 }

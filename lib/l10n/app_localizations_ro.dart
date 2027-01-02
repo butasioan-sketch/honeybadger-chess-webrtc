@@ -861,4 +861,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: bursuc de miere în fața unui cal de șah';
+
+  @override
+  String updateTitel(String version) {
+    return 'Versiune nouă disponibilă: $version';
+  }
+
+  @override
+  String get updateText =>
+      'Browserul descarcă fișierul. Apoi deschide-l și atinge „Instalează”.';
+
+  @override
+  String get updateJetzt => 'Actualizează acum';
+
+  @override
+  String get updateSpaeter => 'Mai târziu';
 }

@@ -242,5 +242,9 @@
   "soundOn": "Son activé",
   "soundOff": "Son coupé",
   "startTagline": "Les échecs qui mordent. D'appareil à appareil.",
-  "logoSemantics": "Logo : ratel (blaireau à miel) devant un cavalier d'échecs"
+  "logoSemantics": "Logo : ratel (blaireau à miel) devant un cavalier d'échecs",
+  "updateTitel": "Nouvelle version {version} disponible",
+  "updateText": "Le navigateur télécharge le fichier. Ouvre-le ensuite et touche « Installer ».",
+  "updateJetzt": "Mettre à jour maintenant",
+  "updateSpaeter": "Plus tard"
 }

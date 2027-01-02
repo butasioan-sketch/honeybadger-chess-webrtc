@@ -859,4 +859,19 @@ class AppLocalizationsFil extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: honey badger sa harap ng kabayo sa chess';
+
+  @override
+  String updateTitel(String version) {
+    return 'May bagong bersyon: $version';
+  }
+
+  @override
+  String get updateText =>
+      'Ida-download ng browser ang file. Pagkatapos, buksan ito at i-tap ang “I-install”.';
+
+  @override
+  String get updateJetzt => 'I-update ngayon';
+
+  @override
+  String get updateSpaeter => 'Mamaya';
 }

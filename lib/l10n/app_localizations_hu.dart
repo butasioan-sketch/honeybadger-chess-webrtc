@@ -858,4 +858,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logó: mézborz egy sakkhuszár előtt';
+
+  @override
+  String updateTitel(String version) {
+    return 'Új verzió érhető el: $version';
+  }
+
+  @override
+  String get updateText =>
+      'A böngésző letölti a fájlt. Ezután nyisd meg, és koppints a „Telepítés” gombra.';
+
+  @override
+  String get updateJetzt => 'Frissítés most';
+
+  @override
+  String get updateSpaeter => 'Később';
 }

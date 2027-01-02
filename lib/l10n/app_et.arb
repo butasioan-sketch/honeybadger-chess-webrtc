@@ -242,5 +242,9 @@
   "soundOn": "Heli sees",
   "soundOff": "Heli väljas",
   "startTagline": "Male, mis hammustab. Otse seadmest seadmesse.",
-  "logoSemantics": "Logo: meemäger maleratsu ees"
+  "logoSemantics": "Logo: meemäger maleratsu ees",
+  "updateTitel": "Uus versioon {version} on saadaval",
+  "updateText": "Brauser laadib faili alla. Seejärel ava see ja puuduta „Installi“.",
+  "updateJetzt": "Uuenda kohe",
+  "updateSpaeter": "Hiljem"
 }

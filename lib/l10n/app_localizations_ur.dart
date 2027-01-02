@@ -852,4 +852,19 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get logoSemantics => 'لوگو: شطرنج کے گھوڑے کے سامنے شہد خور بجو';
+
+  @override
+  String updateTitel(String version) {
+    return 'نیا ورژن $version دستیاب ہے';
+  }
+
+  @override
+  String get updateText =>
+      'براؤزر فائل ڈاؤن لوڈ کرے گا۔ پھر اسے کھولیں اور ”انسٹال کریں“ پر ٹیپ کریں۔';
+
+  @override
+  String get updateJetzt => 'ابھی اپ ڈیٹ کریں';
+
+  @override
+  String get updateSpaeter => 'بعد میں';
 }

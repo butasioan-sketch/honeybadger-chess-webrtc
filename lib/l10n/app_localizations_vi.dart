@@ -852,4 +852,19 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: lửng mật trước quân mã cờ vua';
+
+  @override
+  String updateTitel(String version) {
+    return 'Đã có phiên bản mới $version';
+  }
+
+  @override
+  String get updateText =>
+      'Trình duyệt sẽ tải tệp xuống. Sau đó mở tệp và chạm vào “Cài đặt”.';
+
+  @override
+  String get updateJetzt => 'Cập nhật ngay';
+
+  @override
+  String get updateSpaeter => 'Để sau';
 }

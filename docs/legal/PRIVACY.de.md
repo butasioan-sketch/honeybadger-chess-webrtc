@@ -124,13 +124,29 @@ lit. f DSGVO). Vercel kann diese Daten auch in den USA verarbeiten.
 Die Web-Version lädt alle Schrift- und Programmdateien von der eigenen
 Adresse. Es werden keine Dateien von fremden Servern nachgeladen.
 
+## Update-Prüfung der Android-App [prüfen lassen]
+
+Die Android-App (APK) fragt bei jedem Start und beim Zurückkehren in die
+App (dann höchstens alle 6 Stunden) die kleine Datei
+honey-badger-chess.vercel.app/apk-version.json ab. Sie enthält nur die
+neueste Versionsnummer, die Download-Adressen, eine Prüfsumme und
+gegebenenfalls einen kurzen Hinweistext. Die App sendet dabei keine
+Kennung, kein Konto und keine Spieldaten. Wie bei jedem Seitenaufruf
+verarbeitet Vercel dabei die IP-Adresse, den Zeitpunkt und die abgerufene
+Datei (siehe Web-Version; Art. 6 Abs. 1 lit. f DSGVO, berechtigtes Interesse:
+Hinweis auf Fehlerbehebungen und Sicherheitsupdates) [prüfen lassen].
+Gibt es eine neuere Version, zeigt die App einen Hinweis. Erst wenn du
+„Jetzt aktualisieren“ tippst, öffnet dein Browser die Download-Adresse bei
+GitHub; dann gilt der Datenschutz von GitHub. Installiert wird nur, wenn du in Android
+auf „Installieren“ tippst. Die Web-Version prüft nicht.
+
 ## Deine Rechte
 
 Du hast das Recht auf Auskunft, Berichtigung, Löschung und Einschränkung der
 Verarbeitung deiner personenbezogenen Daten, auf Datenübertragbarkeit und
 auf Widerspruch gegen die Verarbeitung, sowie ein Beschwerderecht bei einer
-Datenschutz-Aufsichtsbehörde. Da die App keine Daten an einen Server von
-uns sendet, liegen bei uns in der Regel keine personenbezogenen Daten von
+Datenschutz-Aufsichtsbehörde. Da die App außer der Update-Prüfung (ohne Kennung) keine Daten an einen
+Server von uns sendet, liegen bei uns in der Regel keine personenbezogenen Daten von
 dir vor.
 
 Zuständige Aufsichtsbehörde: Landesbeauftragte für Datenschutz und

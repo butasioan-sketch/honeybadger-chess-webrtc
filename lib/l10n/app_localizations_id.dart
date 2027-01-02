@@ -851,4 +851,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get logoSemantics => 'Logo: luak madu di depan kuda catur';
+
+  @override
+  String updateTitel(String version) {
+    return 'Versi baru $version tersedia';
+  }
+
+  @override
+  String get updateText =>
+      'Browser mengunduh file. Lalu buka file itu dan ketuk “Instal”.';
+
+  @override
+  String get updateJetzt => 'Perbarui sekarang';
+
+  @override
+  String get updateSpaeter => 'Nanti';
 }

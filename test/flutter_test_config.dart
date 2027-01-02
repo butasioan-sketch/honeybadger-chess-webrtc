@@ -5,6 +5,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:honey_badger_chess/l10n/l10n.dart';
 import 'package:honey_badger_chess/l10n/sprache.dart';
 import 'package:honey_badger_chess/main.dart';
+import 'package:honey_badger_chess/update/update_hinweis.dart';
 
 /// Gilt für alle Tests: Zier-Animationen aus, damit pumpAndSettle endet.
 /// Testsprache ist Deutsch (Gerätesprache im Test = de), damit die
@@ -12,6 +13,8 @@ import 'package:honey_badger_chess/main.dart';
 /// Sprachen setzen die Sprache selbst (test/sprachen_test.dart).
 Future<void> testExecutable(FutureOr<void> Function() testMain) async {
   hbcDauerAnimationen = false;
+  // Keine echte Update-Prüfung im Test (update_test.dart nutzt Fakes).
+  hbcUpdatePruefer = null;
   final dispatcher =
       TestWidgetsFlutterBinding.ensureInitialized().platformDispatcher;
   setUp(() {

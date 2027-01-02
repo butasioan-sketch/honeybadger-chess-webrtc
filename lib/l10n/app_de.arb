@@ -1126,5 +1126,27 @@
   "logoSemantics": "Logo: Honigdachs vor einem Schach-Springer",
   "@logoSemantics": {
     "description": "Screenreader-Beschreibung des Logos. Springer = Schachfigur (knight)."
+  },
+  "updateTitel": "Neue Version {version} verfügbar",
+  "@updateTitel": {
+    "description": "Titel des Hinweises, wenn eine neuere Android-APK bereitsteht. {version} = Versionsname, z. B. 1.0.0-beta.",
+    "placeholders": {
+      "version": {
+        "type": "String",
+        "example": "1.0.0-beta"
+      }
+    }
+  },
+  "updateText": "Der Browser lädt die Datei herunter. Öffne sie danach und tippe auf „Installieren“.",
+  "@updateText": {
+    "description": "Erklärung im Update-Hinweis: Der Browser lädt die APK, danach tippt man in Android auf den Knopf „Installieren“ (Android-Systemtext)."
+  },
+  "updateJetzt": "Jetzt aktualisieren",
+  "@updateJetzt": {
+    "description": "Knopf im Update-Hinweis: öffnet die neue APK im Browser."
+  },
+  "updateSpaeter": "Später",
+  "@updateSpaeter": {
+    "description": "Knopf im Update-Hinweis: bis zum nächsten App-Start nicht mehr fragen."
   }
 }

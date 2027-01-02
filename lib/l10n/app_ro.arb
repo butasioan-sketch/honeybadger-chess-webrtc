@@ -242,5 +242,9 @@
   "soundOn": "Sunet pornit",
   "soundOff": "Sunet oprit",
   "startTagline": "Șah cu colți. De la dispozitiv la dispozitiv.",
-  "logoSemantics": "Logo: bursuc de miere în fața unui cal de șah"
+  "logoSemantics": "Logo: bursuc de miere în fața unui cal de șah",
+  "updateTitel": "Versiune nouă disponibilă: {version}",
+  "updateText": "Browserul descarcă fișierul. Apoi deschide-l și atinge „Instalează”.",
+  "updateJetzt": "Actualizează acum",
+  "updateSpaeter": "Mai târziu"
 }
