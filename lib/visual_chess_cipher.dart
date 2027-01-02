@@ -6,6 +6,7 @@ import 'dart:typed_data';
 import 'package:chess/chess.dart' as ch;
 import 'package:cryptography/cryptography.dart';
 import 'package:meta/meta.dart' show visibleForTesting;
+import 'l10n/l10n.dart';
 
 /// Der "visuelle Cipher": eine mit Passwort verschluesselte Nachricht wird
 /// als Folge legaler Schachzuege ab der Grundstellung dargestellt (UCI-
@@ -162,18 +163,11 @@ List<String> _bigIntToMoves(BigInt value) {
   var remaining = value;
   while (remaining > BigInt.zero) {
     if (moves.length >= maxCipherPlies) {
-      throw VisualChessCipherError(
-        'Nachricht zu lang für den visuellen Cipher (Limit: '
-        '$maxCipherPlies Halbzuege). Bitte kuerzere Nachricht oder '
-        'kuerzeres Passwort verwenden.',
-      );
+      throw VisualChessCipherError(tr.cipherErrorTooLong(maxCipherPlies));
     }
     final alphabet = _cipherAlphabet(game);
     if (alphabet.isEmpty) {
-      throw VisualChessCipherError(
-        'Der Cipher ist mitten in der Kodierung in eine Endstellung '
-        '(Matt/Patt) geraten. Bitte Nachricht oder Passwort aendern.',
-      );
+      throw VisualChessCipherError(tr.cipherErrorTerminal);
     }
     final count = BigInt.from(alphabet.length);
     final idx = (remaining % count).toInt();
@@ -193,10 +187,7 @@ BigInt _movesToBigInt(List<String> moves) {
     final alphabet = _cipherAlphabet(game);
     final idx = alphabet.indexWhere((m) => moveKey(m) == key);
     if (idx == -1) {
-      throw VisualChessCipherError(
-        'Ungültiger oder an dieser Stelle unmöglicher Zug in der '
-        'Zugfolge: "$key".',
-      );
+      throw VisualChessCipherError(tr.cipherErrorInvalidMove(key));
     }
     counts.add(alphabet.length);
     indices.add(idx);
@@ -218,7 +209,7 @@ const int _maxEncodeAttempts = 20;
 void _requireMinPassphraseLength(String passphrase) {
   if (passphrase.length < minPassphraseLength) {
     throw VisualChessCipherError(
-      'Passwort zu kurz (mind. $minPassphraseLength Zeichen).',
+      tr.cipherPasswordTooShort(minPassphraseLength),
     );
   }
 }
@@ -256,8 +247,7 @@ Future<List<String>> encodeTextAsMoves(
       lastError = e;
     }
   }
-  throw lastError ??
-      VisualChessCipherError('Unbekannter Fehler bei der Cipher-Kodierung.');
+  throw lastError ?? VisualChessCipherError(tr.cipherErrorUnknown);
 }
 
 /// Entschluesselt eine mit [encodeTextAsMoves] erzeugte Zugfolge. Wirft
@@ -270,23 +260,16 @@ Future<String> decodeMovesAsText(List<String> moves, String passphrase) async {
   // Quelle) koennte beliebig lang sein - ohne diese Pruefung wuerde
   // _movesToBigInt versuchen, sie komplett zu verarbeiten (DoS).
   if (moves.length > maxCipherPlies) {
-    throw VisualChessCipherError(
-      'Zu viele Züge für den visuellen Cipher (Limit: $maxCipherPlies '
-      'Halbzuege).',
-    );
+    throw VisualChessCipherError(tr.cipherErrorTooManyMoves(maxCipherPlies));
   }
   final framed = _bigIntToBytes(_movesToBigInt(moves));
   if (framed.length < 5 || framed[0] != 0x01) {
-    throw VisualChessCipherError(
-      'Keine gueltige Cipher-Zugfolge (Kopfdaten fehlen oder falsch).',
-    );
+    throw VisualChessCipherError(tr.cipherErrorNoHeader);
   }
   final payloadLength =
       (framed[1] << 24) | (framed[2] << 16) | (framed[3] << 8) | framed[4];
   if (framed.length != 5 + payloadLength || payloadLength < _saltLength) {
-    throw VisualChessCipherError(
-      'Beschädigte Cipher-Daten (Länge passt nicht zur Kopfangabe).',
-    );
+    throw VisualChessCipherError(tr.cipherErrorCorrupt);
   }
   final payload = framed.sublist(5);
   final salt = payload.sublist(0, _saltLength);
@@ -301,6 +284,6 @@ Future<String> decodeMovesAsText(List<String> moves, String passphrase) async {
     final clear = await _cipher.decrypt(box, secretKey: key);
     return utf8.decode(clear);
   } catch (_) {
-    throw VisualChessCipherError('Falsches Passwort oder beschaedigte Daten.');
+    throw VisualChessCipherError(tr.cipherErrorWrongPassword);
   }
 }

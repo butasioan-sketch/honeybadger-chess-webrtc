@@ -5,6 +5,7 @@ import 'dart:math' as math;
 
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import '../l10n/l10n.dart';
 import '../ui/hbc_theme.dart';
 import 'package:chess/chess.dart' as ch;
 
@@ -79,17 +80,19 @@ final List<String> alleFigurBilder = [
       'assets/figuren/$f${k}_00.webp',
 ];
 
-const _figurName = {
-  'k': 'König',
-  'q': 'Dame',
-  'r': 'Turm',
-  'b': 'Läufer',
-  'n': 'Springer',
-  'p': 'Bauer',
+/// Schlüssel für die ICU-Auswahl in pieceWhite/pieceBlack (app_de.arb).
+const _figurSchluessel = {
+  'k': 'king',
+  'q': 'queen',
+  'r': 'rook',
+  'b': 'bishop',
+  'n': 'knight',
+  'p': 'pawn',
 };
 
 /// Was eine Bildschirmleser-Stimme für ein Feld ansagt, z. B.
 /// „e2, weißer Bauer, ausgewählt“ oder „e4, leer, Zug möglich“.
+/// Ohne BuildContext aufrufbar: nutzt die aktuelle App-Sprache ([tr]).
 String feldBeschreibung(
   String square,
   ch.Piece? piece, {
@@ -97,21 +100,22 @@ String feldBeschreibung(
   bool ziel = false,
   bool letzterZug = false,
 }) {
+  final l = tr;
   final teile = <String>[square];
   if (piece == null) {
-    teile.add('leer');
+    teile.add(l.squareEmpty);
   } else {
-    final weiss = piece.color == ch.Chess.WHITE;
-    final name = _figurName[piece.type.name] ?? 'Figur';
-    final weiblich = name == 'Dame';
+    final art = _figurSchluessel[piece.type.name] ?? 'other';
     teile.add(
-      '${weiss ? (weiblich ? 'weiße' : 'weißer') : (weiblich ? 'schwarze' : 'schwarzer')} $name',
+      piece.color == ch.Chess.WHITE ? l.pieceWhite(art) : l.pieceBlack(art),
     );
   }
-  if (ausgewaehlt) teile.add('ausgewählt');
-  if (ziel) teile.add(piece == null ? 'Zug möglich' : 'schlagen möglich');
-  if (letzterZug) teile.add('letzter Zug');
-  return teile.join(', ');
+  if (ausgewaehlt) teile.add(l.squareSelected);
+  if (ziel) {
+    teile.add(piece == null ? l.squareMovePossible : l.squareCapturePossible);
+  }
+  if (letzterZug) teile.add(l.squareLastMove);
+  return teile.join(l.listSeparator);
 }
 
 /// Farben des Bretts „Münze“: abgeleitet vom Logo (Obsidian, gebürstetes
@@ -195,6 +199,16 @@ class ChessBoardView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Das Brett ist immer links-nach-rechts: a1 bleibt aus Sicht von Weiß
+    // unten links, auch wenn die App auf Arabisch, Hebräisch, Persisch oder
+    // Urdu (rechts-nach-links) läuft. Schach-Koordinaten sind international.
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: _baueBrett(),
+    );
+  }
+
+  Widget _baueBrett() {
     return LayoutBuilder(
       builder: (context, constraints) {
         final seite = constraints.biggest.shortestSide;

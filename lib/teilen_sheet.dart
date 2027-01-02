@@ -8,6 +8,7 @@ import 'package:qr_flutter/qr_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'l10n/l10n.dart';
 import 'teilen.dart';
 import 'ui/hbc_theme.dart';
 
@@ -71,7 +72,7 @@ class TeilenSheet extends StatelessWidget {
       ok = false;
     }
     if (!ok && context.mounted) {
-      _meldung(context, 'Konnte nicht geöffnet werden - Link kopieren geht.');
+      _meldung(context, context.l10n.shareOpenFailed);
     }
   }
 
@@ -80,19 +81,20 @@ class TeilenSheet extends StatelessWidget {
       await systemTeilen(teilenText(url));
     } catch (_) {
       if (context.mounted) {
-        _meldung(context, 'Teilen-Menü nicht verfügbar - Link kopieren geht.');
+        _meldung(context, context.l10n.shareMenuUnavailable);
       }
     }
   }
 
   Future<void> _kopieren(BuildContext context) async {
     await Clipboard.setData(ClipboardData(text: url));
-    if (context.mounted) _meldung(context, 'Link kopiert');
+    if (context.mounted) _meldung(context, context.l10n.linkCopied);
   }
 
   @override
   Widget build(BuildContext context) {
     final links = teilenLinks(url);
+    final l = context.l10n;
     return SafeArea(
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 32),
@@ -100,16 +102,12 @@ class TeilenSheet extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            const Text(
-              'Honey Badger Chess teilen',
-              style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            Text(
+              l.shareTitle,
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 8),
-            Text(
-              'Schick die App an Freunde - oder lass sie den QR-Code '
-              'scannen. Erst wenn du tippst, öffnet sich die gewählte App.',
-              style: TextStyle(color: HbcColors.inkMuted),
-            ),
+            Text(l.shareIntro, style: TextStyle(color: HbcColors.inkMuted)),
             const SizedBox(height: 16),
             _TeilenKnopf(
               key: const Key('teilen-whatsapp'),
@@ -128,21 +126,19 @@ class TeilenSheet extends StatelessWidget {
             _TeilenKnopf(
               key: const Key('teilen-system'),
               icon: Icons.ios_share,
-              label: 'Weitere Apps (Teilen-Menü)',
+              label: l.shareMoreApps,
               onPressed: () => _system(context),
             ),
             const SizedBox(height: 4),
             Text(
-              'Instagram, TikTok und Telegram haben keinen eigenen '
-              'Teilen-Link. Sie erscheinen nur im Teilen-Menü, wenn sie '
-              'auf dem Gerät installiert sind.',
+              l.shareNoLinkApps,
               style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
             ),
             const SizedBox(height: 8),
             _TeilenKnopf(
               key: const Key('teilen-kopieren'),
               icon: Icons.copy,
-              label: 'Link kopieren',
+              label: l.copyLink,
               onPressed: () => _kopieren(context),
             ),
             const SizedBox(height: 8),
@@ -161,8 +157,7 @@ class TeilenSheet extends StatelessWidget {
             const SizedBox(height: 8),
             Center(
               child: Text(
-                'Mit der Handy-Kamera scannen, um die App zu öffnen.\n'
-                'Der QR-Code entsteht auf deinem Gerät.',
+                l.shareQrHint,
                 textAlign: TextAlign.center,
                 style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
               ),
@@ -211,7 +206,7 @@ class HbcQrCode extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Semantics(
-      label: 'QR-Code: $daten',
+      label: context.l10n.qrCodeSemantics(daten),
       image: true,
       child: ExcludeSemantics(
         child: ClipRRect(

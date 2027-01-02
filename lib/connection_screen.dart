@@ -9,6 +9,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 import 'crypto_service.dart';
 import 'hbc_feedback.dart';
+import 'l10n/l10n.dart';
 import 'online_game_screen.dart';
 import 'ui/hbc_theme.dart';
 
@@ -28,7 +29,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
   bool _connected = false;
   bool _fingerprintConfirmed = false;
   bool _busy = false;
-  String _status = 'Noch nicht verbunden';
+  String _status = tr.connNotConnected;
 
   // Nur als Host gesetzt: eigener Public Key + eigene Angebots-SDP, damit
   // _hostAcceptAnswer() spaeter das vollstaendige Handschlag-Transkript
@@ -91,7 +92,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         setState(() {
           _connected = false;
           _fingerprintConfirmed = false;
-          _status = 'Verbindung getrennt';
+          _status = tr.connDisconnected;
         });
       }
     };
@@ -111,10 +112,10 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
           return;
         }
         if (!mounted) return;
-        setState(() => _log.add('Freund:  $clear'));
+        setState(() => _log.add(tr.connChatFriend(clear)));
       } catch (e) {
         if (!mounted) return;
-        setState(() => _log.add('[nicht entschluesselbar]'));
+        setState(() => _log.add(tr.connNotDecryptable));
       }
     };
     ch.onDataChannelState = (state) {
@@ -122,8 +123,8 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         setState(() {
           _connected = true;
           _status = _crypto.isReady
-              ? 'Verbunden & Ende-zu-Ende verschlüsselt.'
-              : 'Verbunden (kein Schlüssel!).';
+              ? tr.connConnectedE2e
+              : tr.connConnectedNoKey;
         });
       }
     };
@@ -133,7 +134,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     setState(() {
       _busy = true;
       _role = _Role.host;
-      _status = 'Erstelle Einladung ...';
+      _status = tr.connCreatingInvite;
     });
     _crypto.setRole(isHost: true);
     await _crypto.generateKeyPair();
@@ -150,7 +151,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     setState(() {
       _localCode = _encodeSignal(full, myPub);
       _busy = false;
-      _status = 'Einladungs-Code bereit. An Freund schicken.';
+      _status = tr.connInviteReady;
     });
   }
 
@@ -158,7 +159,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     if (_remoteCtrl.text.trim().isEmpty) return;
     setState(() {
       _busy = true;
-      _status = 'Verbinde ...';
+      _status = tr.connConnecting;
     });
     try {
       final data = _decodeSignal(_remoteCtrl.text);
@@ -188,12 +189,12 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       );
       setState(() {
         _busy = false;
-        _status = 'Schlüssel ausgetauscht, verbinde ...';
+        _status = tr.connKeysExchanged;
       });
     } catch (e) {
       setState(() {
         _busy = false;
-        _status = 'Fehler: Antwort-Code ungueltig';
+        _status = tr.connErrorAnswerInvalid;
       });
     }
   }
@@ -203,7 +204,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     setState(() {
       _busy = true;
       _role = _Role.guest;
-      _status = 'Erstelle Antwort ...';
+      _status = tr.connCreatingAnswer;
     });
     _crypto.setRole(isHost: false);
     try {
@@ -242,12 +243,12 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         _localCode = _encodeSignal(full, myPub);
         _remoteCtrl.clear();
         _busy = false;
-        _status = 'Antwort-Code bereit. Zurück schicken.';
+        _status = tr.connAnswerReady;
       });
     } catch (e) {
       setState(() {
         _busy = false;
-        _status = 'Fehler: Einladungs-Code ungueltig';
+        _status = tr.connErrorInviteInvalid;
       });
     }
   }
@@ -264,7 +265,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     _channel!.send(RTCDataChannelMessage(encrypted));
     if (!mounted) return;
     setState(() {
-      _log.add('Ich:  $text');
+      _log.add(tr.connChatMe(text));
       _lastCipher = encrypted;
       _msgCtrl.clear();
     });
@@ -273,9 +274,9 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
   void _copy(String text) {
     Clipboard.setData(ClipboardData(text: text));
     ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(
-        content: Text('Code kopiert'),
-        duration: Duration(seconds: 1),
+      SnackBar(
+        content: Text(context.l10n.codeCopied),
+        duration: const Duration(seconds: 1),
       ),
     );
   }
@@ -304,8 +305,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       _fingerprintConfirmed = false;
       _role = _Role.none;
       _localCode = '';
-      _status =
-          'Verbindung abgebrochen - Sicherheitscode stimmte nicht überein.';
+      _status = tr.connAbortedMismatch;
     });
   }
 
@@ -326,8 +326,9 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Scaffold(
-      appBar: AppBar(title: const Text('Online verbinden (verschlüsselt)')),
+      appBar: AppBar(title: Text(l.connTitle)),
       body: SingleChildScrollView(
         padding: const EdgeInsets.all(16),
         child: Column(
@@ -347,30 +348,30 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
             ),
             const SizedBox(height: 16),
             if (_connected && _crypto.isReady && !_fingerprintConfirmed)
-              ..._fingerprintUi(),
+              ..._fingerprintUi(l),
             if (_connected && _fingerprintConfirmed && _role == _Role.host)
               Padding(
                 padding: const EdgeInsets.only(bottom: 16),
                 child: ElevatedButton.icon(
                   onPressed: _startAsHost,
                   icon: const Icon(Icons.sports_esports),
-                  label: const Text('SCHACH STARTEN'),
+                  label: Text(l.connStartChess),
                   style: ElevatedButton.styleFrom(
                     padding: const EdgeInsets.symmetric(vertical: 16),
                   ),
                 ),
               ),
-            if (_role == _Role.none) ..._roleChooser(),
-            if (_role == _Role.host) ..._hostUi(),
-            if (_role == _Role.guest) ..._guestUi(),
-            if (_connected && _fingerprintConfirmed) ..._chatUi(),
+            if (_role == _Role.none) ..._roleChooser(l),
+            if (_role == _Role.host) ..._hostUi(l),
+            if (_role == _Role.guest) ..._guestUi(l),
+            if (_connected && _fingerprintConfirmed) ..._chatUi(l),
           ],
         ),
       ),
     );
   }
 
-  List<Widget> _fingerprintUi() => [
+  List<Widget> _fingerprintUi(AppLocalizations l) => [
     Padding(
       padding: const EdgeInsets.only(bottom: 16),
       child: Container(
@@ -381,16 +382,13 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         ),
         child: Column(
           children: [
-            const Text(
-              'Sicherheitscode vergleichen',
-              style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
+            Text(
+              l.fingerprintCompareTitle,
+              style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16),
             ),
             const SizedBox(height: 8),
             Text(
-              'Lies diesen Code deinem Freund vor - persönlich oder über '
-              'einen anderen Kanal als den Einladungs-Code. Nur wenn beide '
-              'Seiten denselben Code sehen, ist die Verbindung sicher vor '
-              'einem Mittelsmann.',
+              l.fingerprintCompareBody,
               style: TextStyle(color: HbcColors.inkMuted, fontSize: 12),
             ),
             const SizedBox(height: 12),
@@ -409,7 +407,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
                 Expanded(
                   child: OutlinedButton(
                     onPressed: _rejectFingerprint,
-                    child: const Text('Stimmt NICHT überein'),
+                    child: Text(l.fingerprintNoMatch),
                   ),
                 ),
                 const SizedBox(width: 12),
@@ -422,7 +420,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
                           ? Colors.white
                           : HbcColors.obsidian,
                     ),
-                    child: const Text('Stimmt überein'),
+                    child: Text(l.fingerprintMatch),
                   ),
                 ),
               ],
@@ -433,19 +431,15 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     ),
   ];
 
-  List<Widget> _roleChooser() => [
-    Text(
-      'Einer lädt ein, der andere tritt bei. Die Schlüssel reisen im Code '
-      'mit - ab dem Handschlag ist alles Ende-zu-Ende verschlüsselt.',
-      style: TextStyle(color: HbcColors.inkMuted),
-    ),
+  List<Widget> _roleChooser(AppLocalizations l) => [
+    Text(l.connRoleIntro, style: TextStyle(color: HbcColors.inkMuted)),
     const SizedBox(height: 20),
     ElevatedButton(
       onPressed: _busy ? null : _startHost,
       style: ElevatedButton.styleFrom(
         padding: const EdgeInsets.symmetric(vertical: 14),
       ),
-      child: const Text('Einladen (Code erstellen)'),
+      child: Text(l.connInviteButton),
     ),
     const SizedBox(height: 12),
     OutlinedButton(
@@ -453,11 +447,11 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       style: OutlinedButton.styleFrom(
         padding: const EdgeInsets.symmetric(vertical: 14),
       ),
-      child: const Text('Beitreten (Code eingeben)'),
+      child: Text(l.connJoinButton),
     ),
   ];
 
-  List<Widget> _codeBox(String label, String code) => [
+  List<Widget> _codeBox(AppLocalizations l, String label, String code) => [
     Text(label, style: const TextStyle(fontWeight: FontWeight.bold)),
     const SizedBox(height: 6),
     Container(
@@ -476,18 +470,14 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     OutlinedButton.icon(
       onPressed: () => _copy(code),
       icon: const Icon(Icons.copy, size: 18),
-      label: const Text('Code kopieren'),
+      label: Text(l.copyCode),
     ),
     const SizedBox(height: 6),
     // Audit S4: ehrlich sagen, was tatsaechlich im Code steckt - nicht nur
     // der Schluessel. Der Verbindungsaufbau selbst (STUN, ICE) ist noch
     // nicht verschluesselt.
     Text(
-      'Dieser Code enthält auch Netzwerk-Informationen (u.a. lokale '
-      'IP-Adressen deines Geräts) und nutzt einen öffentlichen '
-      'Google-STUN-Server (stun.l.google.com) für den Verbindungsaufbau - '
-      'nicht nur den Schlüssel. Teile ihn nur mit der Person, mit der du '
-      'wirklich spielen willst.',
+      l.connCodeNetworkInfo,
       style: TextStyle(fontSize: 11, color: HbcColors.inkMuted),
     ),
   ];
@@ -501,60 +491,48 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
     ),
   );
 
-  List<Widget> _hostUi() => [
+  List<Widget> _hostUi(AppLocalizations l) => [
     if (_busy && _localCode.isEmpty)
       const Padding(
         padding: EdgeInsets.all(20),
         child: Center(child: CircularProgressIndicator()),
       ),
     if (_localCode.isNotEmpty) ...[
-      ..._codeBox(
-        '1. Diesen Einladungs-Code an den Freund schicken:',
-        _localCode,
-      ),
+      ..._codeBox(l, l.connHostStep1, _localCode),
       const SizedBox(height: 20),
-      const Text(
-        '2. Antwort-Code des Freundes hier einfügen:',
-        style: TextStyle(fontWeight: FontWeight.bold),
+      Text(
+        l.connHostStep2,
+        style: const TextStyle(fontWeight: FontWeight.bold),
       ),
       const SizedBox(height: 6),
-      _pasteField('Antwort-Code einfügen ...'),
+      _pasteField(l.connPasteAnswerHint),
       const SizedBox(height: 8),
       ElevatedButton(
         onPressed: _busy ? null : _hostAcceptAnswer,
-        child: const Text('Verbinden'),
+        child: Text(l.connConnectButton),
       ),
     ],
   ];
 
-  List<Widget> _guestUi() => [
-    const Text(
-      '1. Einladungs-Code des Freundes einfügen:',
-      style: TextStyle(fontWeight: FontWeight.bold),
-    ),
+  List<Widget> _guestUi(AppLocalizations l) => [
+    Text(l.connGuestStep1, style: const TextStyle(fontWeight: FontWeight.bold)),
     const SizedBox(height: 6),
-    _pasteField('Einladungs-Code einfügen ...'),
+    _pasteField(l.connPasteInviteHint),
     const SizedBox(height: 8),
     ElevatedButton(
       onPressed: _busy ? null : _guestCreateAnswer,
-      child: const Text('Antwort erstellen'),
+      child: Text(l.connCreateAnswerButton),
     ),
     if (_localCode.isNotEmpty) ...[
       const SizedBox(height: 20),
-      ..._codeBox(
-        '2. Diesen Antwort-Code zurück an den Freund schicken:',
-        _localCode,
-      ),
+      ..._codeBox(l, l.connGuestStep2, _localCode),
     ],
   ];
 
-  List<Widget> _chatUi() => [
+  List<Widget> _chatUi(AppLocalizations l) => [
     const SizedBox(height: 20),
     const Divider(),
-    const Text(
-      'Verschluesselter Test-Chat:',
-      style: TextStyle(fontWeight: FontWeight.bold),
-    ),
+    Text(l.connTestChat, style: const TextStyle(fontWeight: FontWeight.bold)),
     const SizedBox(height: 8),
     Container(
       height: 150,
@@ -566,7 +544,7 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
       child: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
-          children: _log.map((l) => Text(l)).toList(),
+          children: _log.map((z) => Text(z)).toList(),
         ),
       ),
     ),
@@ -576,20 +554,20 @@ class _ConnectionScreenState extends State<ConnectionScreen> {
         Expanded(
           child: TextField(
             controller: _msgCtrl,
-            decoration: const InputDecoration(
-              hintText: 'Nachricht ...',
-              border: OutlineInputBorder(),
+            decoration: InputDecoration(
+              hintText: l.messageHint,
+              border: const OutlineInputBorder(),
             ),
           ),
         ),
         const SizedBox(width: 8),
-        ElevatedButton(onPressed: _send, child: const Text('Senden')),
+        ElevatedButton(onPressed: _send, child: Text(l.send)),
       ],
     ),
     if (_lastCipher.isNotEmpty) ...[
       const SizedBox(height: 12),
       Text(
-        'Das ging WIRKLICH über die Leitung (Geheimtext):',
+        l.connWireCiphertext,
         style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
       ),
       const SizedBox(height: 4),

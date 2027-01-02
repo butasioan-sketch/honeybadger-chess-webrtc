@@ -1,0 +1,11 @@
+# Mehrsprachigkeit (flutter gen-l10n). Vorlage ist Deutsch: jeder neue Text
+# kommt zuerst nach lib/l10n/app_de.arb, mit @-Beschreibung für Übersetzer.
+# Die erzeugten Dateien (lib/l10n/app_localizations*.dart) werden mit
+# eingecheckt, damit Analyzer und CI sie ohne Zwischenschritt finden.
+arb-dir: lib/l10n
+template-arb-file: app_de.arb
+output-localization-file: app_localizations.dart
+output-class: AppLocalizations
+nullable-getter: false
+format: true
+untranslated-messages-file: build/l10n_fehlend.txt

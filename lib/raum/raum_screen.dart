@@ -9,6 +9,7 @@ import 'package:file_picker/file_picker.dart';
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import '../ui/hbc_theme.dart';
 import 'aufnahme.dart';
 import 'raum_dienst.dart';
@@ -77,9 +78,11 @@ IconData _symbol(RaumNachricht n) {
 /// Der private Raum: Nachrichten und Dateien zwischen genau zwei Geräten.
 class RaumScreen extends StatefulWidget {
   final RaumDienst raum;
-  final String gegenueber;
 
-  const RaumScreen({super.key, required this.raum, this.gegenueber = 'Freund'});
+  /// Bezeichnung der anderen Person; null = „Freund“ in der App-Sprache.
+  final String? gegenueber;
+
+  const RaumScreen({super.key, required this.raum, this.gegenueber});
 
   @override
   State<RaumScreen> createState() => _RaumScreenState();
@@ -122,16 +125,14 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state != AppLifecycleState.resumed && _aufnahme.aktiv) {
-      unawaited(_aufnahmeVerwerfen(hinweis: 'Aufnahme verworfen.'));
+      unawaited(_aufnahmeVerwerfen(hinweis: tr.roomRecordingDiscarded));
     }
   }
 
   void _geaendert() {
     if (!mounted) return;
     if (raum.getrennt && _aufnahme.aktiv) {
-      unawaited(
-        _aufnahmeVerwerfen(hinweis: 'Verbindung weg – Aufnahme verworfen.'),
-      );
+      unawaited(_aufnahmeVerwerfen(hinweis: tr.roomRecordingDiscardedOffline));
     }
     setState(() {});
     WidgetsBinding.instance.addPostFrameCallback((_) => raum.gelesen());
@@ -170,10 +171,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
     setState(() {});
     if (!ok) {
       if (raum.getrennt) return;
-      _hinweis(
-        'Kein Mikrofon: Bitte den Zugriff auf das Mikrofon erlauben '
-        '(Browser: Schloss-Symbol neben der Adresse).',
-      );
+      _hinweis(tr.roomNoMicrophone);
       return;
     }
     _uhr?.cancel();
@@ -181,7 +179,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
       if (!mounted) return;
       // Von einer anderen Seite überdeckt (z. B. Bildansicht): verwerfen.
       if (ModalRoute.of(context)?.isCurrent == false) {
-        unawaited(_aufnahmeVerwerfen(hinweis: 'Aufnahme verworfen.'));
+        unawaited(_aufnahmeVerwerfen(hinweis: tr.roomRecordingDiscarded));
         return;
       }
       setState(() {});
@@ -201,7 +199,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
     if (!mounted) return;
     setState(() {});
     if (s == null) {
-      _hinweis('Aufnahme zu kurz oder nicht lesbar – nichts gesendet.');
+      _hinweis(tr.roomRecordingTooShort);
       return;
     }
     unawaited(
@@ -209,9 +207,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
           .sendeDatei(s.name, s.mime, s.daten)
           .catchError(
             (Object e) => _hinweis(
-              e is ArgumentError
-                  ? '${e.message}'
-                  : 'Sprachnachricht nicht gesendet.',
+              e is ArgumentError ? '${e.message}' : tr.roomVoiceNotSent,
             ),
           ),
     );
@@ -234,7 +230,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
       for (final f in dateien) {
         final laenge = await f.length() ?? 0;
         if (laenge > RaumDienst.maxDateiGroesse) {
-          _hinweis('${f.name}: größer als 100 MB – nicht gesendet.');
+          _hinweis(tr.roomFileTooBig(f.name));
           continue;
         }
         final bytes = await f.readAsBytes();
@@ -243,13 +239,13 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
               .sendeDatei(f.name, mimeFuer(f.name), bytes)
               .catchError(
                 (Object e) => _hinweis(
-                  e is ArgumentError ? '${e.message}' : 'Datei nicht gesendet.',
+                  e is ArgumentError ? '${e.message}' : tr.roomFileNotSent,
                 ),
               ),
         );
       }
     } catch (_) {
-      _hinweis('Datei konnte nicht gelesen werden.');
+      _hinweis(tr.roomFileUnreadable);
     } finally {
       if (mounted) setState(() => _waehltDatei = false);
     }
@@ -258,14 +254,15 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
   @override
   Widget build(BuildContext context) {
     final liste = raum.nachrichten;
+    final l = context.l10n;
     return Scaffold(
       appBar: AppBar(
         title: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text('Privater Raum'),
+            Text(l.roomTitle),
             Text(
-              'Ende-zu-Ende verschlüsselt · kein Server',
+              l.roomSubtitle,
               style: TextStyle(fontSize: 12, color: HbcColors.inkMuted),
             ),
           ],
@@ -282,6 +279,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
                     itemCount: liste.length,
                     itemBuilder: (context, i) => _Blase(
                       n: liste[i],
+                      gegenueber: widget.gegenueber ?? l.roomFriend,
                       onSpeichern: () => _speichern(liste[i]),
                       onAbbrechen: () => raum.abbrechen(liste[i]),
                     ),
@@ -313,7 +311,7 @@ class _RaumScreenState extends State<RaumScreen> with WidgetsBindingObserver {
       // Typ lokal aus dem bereinigten Namen, nie die Angabe der Gegenseite.
       await dateiSpeichern(n.dateiName!, mimeFuer(n.dateiName!), d);
     } catch (_) {
-      _hinweis('Speichern nicht möglich.');
+      _hinweis(tr.roomSaveFailed);
     }
   }
 }
@@ -323,24 +321,22 @@ class _LeererRaum extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return Center(
       child: Padding(
-        padding: EdgeInsets.all(32),
+        padding: const EdgeInsets.all(32),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(Icons.lock_outline, size: 56, color: _gold),
-            SizedBox(height: 16),
+            const Icon(Icons.lock_outline, size: 56, color: _gold),
+            const SizedBox(height: 16),
             Text(
-              'Nur ihr zwei',
-              style: TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
+              l.roomEmptyTitle,
+              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w700),
             ),
-            SizedBox(height: 10),
+            const SizedBox(height: 10),
             Text(
-              'Nachrichten, Bilder, Sprachaufnahmen, PDFs und Videos gehen '
-              'direkt von Gerät zu Gerät – verschlüsselt, ohne Server, ohne '
-              'Konto. Nichts wird irgendwo gespeichert: Schließt ihr den '
-              'Raum, ist der Verlauf weg.',
+              l.roomEmptyBody,
               textAlign: TextAlign.center,
               style: TextStyle(color: HbcColors.inkMuted, height: 1.4),
             ),
@@ -368,6 +364,7 @@ class _Eingabe extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l = context.l10n;
     return SafeArea(
       top: false,
       child: Container(
@@ -380,7 +377,7 @@ class _Eingabe extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.end,
           children: [
             IconButton(
-              tooltip: 'Datei senden (Bild, PDF, Audio, Video …)',
+              tooltip: l.roomSendFileTooltip,
               onPressed: waehlt ? null : onDatei,
               icon: waehlt
                   ? const SizedBox(
@@ -398,11 +395,11 @@ class _Eingabe extends StatelessWidget {
                 maxLength: RaumDienst.maxTextLaenge,
                 textInputAction: TextInputAction.send,
                 onSubmitted: (_) => onSenden(),
-                decoration: const InputDecoration(
-                  hintText: 'Nachricht',
+                decoration: InputDecoration(
+                  hintText: l.roomMessageHint,
                   counterText: '',
                   isDense: true,
-                  contentPadding: EdgeInsets.symmetric(
+                  contentPadding: const EdgeInsets.symmetric(
                     horizontal: 14,
                     vertical: 12,
                   ),
@@ -410,12 +407,12 @@ class _Eingabe extends StatelessWidget {
               ),
             ),
             IconButton(
-              tooltip: 'Sprachnachricht aufnehmen',
+              tooltip: l.roomRecordVoiceTooltip,
               onPressed: onMikrofon,
               icon: const Icon(Icons.mic_none),
             ),
             IconButton.filled(
-              tooltip: 'Senden',
+              tooltip: l.send,
               style: IconButton.styleFrom(
                 backgroundColor: _gold,
                 foregroundColor: const Color(0xFF14110D),
@@ -447,6 +444,7 @@ class _AufnahmeLeiste extends StatelessWidget {
     final m = dauer.inMinutes;
     final s = (dauer.inSeconds % 60).toString().padLeft(2, '0');
     final rest = Sprachaufnahme.maxDauer - dauer;
+    final l = context.l10n;
     return SafeArea(
       top: false,
       child: Container(
@@ -458,7 +456,7 @@ class _AufnahmeLeiste extends StatelessWidget {
         child: Row(
           children: [
             IconButton(
-              tooltip: 'Aufnahme verwerfen',
+              tooltip: l.roomDiscardRecordingTooltip,
               onPressed: onVerwerfen,
               icon: const Icon(Icons.delete_outline),
             ),
@@ -466,7 +464,7 @@ class _AufnahmeLeiste extends StatelessWidget {
             const SizedBox(width: 6),
             Semantics(
               liveRegion: true,
-              label: 'Aufnahme läuft, $m Minuten $s Sekunden',
+              label: l.roomRecordingSemantics(m, s),
               excludeSemantics: true,
               child: Text(
                 '$m:$s',
@@ -482,14 +480,14 @@ class _AufnahmeLeiste extends StatelessWidget {
             Expanded(
               child: Text(
                 rest < const Duration(seconds: 30)
-                    ? 'Noch ${rest.inSeconds} s'
-                    : 'Aufnahme läuft …',
+                    ? l.roomRecordingRemaining(rest.inSeconds)
+                    : l.roomRecordingRunning,
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: HbcColors.inkMuted),
               ),
             ),
             IconButton.filled(
-              tooltip: 'Sprachnachricht senden',
+              tooltip: l.roomSendVoiceTooltip,
               style: IconButton.styleFrom(
                 backgroundColor: _gold,
                 foregroundColor: const Color(0xFF14110D),
@@ -506,11 +504,13 @@ class _AufnahmeLeiste extends StatelessWidget {
 
 class _Blase extends StatelessWidget {
   final RaumNachricht n;
+  final String gegenueber;
   final VoidCallback onSpeichern;
   final VoidCallback onAbbrechen;
 
   const _Blase({
     required this.n,
+    required this.gegenueber,
     required this.onSpeichern,
     required this.onAbbrechen,
   });
@@ -518,25 +518,29 @@ class _Blase extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final mir = n.vonMir;
+    final l = context.l10n;
     final zeit =
         '${n.zeit.hour.toString().padLeft(2, '0')}:${n.zeit.minute.toString().padLeft(2, '0')}';
     final inhalt = n.istDatei
-        ? 'Datei ${n.dateiName}, ${groesseText(n.groesse)}'
+        ? l.roomFileSemantics(n.dateiName ?? '', groesseText(n.groesse))
         : (n.text ?? '');
     final status =
-        n.fehler ?? (mir ? (n.angekommen ? 'angekommen' : 'gesendet') : '');
+        n.fehler ?? (mir ? (n.angekommen ? l.roomDelivered : l.roomSent) : '');
     return Semantics(
       container: true,
       label:
-          '${mir ? 'Du' : 'Freund'}, $zeit: $inhalt'
-          '${status.isEmpty ? '' : ', $status'}',
+          l.roomBubbleSemantics(mir ? l.roomYou : gegenueber, zeit, inhalt) +
+          (status.isEmpty ? '' : '${l.listSeparator}$status'),
       child: _blase(context, mir, zeit),
     );
   }
 
   Widget _blase(BuildContext context, bool mir, String zeit) {
     return Align(
-      alignment: mir ? Alignment.centerRight : Alignment.centerLeft,
+      // Eigene Nachrichten am Zeilenende (in RTL-Sprachen also links).
+      alignment: mir
+          ? AlignmentDirectional.centerEnd
+          : AlignmentDirectional.centerStart,
       child: ConstrainedBox(
         constraints: BoxConstraints(
           maxWidth: MediaQuery.of(context).size.width * 0.78,
@@ -545,11 +549,11 @@ class _Blase extends StatelessWidget {
           margin: const EdgeInsets.symmetric(vertical: 4),
           padding: const EdgeInsets.fromLTRB(12, 9, 12, 6),
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.only(
-              topLeft: const Radius.circular(16),
-              topRight: const Radius.circular(16),
-              bottomLeft: Radius.circular(mir ? 16 : 4),
-              bottomRight: Radius.circular(mir ? 4 : 16),
+            borderRadius: BorderRadiusDirectional.only(
+              topStart: const Radius.circular(16),
+              topEnd: const Radius.circular(16),
+              bottomStart: Radius.circular(mir ? 16 : 4),
+              bottomEnd: Radius.circular(mir ? 4 : 16),
             ),
             gradient: mir
                 ? LinearGradient(
@@ -581,7 +585,7 @@ class _Blase extends StatelessWidget {
                 )
               else
                 Align(
-                  alignment: Alignment.centerLeft,
+                  alignment: AlignmentDirectional.centerStart,
                   child: SelectableText(
                     n.text ?? '',
                     style: const TextStyle(fontSize: 15.5, height: 1.35),
@@ -609,7 +613,9 @@ class _Blase extends StatelessWidget {
                       n.angekommen ? Icons.done_all : Icons.done,
                       size: 14,
                       color: n.angekommen ? _goldHell : HbcColors.inkMuted,
-                      semanticLabel: n.angekommen ? 'angekommen' : 'gesendet',
+                      semanticLabel: n.angekommen
+                          ? context.l10n.roomDelivered
+                          : context.l10n.roomSent,
                     ),
                   ],
                 ],
@@ -683,13 +689,13 @@ class _DateiInhalt extends StatelessWidget {
               ),
               if (d != null && !n.vonMir)
                 IconButton(
-                  tooltip: 'Speichern',
+                  tooltip: context.l10n.save,
                   onPressed: onSpeichern,
                   icon: const Icon(Icons.download_outlined, color: _goldHell),
                 ),
               if (laeuft && n.vonMir)
                 IconButton(
-                  tooltip: 'Abbrechen',
+                  tooltip: context.l10n.cancel,
                   onPressed: onAbbrechen,
                   icon: Icon(Icons.close, color: HbcColors.inkMuted),
                 ),
@@ -780,7 +786,9 @@ class _AudioSpielerState extends State<_AudioSpieler> {
       child: Row(
         children: [
           IconButton(
-            tooltip: _spielt ? 'Pause' : 'Abspielen',
+            tooltip: _spielt
+                ? context.l10n.cipherPause
+                : context.l10n.cipherPlay,
             onPressed: _umschalten,
             icon: Icon(
               _spielt ? Icons.pause_circle : Icons.play_circle,
@@ -817,7 +825,7 @@ class _BildGross extends StatelessWidget {
         title: Text(name, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
-            tooltip: 'Speichern',
+            tooltip: context.l10n.save,
             onPressed: () => dateiSpeichern(name, mimeFuer(name), daten),
             icon: const Icon(Icons.download_outlined),
           ),
@@ -890,12 +898,9 @@ class _SicheresBildState extends State<SicheresBild> {
             m.$1 <= 0 ||
             m.$2 <= 0 ||
             m.$1 * m.$2 > maxBildpunkte) {
-          return const Padding(
-            padding: EdgeInsets.all(12),
-            child: Text(
-              'Keine Vorschau (Bild zu groß oder unbekanntes Format) – '
-              'zum Ansehen speichern.',
-            ),
+          return Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(context.l10n.roomNoPreview),
           );
         }
         return Image.memory(
@@ -903,9 +908,9 @@ class _SicheresBildState extends State<SicheresBild> {
           fit: BoxFit.contain,
           gaplessPlayback: true,
           cacheWidth: m.$1 > widget.breite ? widget.breite : null,
-          errorBuilder: (_, _, _) => const Padding(
-            padding: EdgeInsets.all(12),
-            child: Text('Bild kann hier nicht angezeigt werden'),
+          errorBuilder: (context, _, _) => Padding(
+            padding: const EdgeInsets.all(12),
+            child: Text(context.l10n.roomImageCannotShow),
           ),
         );
       },

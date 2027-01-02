@@ -4,6 +4,7 @@ import 'dart:convert';
 import 'package:flutter_webrtc/flutter_webrtc.dart';
 
 import '../crypto_service.dart';
+import '../l10n/l10n.dart';
 
 /// Was die Leitung zum Senden braucht – austauschbar für Tests.
 abstract class RohKanal {
@@ -91,7 +92,7 @@ class SichereLeitung {
     if (geheim.length > maxNachricht ||
         _wartend + geheim.length > maxWartend ||
         _wartendAnzahl >= maxWartendAnzahl) {
-      _abbrechen('Gegenseite sendet zu viel auf einmal');
+      _abbrechen(tr.lineErrorFlood);
       return;
     }
     _wartend += geheim.length;
@@ -109,7 +110,7 @@ class SichereLeitung {
       } catch (_) {
         // Nicht entschlüsselbar: Die Nummernkette rückt nicht vor, jede
         // weitere Nachricht würde ebenfalls scheitern – also ehrlich trennen.
-        _abbrechen('Nachricht nicht entschlüsselbar');
+        _abbrechen(tr.lineErrorUndecryptable);
       }
     });
   }
@@ -128,7 +129,7 @@ class SichereLeitung {
       } catch (e) {
         // Die Sequenznummer ist verbraucht, die Kette wäre ab hier kaputt:
         // sauber trennen statt still weiterzulaufen.
-        _abbrechen('Senden fehlgeschlagen');
+        _abbrechen(tr.lineErrorSendFailed);
         rethrow;
       }
     });

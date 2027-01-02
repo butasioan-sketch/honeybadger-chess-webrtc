@@ -9,6 +9,8 @@ import 'package:chess/chess.dart' as ch;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:honey_badger_chess/widgets/chess_board_view.dart';
 
+import 'hilfe/l10n_app.dart';
+
 // Ohne mitgelieferte Schrift laedt der Web-Build die Figuren-Glyphen von
 // fonts.gstatic.com nach (Preview-Test 31.12.2026, Paket 2 / HB-03).
 void main() {
@@ -16,7 +18,7 @@ void main() {
     tester,
   ) async {
     await tester.pumpWidget(
-      MaterialApp(
+      hbcTestApp(
         home: Scaffold(
           body: SizedBox(
             width: 400,

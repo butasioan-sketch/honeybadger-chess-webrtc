@@ -3,6 +3,8 @@ import 'dart:typed_data';
 
 import 'package:record/record.dart';
 
+import '../l10n/l10n.dart';
+
 import 'aufnahme_io.dart'
     if (dart.library.js_interop) 'aufnahme_web.dart'
     as plattform;
@@ -109,7 +111,7 @@ class Sprachaufnahme {
       // Tatsächlichen Typ des Browsers übernehmen, wenn er einen meldet.
       final mime = _mimeAus(blobTyp) ?? _mime;
       final name =
-          'Sprachnachricht-${z(t.hour)}${z(t.minute)}${z(t.second)}'
+          '${tr.voiceFileName('${z(t.hour)}${z(t.minute)}${z(t.second)}')}'
           '.${_endungFuer(mime)}';
       return Sprachnachricht(bytes, name, mime, d);
     } catch (_) {

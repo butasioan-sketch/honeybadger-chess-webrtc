@@ -7,6 +7,7 @@ import 'package:chess/chess.dart' as ch;
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+import '../l10n/l10n.dart';
 import 'chess_board_view.dart';
 
 /// Gemeinsamer Contract fuer Draufsicht und Tischansicht. [use3D] = Tisch-
@@ -62,7 +63,15 @@ class _BoardSurfaceState extends State<BoardSurface> {
       onSquareTap: widget.onSquareTap,
     );
     if (!widget.use3D) return brett;
-    // Knöpfe unter dem Brett, nie über spielbaren Feldern.
+    // Knöpfe unter dem Brett, nie über spielbaren Feldern. Auch in
+    // RTL-Sprachen links = nach links drehen (Directionality.ltr).
+    return Directionality(
+      textDirection: TextDirection.ltr,
+      child: _mitDrehKnoepfen(context, brett),
+    );
+  }
+
+  Widget _mitDrehKnoepfen(BuildContext context, Widget brett) {
     return Column(
       children: [
         Expanded(
@@ -78,19 +87,19 @@ class _BoardSurfaceState extends State<BoardSurface> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               IconButton(
-                tooltip: 'Brett nach links drehen',
+                tooltip: context.l10n.boardRotateLeft,
                 onPressed: () => _dreheUm(-math.pi / 4),
                 icon: const Icon(Icons.rotate_left),
               ),
               IconButton(
-                tooltip: 'Brett gerade stellen',
+                tooltip: context.l10n.boardRotateReset,
                 onPressed: _drehung.abs() > 0.01
                     ? () => setState(() => _drehung = 0)
                     : null,
                 icon: const Icon(Icons.center_focus_strong_outlined),
               ),
               IconButton(
-                tooltip: 'Brett nach rechts drehen',
+                tooltip: context.l10n.boardRotateRight,
                 onPressed: () => _dreheUm(math.pi / 4),
                 icon: const Icon(Icons.rotate_right),
               ),

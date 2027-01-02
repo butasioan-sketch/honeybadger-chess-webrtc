@@ -22,7 +22,8 @@ async function bereit(page, name) {
       // Künstliches Mikrofon (Testton) für die Sprachnachricht.
       '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
   });
-  const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write', 'microphone'], viewport: { width: 420, height: 860 } });
+  // locale de-DE: die App folgt der Browsersprache, das Skript sucht deutsche Beschriftungen.
+  const ctx = await browser.newContext({ locale: 'de-DE', permissions: ['clipboard-read', 'clipboard-write', 'microphone'], viewport: { width: 420, height: 860 } });
   const fehler = [];
   const a = await ctx.newPage();
   const b = await ctx.newPage();
