@@ -12,7 +12,9 @@ import 'package:honey_badger_chess/zugansage.dart';
 
 import 'hilfe/l10n_app.dart';
 
-const _kurzVorUmwandlung = '7k/4P3/8/8/8/8/8/K7 w - - 0 1';
+// Mit je einem Bauern mehr, damit Läufer/Springer nicht sofort „ungenügendes
+// Material“ (Remis-Dialog) ergeben.
+const _kurzVorUmwandlung = '7k/4P2p/8/8/8/8/P7/K7 w - - 0 1';
 
 /// Fängt die Bildschirmleser-Ansagen ab.
 List<String> _ansagenMitschneiden(WidgetTester tester) {
@@ -73,14 +75,6 @@ void main() {
         await tester.tap(find.byKey(ValueKey('umwandlung_$code')));
         await tester.pumpAndSettle();
         expect(find.text('Umwandeln in …'), findsNothing);
-        // ignore: avoid_print
-        print(
-          'DEBUG exc=${tester.takeException()} status=${find.textContaining('am Zug').evaluate().map((e) => (e.widget as Text).data).toList()}',
-        );
-        // ignore: avoid_print
-        print(
-          'DEBUG $code ansagen=$ansagen labels=${tester.semantics.find(find.byKey(const ValueKey('square_e8'))).label}',
-        );
         expect(find.bySemanticsLabel(RegExp('^e8, $name')), findsOneWidget);
         expect(find.bySemanticsLabel(RegExp('^e7, leer')), findsOneWidget);
         expect(ansagen.last, contains('Umwandlung in $name'));
