@@ -18,9 +18,11 @@ async function bereit(page, name) {
 
 (async () => {
   const browser = await chromium.launch({
-    args: ['--disable-features=WebRtcHideLocalIpsWithMdns', '--autoplay-policy=no-user-gesture-required'],
+    args: ['--disable-features=WebRtcHideLocalIpsWithMdns', '--autoplay-policy=no-user-gesture-required',
+      // Künstliches Mikrofon (Testton) für die Sprachnachricht.
+      '--use-fake-ui-for-media-stream', '--use-fake-device-for-media-stream'],
   });
-  const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write'], viewport: { width: 420, height: 860 } });
+  const ctx = await browser.newContext({ permissions: ['clipboard-read', 'clipboard-write', 'microphone'], viewport: { width: 420, height: 860 } });
   const fehler = [];
   const a = await ctx.newPage();
   const b = await ctx.newPage();
@@ -130,6 +132,17 @@ async function bereit(page, name) {
     await b.locator('[aria-label*="probe.pdf"]').first().waitFor({ state: 'attached', timeout: 30000 });
     await b.getByRole('button', { name: 'Speichern', exact: true }).last().waitFor({ timeout: 30000 });
     log('Raum: Datei probe.pdf (300 KB) bei B vollständig + geprüft');
+    // Sprachnachricht: A nimmt ~2 s auf und sendet, B muss sie abspielen können.
+    await a.bringToFront();
+    await a.getByRole('button', { name: /Sprachnachricht aufnehmen/ }).click();
+    await a.getByRole('button', { name: /Sprachnachricht senden/ }).waitFor({ timeout: 10000 });
+    await a.waitForTimeout(2200);
+    await a.getByRole('button', { name: /Sprachnachricht senden/ }).click();
+    await b.bringToFront();
+    await b.locator('[aria-label*="Sprachnachricht-"]').first().waitFor({ state: 'attached', timeout: 30000 });
+    await b.getByRole('button', { name: 'Abspielen' }).last().waitFor({ state: 'attached', timeout: 30000 });
+    const sprache = await b.locator('[aria-label*="Sprachnachricht-"]').first().getAttribute('aria-label');
+    log('Raum: Sprachnachricht bei B angekommen:', (sprache || '').replace(/\s+/g, ' ').slice(0, 90));
     raumOk = true;
     await a.screenshot({ path: require('os').tmpdir() + '/hbc-raum-a.png' }).catch(() => {});
     await b.screenshot({ path: require('os').tmpdir() + '/hbc-raum-b.png' }).catch(() => {});

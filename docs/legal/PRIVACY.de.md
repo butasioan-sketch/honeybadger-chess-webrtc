@@ -79,6 +79,13 @@ Eine Datei landet nur dann auf deinem Gerät, wenn du sie selbst speicherst
 oder teilst. Was die Gegenseite mit empfangenen Inhalten macht (z. B.
 speichern oder weitergeben), liegt außerhalb der App.
 
+**Sprachnachrichten:** Das Mikrofon wird nur benutzt, wenn du im Raum auf das
+Mikrofon-Symbol tippst, und nur, bis du die Aufnahme sendest oder verwirfst
+(höchstens 5 Minuten). Dafür fragt dein Gerät bzw. Browser einmal nach der
+Erlaubnis. Die Aufnahme wird wie eine Datei verschlüsselt direkt an deinen
+Spielpartner geschickt; eine Zwischendatei auf dem Handy wird gleich danach
+gelöscht.
+
 Wie bei jeder Internetverbindung sind die IP-Adressen der beiden Geräte
 füreinander und für die beteiligten Netzbetreiber sichtbar; die Inhalte
 sind es nicht.

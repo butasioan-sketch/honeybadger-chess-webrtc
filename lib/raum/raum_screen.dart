@@ -10,6 +10,7 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
 import '../ui/hbc_theme.dart';
+import 'aufnahme.dart';
 import 'raum_dienst.dart';
 import 'speichern.dart';
 
@@ -46,6 +47,7 @@ String mimeFuer(String name) {
     'aac': 'audio/aac',
     'ogg': 'audio/ogg',
     'opus': 'audio/opus',
+    'weba': 'audio/webm',
     'wav': 'audio/wav',
     'webm': 'video/webm',
     'mp4': 'video/mp4',
@@ -87,6 +89,8 @@ class _RaumScreenState extends State<RaumScreen> {
   final _eingabe = TextEditingController();
   final _liste = ScrollController();
   bool _waehltDatei = false;
+  final _aufnahme = Sprachaufnahme();
+  Timer? _uhr;
 
   RaumDienst get raum => widget.raum;
 
@@ -104,6 +108,8 @@ class _RaumScreenState extends State<RaumScreen> {
   void dispose() {
     raum.removeListener(_geaendert);
     raum.sichtbar = false;
+    _uhr?.cancel();
+    unawaited(_aufnahme.dispose());
     _eingabe.dispose();
     _liste.dispose();
     super.dispose();
@@ -138,6 +144,50 @@ class _RaumScreenState extends State<RaumScreen> {
   void _hinweis(String text) {
     if (!mounted) return;
     ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+  }
+
+  Future<void> _aufnahmeStarten() async {
+    final ok = await _aufnahme.starten(beiGrenze: _aufnahmeSenden);
+    if (!mounted) return;
+    if (!ok) {
+      _hinweis(
+        'Kein Mikrofon: Bitte den Zugriff auf das Mikrofon erlauben '
+        '(Browser: Schloss-Symbol neben der Adresse).',
+      );
+      return;
+    }
+    _uhr = Timer.periodic(const Duration(milliseconds: 250), (_) {
+      if (mounted) setState(() {});
+    });
+    setState(() {});
+  }
+
+  Future<void> _aufnahmeSenden() async {
+    _uhr?.cancel();
+    final s = await _aufnahme.beenden();
+    if (!mounted) return;
+    setState(() {});
+    if (s == null) {
+      _hinweis('Aufnahme zu kurz oder nicht lesbar – nichts gesendet.');
+      return;
+    }
+    unawaited(
+      raum
+          .sendeDatei(s.name, s.mime, s.daten)
+          .catchError(
+            (Object e) => _hinweis(
+              e is ArgumentError
+                  ? '${e.message}'
+                  : 'Sprachnachricht nicht gesendet.',
+            ),
+          ),
+    );
+  }
+
+  Future<void> _aufnahmeVerwerfen() async {
+    _uhr?.cancel();
+    await _aufnahme.verwerfen();
+    if (mounted) setState(() {});
   }
 
   Future<void> _dateiWaehlen() async {
@@ -201,12 +251,20 @@ class _RaumScreenState extends State<RaumScreen> {
                     ),
                   ),
           ),
-          _Eingabe(
-            controller: _eingabe,
-            onSenden: _senden,
-            onDatei: _dateiWaehlen,
-            waehlt: _waehltDatei,
-          ),
+          if (_aufnahme.laeuft)
+            _AufnahmeLeiste(
+              dauer: _aufnahme.dauer,
+              onSenden: _aufnahmeSenden,
+              onVerwerfen: _aufnahmeVerwerfen,
+            )
+          else
+            _Eingabe(
+              controller: _eingabe,
+              onSenden: _senden,
+              onDatei: _dateiWaehlen,
+              onMikrofon: _aufnahmeStarten,
+              waehlt: _waehltDatei,
+            ),
         ],
       ),
     );
@@ -261,12 +319,14 @@ class _Eingabe extends StatelessWidget {
   final TextEditingController controller;
   final VoidCallback onSenden;
   final VoidCallback onDatei;
+  final VoidCallback onMikrofon;
   final bool waehlt;
 
   const _Eingabe({
     required this.controller,
     required this.onSenden,
     required this.onDatei,
+    required this.onMikrofon,
     required this.waehlt,
   });
 
@@ -313,9 +373,87 @@ class _Eingabe extends StatelessWidget {
                 ),
               ),
             ),
-            const SizedBox(width: 4),
+            IconButton(
+              tooltip: 'Sprachnachricht aufnehmen',
+              onPressed: onMikrofon,
+              icon: const Icon(Icons.mic_none),
+            ),
             IconButton.filled(
               tooltip: 'Senden',
+              style: IconButton.styleFrom(
+                backgroundColor: _gold,
+                foregroundColor: const Color(0xFF14110D),
+              ),
+              onPressed: onSenden,
+              icon: const Icon(Icons.send),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Leiste während der Aufnahme: roter Punkt, Zeit, Verwerfen, Senden.
+class _AufnahmeLeiste extends StatelessWidget {
+  final Duration dauer;
+  final VoidCallback onSenden;
+  final VoidCallback onVerwerfen;
+
+  const _AufnahmeLeiste({
+    required this.dauer,
+    required this.onSenden,
+    required this.onVerwerfen,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final m = dauer.inMinutes;
+    final s = (dauer.inSeconds % 60).toString().padLeft(2, '0');
+    final rest = Sprachaufnahme.maxDauer - dauer;
+    return SafeArea(
+      top: false,
+      child: Container(
+        padding: const EdgeInsets.fromLTRB(6, 6, 6, 8),
+        decoration: BoxDecoration(
+          color: HbcColors.surface,
+          border: const Border(top: BorderSide(color: Color(0x33D4AF37))),
+        ),
+        child: Row(
+          children: [
+            IconButton(
+              tooltip: 'Aufnahme verwerfen',
+              onPressed: onVerwerfen,
+              icon: const Icon(Icons.delete_outline),
+            ),
+            const Icon(Icons.fiber_manual_record, color: Color(0xFFD9412E)),
+            const SizedBox(width: 6),
+            Semantics(
+              liveRegion: true,
+              label: 'Aufnahme läuft, $m Minuten $s Sekunden',
+              excludeSemantics: true,
+              child: Text(
+                '$m:$s',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  fontFeatures: const [ui.FontFeature.tabularFigures()],
+                  color: HbcColors.ink,
+                ),
+              ),
+            ),
+            const SizedBox(width: 10),
+            Expanded(
+              child: Text(
+                rest < const Duration(seconds: 30)
+                    ? 'Noch ${rest.inSeconds} s'
+                    : 'Aufnahme läuft …',
+                overflow: TextOverflow.ellipsis,
+                style: TextStyle(color: HbcColors.inkMuted),
+              ),
+            ),
+            IconButton.filled(
+              tooltip: 'Sprachnachricht senden',
               style: IconButton.styleFrom(
                 backgroundColor: _gold,
                 foregroundColor: const Color(0xFF14110D),
